@@ -1,0 +1,27 @@
+Validation Report
+Conforms: True
+Results (4):
+Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:message Literal("A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path dcterms:source ; sh:severity sh:Warning ]
+	Focus Node: <https://example.org/tsomo/illustrative/criterion-air-temperature>
+	Result Path: dcterms:source
+	Message: A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).
+Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:message Literal("A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path dcterms:source ; sh:severity sh:Warning ]
+	Focus Node: <https://example.org/tsomo/illustrative/criterion-pmv>
+	Result Path: dcterms:source
+	Message: A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).
+Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:message Literal("A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path dcterms:source ; sh:severity sh:Warning ]
+	Focus Node: <https://example.org/tsomo/illustrative/criterion-ppd>
+	Result Path: dcterms:source
+	Message: A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).
+Validation Result in MinCountConstraintComponent (http://www.w3.org/ns/shacl#MinCountConstraintComponent):
+	Severity: sh:Warning
+	Source Shape: [ sh:message Literal("A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).", lang=en) ; sh:minCount Literal("1", datatype=xsd:integer) ; sh:path dcterms:source ; sh:severity sh:Warning ]
+	Focus Node: <https://example.org/tsomo/illustrative/criterion-relative-humidity>
+	Result Path: dcterms:source
+	Message: A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source).

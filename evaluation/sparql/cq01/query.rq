@@ -1,0 +1,34 @@
+# CQ-01: How was the thermal quality of a specified teaching space perceived by students during a defined period?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?responseType ?scalePointCode ?scalePoint (COUNT(?response) AS ?responses)
+WHERE {
+  VALUES (?space ?from ?to) {
+    (ex:room-A "2026-03-02T00:00:00Z"^^xsd:dateTime "2026-03-03T00:00:00Z"^^xsd:dateTime)
+  }
+  ?feedback a tsomo:ThermalFeedback ;
+            tsomo:aboutSession ?session ;
+            tsomo:responseTime ?time ;
+            ofo:hasFeedbackResult ?response .
+  ?session tsomo:occursIn ?space .
+  FILTER ( ?time >= ?from && ?time < ?to )
+  ?response a ?type ;
+            tsomo:selectedScalePoint ?point .
+  ?type rdfs:subClassOf tsomo:FeedbackResponse ;
+        rdfs:label ?responseType .
+  ?point rdfs:label ?scalePoint ;
+         tsomo:scalePointCode ?scalePointCode .
+}
+GROUP BY ?responseType ?scalePointCode ?scalePoint
+ORDER BY ?responseType ?scalePointCode

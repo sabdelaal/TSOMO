@@ -1,0 +1,4 @@
+occupancyLevel,sessions,meanOccupancyRatio,meanAirTemperature,meanPMV,feedbackCount,percentUnacceptable
+low,1,0.333333,24.5,0.4,2,100
+medium,1,0.8,21.5,-0.2,3,0
+high,1,0.933333,21.6,-0.7,3,67

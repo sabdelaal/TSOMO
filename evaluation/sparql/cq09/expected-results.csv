@@ -1,0 +1,4 @@
+date,startHour,space,activity,occupancyLevel,feedbackCount,negativeFeedback
+2026-03-02,9,Room A (illustrative lecture theatre),Lecture,medium,3,0
+2026-03-02,14,Room A (illustrative lecture theatre),Seminar,low,2,2
+2026-03-03,9,Room B (illustrative seminar room),Lecture,high,3,2

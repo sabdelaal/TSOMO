@@ -1,0 +1,17 @@
+# Local tooling (portable Java runtime, ROBOT, WIDOCO). Downloaded, never committed.
+tools/
+.venv/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
+build/
+dist/
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

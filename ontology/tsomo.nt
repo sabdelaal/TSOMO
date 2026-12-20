@@ -1,0 +1,764 @@
+<http://purl.org/dc/terms/created> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/creator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/description> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/license> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/modified> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/publisher> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/source> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/dc/terms/title> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/vocab/vann/preferredNamespacePrefix> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://purl.org/vocab/vann/preferredNamespaceUri> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://qudt.org/schema/qudt/QuantityKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://qudt.org/schema/qudt/QuantityKind> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/schema/qudt> .
+<http://qudt.org/schema/qudt/QuantityKind> <http://www.w3.org/2000/01/rdf-schema#label> "Quantity Kind" .
+<http://qudt.org/schema/qudt/QuantityValue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://qudt.org/schema/qudt/QuantityValue> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/schema/qudt> .
+<http://qudt.org/schema/qudt/QuantityValue> <http://www.w3.org/2000/01/rdf-schema#label> "Quantity value" .
+<http://qudt.org/schema/qudt/Unit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://qudt.org/schema/qudt/Unit> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/schema/qudt> .
+<http://qudt.org/schema/qudt/Unit> <http://www.w3.org/2000/01/rdf-schema#label> "Unit" .
+<http://qudt.org/schema/qudt/hasQuantityKind> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://qudt.org/schema/qudt/hasQuantityKind> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/schema/qudt> .
+<http://qudt.org/schema/qudt/hasQuantityKind> <http://www.w3.org/2000/01/rdf-schema#label> "has quantity kind" .
+<http://qudt.org/schema/qudt/hasQuantityKind> <http://www.w3.org/2000/01/rdf-schema#range> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/schema/qudt/hasUnit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://qudt.org/schema/qudt/hasUnit> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/schema/qudt> .
+<http://qudt.org/schema/qudt/hasUnit> <http://www.w3.org/2000/01/rdf-schema#label> "has unit" .
+<http://qudt.org/schema/qudt/hasUnit> <http://www.w3.org/2000/01/rdf-schema#range> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/schema/qudt/numericValue> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://qudt.org/schema/qudt/numericValue> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/schema/qudt> .
+<http://qudt.org/schema/qudt/numericValue> <http://www.w3.org/2000/01/rdf-schema#label> "numeric value" .
+<http://qudt.org/vocab/quantitykind/Count> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/vocab/quantitykind/Count> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/quantitykind/Count> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/quantitykind> .
+<http://qudt.org/vocab/quantitykind/Count> <http://www.w3.org/2000/01/rdf-schema#label> "Count" .
+<http://qudt.org/vocab/quantitykind/DryBulbTemperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/vocab/quantitykind/DryBulbTemperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/quantitykind/DryBulbTemperature> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/quantitykind> .
+<http://qudt.org/vocab/quantitykind/DryBulbTemperature> <http://www.w3.org/2000/01/rdf-schema#label> "Dry Bulb Temperature" .
+<http://qudt.org/vocab/quantitykind/RelativeHumidity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/vocab/quantitykind/RelativeHumidity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/quantitykind/RelativeHumidity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/quantitykind> .
+<http://qudt.org/vocab/quantitykind/RelativeHumidity> <http://www.w3.org/2000/01/rdf-schema#label> "Relative Humidity" .
+<http://qudt.org/vocab/quantitykind/Speed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/vocab/quantitykind/Speed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/quantitykind/Speed> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/quantitykind> .
+<http://qudt.org/vocab/quantitykind/Speed> <http://www.w3.org/2000/01/rdf-schema#label> "Speed" .
+<http://qudt.org/vocab/quantitykind/Temperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/vocab/quantitykind/Temperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/quantitykind/Temperature> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/quantitykind> .
+<http://qudt.org/vocab/quantitykind/Temperature> <http://www.w3.org/2000/01/rdf-schema#label> "Temperature" .
+<http://qudt.org/vocab/quantitykind/ThermalInsulance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/QuantityKind> .
+<http://qudt.org/vocab/quantitykind/ThermalInsulance> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/quantitykind/ThermalInsulance> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/quantitykind> .
+<http://qudt.org/vocab/quantitykind/ThermalInsulance> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Insulance" .
+<http://qudt.org/vocab/unit/CLO> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/CLO> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/CLO> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/CLO> <http://www.w3.org/2000/01/rdf-schema#label> "Clo" .
+<http://qudt.org/vocab/unit/DEG_C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/DEG_C> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/DEG_C> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/DEG_C> <http://www.w3.org/2000/01/rdf-schema#label> "Degree Celsius" .
+<http://qudt.org/vocab/unit/M-PER-SEC> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/M-PER-SEC> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/M-PER-SEC> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/M-PER-SEC> <http://www.w3.org/2000/01/rdf-schema#label> "Metre per Second" .
+<http://qudt.org/vocab/unit/NUM> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/NUM> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/NUM> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/NUM> <http://www.w3.org/2000/01/rdf-schema#label> "Number" .
+<http://qudt.org/vocab/unit/PERCENT> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/PERCENT> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/PERCENT> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/PERCENT> <http://www.w3.org/2000/01/rdf-schema#label> "Percent" .
+<http://qudt.org/vocab/unit/PERCENT_RH> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/PERCENT_RH> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/PERCENT_RH> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/PERCENT_RH> <http://www.w3.org/2000/01/rdf-schema#label> "Percent Relative Humidity" .
+<http://qudt.org/vocab/unit/UNITLESS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<http://qudt.org/vocab/unit/UNITLESS> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<http://qudt.org/vocab/unit/UNITLESS> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://qudt.org/vocab/unit> .
+<http://qudt.org/vocab/unit/UNITLESS> <http://www.w3.org/2000/01/rdf-schema#label> "Unitless" .
+<http://www.w3.org/2004/02/skos/core#example> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://www.w3.org/2004/02/skos/core#scopeNote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#label> "Time instant"@en .
+<http://www.w3.org/2006/time#Instant> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2006/time#TemporalEntity> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#label> "Time interval"@en .
+<http://www.w3.org/2006/time#Interval> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/2006/time#TemporalEntity> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#TemporalEntity> <http://www.w3.org/2000/01/rdf-schema#label> "Temporal entity"@en .
+<http://www.w3.org/2006/time#hasBeginning> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#hasBeginning> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2006/time#TemporalEntity> .
+<http://www.w3.org/2006/time#hasBeginning> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#hasBeginning> <http://www.w3.org/2000/01/rdf-schema#label> "has beginning"@en .
+<http://www.w3.org/2006/time#hasBeginning> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/time#Instant> .
+<http://www.w3.org/2006/time#hasBeginning> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2006/time#hasTime> .
+<http://www.w3.org/2006/time#hasEnd> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#hasEnd> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2006/time#TemporalEntity> .
+<http://www.w3.org/2006/time#hasEnd> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#hasEnd> <http://www.w3.org/2000/01/rdf-schema#label> "has end"@en .
+<http://www.w3.org/2006/time#hasEnd> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/time#Instant> .
+<http://www.w3.org/2006/time#hasEnd> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/2006/time#hasTime> .
+<http://www.w3.org/2006/time#hasTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/2006/time#hasTime> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#hasTime> <http://www.w3.org/2000/01/rdf-schema#label> "has time"@en .
+<http://www.w3.org/2006/time#hasTime> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2006/time#TemporalEntity> .
+<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/2006/time#Instant> .
+<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/2006/time> .
+<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#label> "in XSD Date-Time-Stamp"@en .
+<http://www.w3.org/2006/time#inXSDDateTimeStamp> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTimeStamp> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2000/01/rdf-schema#label> "Activity" .
+<http://www.w3.org/ns/prov#Activity> <http://www.w3.org/2002/07/owl#disjointWith> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#Agent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Agent> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Agent> <http://www.w3.org/2000/01/rdf-schema#label> "Agent" .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Entity> <http://www.w3.org/2000/01/rdf-schema#label> "Entity" .
+<http://www.w3.org/ns/prov#Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Person> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Person> <http://www.w3.org/2000/01/rdf-schema#label> "Person" .
+<http://www.w3.org/ns/prov#Person> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Agent> .
+<http://www.w3.org/ns/prov#Plan> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/prov#Plan> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#Plan> <http://www.w3.org/2000/01/rdf-schema#label> "Plan" .
+<http://www.w3.org/ns/prov#Plan> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Activity> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#label> "generated" .
+<http://www.w3.org/ns/prov#generated> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Activity> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#label> "used" .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Entity> .
+<http://www.w3.org/ns/prov#used> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasInfluencedBy> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#wasInfluencedBy> <http://www.w3.org/2000/01/rdf-schema#label> "wasInfluencedBy" .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#domain> <http://www.w3.org/ns/prov#Activity> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/prov-o#> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#label> "wasInformedBy" .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/prov#Activity> .
+<http://www.w3.org/ns/prov#wasInformedBy> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasInfluencedBy> .
+<http://www.w3.org/ns/sosa/ObservableProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/sosa/ObservableProperty> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/ObservableProperty> <http://www.w3.org/2000/01/rdf-schema#label> "Observable Property"@en .
+<http://www.w3.org/ns/sosa/Observation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/sosa/Observation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/Observation> <http://www.w3.org/2000/01/rdf-schema#label> "Observation"@en .
+<http://www.w3.org/ns/sosa/Sensor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<http://www.w3.org/ns/sosa/Sensor> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/Sensor> <http://www.w3.org/2000/01/rdf-schema#label> "Sensor"@en .
+<http://www.w3.org/ns/sosa/hasFeatureOfInterest> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/sosa/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/hasFeatureOfInterest> <http://www.w3.org/2000/01/rdf-schema#label> "has feature of interest"@en .
+<http://www.w3.org/ns/sosa/hasResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/sosa/hasResult> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/hasResult> <http://www.w3.org/2000/01/rdf-schema#label> "has result"@en .
+<http://www.w3.org/ns/sosa/madeBySensor> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/sosa/madeBySensor> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/madeBySensor> <http://www.w3.org/2000/01/rdf-schema#label> "made by sensor"@en .
+<http://www.w3.org/ns/sosa/observedProperty> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/sosa/observedProperty> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/observedProperty> <http://www.w3.org/2000/01/rdf-schema#label> "observed property"@en .
+<http://www.w3.org/ns/sosa/phenomenonTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<http://www.w3.org/ns/sosa/phenomenonTime> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/phenomenonTime> <http://www.w3.org/2000/01/rdf-schema#label> "phenomenon time"@en .
+<http://www.w3.org/ns/sosa/resultTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<http://www.w3.org/ns/sosa/resultTime> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <http://www.w3.org/ns/sosa/> .
+<http://www.w3.org/ns/sosa/resultTime> <http://www.w3.org/2000/01/rdf-schema#label> "result time"@en .
+<http://www.w3.org/ns/sosa/resultTime> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://ror.org/01yp9g959> <http://www.w3.org/2000/01/rdf-schema#label> "Ulster University"@en .
+<https://schema.org/codeRepository> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/bot#Space> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/bot#Space> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/bot#> .
+<https://w3id.org/bot#Space> <http://www.w3.org/2000/01/rdf-schema#label> "Space"@en .
+<https://w3id.org/mod#status> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/ofo#Feedback> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ofo#Feedback> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/ofo#> .
+<https://w3id.org/ofo#Feedback> <http://www.w3.org/2000/01/rdf-schema#label> "Feedback"@en .
+<https://w3id.org/ofo#Person> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ofo#Person> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/ofo#> .
+<https://w3id.org/ofo#Person> <http://www.w3.org/2000/01/rdf-schema#label> "Person"@en .
+<https://w3id.org/ofo#Result> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/ofo#Result> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/ofo#> .
+<https://w3id.org/ofo#Result> <http://www.w3.org/2000/01/rdf-schema#label> "Result"@en .
+<https://w3id.org/ofo#hasFeedbackResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ofo#hasFeedbackResult> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ofo#Feedback> .
+<https://w3id.org/ofo#hasFeedbackResult> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/ofo#> .
+<https://w3id.org/ofo#hasFeedbackResult> <http://www.w3.org/2000/01/rdf-schema#label> "has feedback result"@en .
+<https://w3id.org/ofo#hasFeedbackResult> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ofo#Result> .
+<https://w3id.org/ofo#isFeedbackOf> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/ofo#isFeedbackOf> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/ofo#Feedback> .
+<https://w3id.org/ofo#isFeedbackOf> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/ofo#> .
+<https://w3id.org/ofo#isFeedbackOf> <http://www.w3.org/2000/01/rdf-schema#label> "is feedback of"@en .
+<https://w3id.org/ofo#isFeedbackOf> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/ofo#Person> .
+<https://w3id.org/tsomo#Acceptable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#Acceptable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#Acceptable> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'acceptable' of the example two-point thermal acceptability scale."@en .
+<https://w3id.org/tsomo#Acceptable> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#Acceptable> <http://www.w3.org/2000/01/rdf-schema#label> "acceptable"@en .
+<https://w3id.org/tsomo#Acceptable> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#Acceptable> <https://w3id.org/tsomo#scalePointCode> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#AirSpeed> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Speed> .
+<https://w3id.org/tsomo#AirSpeed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#AirSpeed> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sosa/ObservableProperty> .
+<https://w3id.org/tsomo#AirSpeed> <http://www.w3.org/2000/01/rdf-schema#comment> "The speed of air movement in a teaching space, irrespective of direction."@en .
+<https://w3id.org/tsomo#AirSpeed> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#AirSpeed> <http://www.w3.org/2000/01/rdf-schema#label> "air speed"@en .
+<https://w3id.org/tsomo#AirSpeed> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#AirTemperature> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/DryBulbTemperature> .
+<https://w3id.org/tsomo#AirTemperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#AirTemperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sosa/ObservableProperty> .
+<https://w3id.org/tsomo#AirTemperature> <http://www.w3.org/2000/01/rdf-schema#comment> "The temperature of the air in a teaching space."@en .
+<https://w3id.org/tsomo#AirTemperature> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#AirTemperature> <http://www.w3.org/2000/01/rdf-schema#label> "air temperature"@en .
+<https://w3id.org/tsomo#AirTemperature> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#AssessmentMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#AssessmentMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "A documented calculation method by which a thermal assessment is carried out."@en .
+<https://w3id.org/tsomo#AssessmentMethod> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#AssessmentMethod> <http://www.w3.org/2000/01/rdf-schema#label> "Assessment Method"@en .
+<https://w3id.org/tsomo#AssessmentMethod> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Plan> .
+<https://w3id.org/tsomo#AssessmentMethod> <http://www.w3.org/2004/02/skos/core#scopeNote> "The standard and edition that define a method are cited with dcterms:source on the method instance."@en .
+<https://w3id.org/tsomo#AssessmentMethod> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ClothingInsulation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ClothingInsulation> <http://www.w3.org/2000/01/rdf-schema#comment> "A personal thermal parameter giving the thermal insulation provided by an occupant's clothing."@en .
+<https://w3id.org/tsomo#ClothingInsulation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ClothingInsulation> <http://www.w3.org/2000/01/rdf-schema#label> "Clothing Insulation"@en .
+<https://w3id.org/tsomo#ClothingInsulation> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#PersonalThermalParameter> .
+<https://w3id.org/tsomo#ClothingInsulation> <http://www.w3.org/2004/02/skos/core#scopeNote> "The QUDT unit for clo is unit:CLO (http://qudt.org/vocab/unit/CLO)."@en .
+<https://w3id.org/tsomo#ClothingInsulation> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/2000/01/rdf-schema#comment> "A single answer given within thermal feedback, expressed as one point of one rating scale."@en .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/2000/01/rdf-schema#label> "Feedback Response"@en .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ofo#Result> .
+<https://w3id.org/tsomo#FeedbackResponse> <http://www.w3.org/2004/02/skos/core#scopeNote> "A response reaches its student, session and response time through the thermal feedback that reports it (inverse of ofo:hasFeedbackResult)."@en .
+<https://w3id.org/tsomo#FeedbackResponse> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#MET> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://qudt.org/schema/qudt/Unit> .
+<https://w3id.org/tsomo#MET> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#MET> <http://www.w3.org/2000/01/rdf-schema#comment> "The met, a unit of metabolic rate per unit of body surface area, conventionally the metabolic rate of a seated person at rest."@en .
+<https://w3id.org/tsomo#MET> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#MET> <http://www.w3.org/2000/01/rdf-schema#label> "met"@en .
+<https://w3id.org/tsomo#MET> <http://www.w3.org/2004/02/skos/core#scopeNote> "Defined by TSOMO because QUDT has no met unit. This is not a QUDT term. The conversion factor to watts per square metre is deliberately not asserted here; it must be taken from the thermal-comfort standard named by the project owner."@en .
+<https://w3id.org/tsomo#MET> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Temperature> .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sosa/ObservableProperty> .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://www.w3.org/2000/01/rdf-schema#comment> "The uniform temperature of an imaginary enclosure in which the radiant heat exchange of an occupant would equal that in the actual teaching space."@en .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://www.w3.org/2000/01/rdf-schema#label> "mean radiant temperature"@en .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <http://www.w3.org/2004/02/skos/core#scopeNote> "QUDT has no quantity kind for mean radiant temperature (checked 2026-12-20). The property is therefore linked to the broader quantity kind Temperature."@en .
+<https://w3id.org/tsomo#MeanRadiantTemperature> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#MetabolicRate> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#MetabolicRate> <http://www.w3.org/2000/01/rdf-schema#comment> "A personal thermal parameter giving the rate at which an occupant's body produces heat for the activity being carried out."@en .
+<https://w3id.org/tsomo#MetabolicRate> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#MetabolicRate> <http://www.w3.org/2000/01/rdf-schema#label> "Metabolic Rate"@en .
+<https://w3id.org/tsomo#MetabolicRate> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#PersonalThermalParameter> .
+<https://w3id.org/tsomo#MetabolicRate> <http://www.w3.org/2004/02/skos/core#scopeNote> "QUDT defines no met unit (checked 2026-12-20). Values in met use tsomo:MET."@en .
+<https://w3id.org/tsomo#MetabolicRate> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#OccupancyCount> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/Count> .
+<https://w3id.org/tsomo#OccupancyCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#OccupancyCount> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sosa/ObservableProperty> .
+<https://w3id.org/tsomo#OccupancyCount> <http://www.w3.org/2000/01/rdf-schema#comment> "The number of people present in a teaching space."@en .
+<https://w3id.org/tsomo#OccupancyCount> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#OccupancyCount> <http://www.w3.org/2000/01/rdf-schema#label> "occupancy count"@en .
+<https://w3id.org/tsomo#OccupancyCount> <http://www.w3.org/2004/02/skos/core#scopeNote> "An occupancy count is an observation of people present. Timetable enrolment is not an occupancy count."@en .
+<https://w3id.org/tsomo#OccupancyCount> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#PMVPPDMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#PMVPPDMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#AssessmentMethod> .
+<https://w3id.org/tsomo#PMVPPDMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "The assessment method that calculates the predicted mean vote (PMV) and the predicted percentage dissatisfied (PPD) from air temperature, mean radiant temperature, air speed, humidity, clothing insulation and metabolic rate."@en .
+<https://w3id.org/tsomo#PMVPPDMethod> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PMVPPDMethod> <http://www.w3.org/2000/01/rdf-schema#label> "PMV/PPD method"@en .
+<https://w3id.org/tsomo#PMVPPDMethod> <http://www.w3.org/2004/02/skos/core#scopeNote> "TSOMO does not assert which standard or edition is applied. A dataset that uses this method should state the standard with dcterms:source on its own description of the assessment or define a more specific method instance."@en .
+<https://w3id.org/tsomo#PMVPPDMethod> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "A recorded or assumed value of a personal factor that affects the thermal balance of an occupant and is used as an input to a thermal assessment."@en .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/2000/01/rdf-schema#label> "Personal Thermal Parameter"@en .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://qudt.org/schema/qudt/QuantityValue> .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/tsomo#PersonalThermalParameter> <http://www.w3.org/2004/02/skos/core#scopeNote> "The value is given with qudt:numericValue and qudt:hasUnit. Whether a value was recorded or assumed should be evident from its source record."@en .
+<https://w3id.org/tsomo#PersonalThermalParameter> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#PredictedMeanVote> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#PredictedMeanVote> <http://www.w3.org/2000/01/rdf-schema#comment> "A thermal-comfort indicator that predicts the mean thermal-sensation vote of a large group of people exposed to the same environment (PMV)."@en .
+<https://w3id.org/tsomo#PredictedMeanVote> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PredictedMeanVote> <http://www.w3.org/2000/01/rdf-schema#label> "Predicted Mean Vote"@en .
+<https://w3id.org/tsomo#PredictedMeanVote> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#ThermalComfortIndicator> .
+<https://w3id.org/tsomo#PredictedMeanVote> <http://www.w3.org/2004/02/skos/core#scopeNote> "Dimensionless; expressed with unit:UNITLESS."@en .
+<https://w3id.org/tsomo#PredictedMeanVote> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <http://www.w3.org/2000/01/rdf-schema#comment> "A thermal-comfort indicator that predicts the percentage of people likely to be thermally dissatisfied in a given environment (PPD)."@en .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <http://www.w3.org/2000/01/rdf-schema#label> "Predicted Percentage Dissatisfied"@en .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#ThermalComfortIndicator> .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <http://www.w3.org/2004/02/skos/core#scopeNote> "Expressed with unit:PERCENT."@en .
+<https://w3id.org/tsomo#PredictedPercentageDissatisfied> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#PreferCooler> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#PreferCooler> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#PreferCooler> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'prefer cooler' of the example three-point thermal preference scale."@en .
+<https://w3id.org/tsomo#PreferCooler> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PreferCooler> <http://www.w3.org/2000/01/rdf-schema#label> "prefer cooler"@en .
+<https://w3id.org/tsomo#PreferCooler> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#PreferCooler> <https://w3id.org/tsomo#scalePointCode> "-1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#PreferNoChange> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#PreferNoChange> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#PreferNoChange> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'no change' of the example three-point thermal preference scale."@en .
+<https://w3id.org/tsomo#PreferNoChange> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PreferNoChange> <http://www.w3.org/2000/01/rdf-schema#label> "no change"@en .
+<https://w3id.org/tsomo#PreferNoChange> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#PreferNoChange> <https://w3id.org/tsomo#scalePointCode> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#PreferWarmer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#PreferWarmer> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#PreferWarmer> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'prefer warmer' of the example three-point thermal preference scale."@en .
+<https://w3id.org/tsomo#PreferWarmer> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#PreferWarmer> <http://www.w3.org/2000/01/rdf-schema#label> "prefer warmer"@en .
+<https://w3id.org/tsomo#PreferWarmer> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#PreferWarmer> <https://w3id.org/tsomo#scalePointCode> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#RatingScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#RatingScale> <http://www.w3.org/2000/01/rdf-schema#comment> "An ordered set of scale points from which the answer to a feedback question is chosen."@en .
+<https://w3id.org/tsomo#RatingScale> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#RatingScale> <http://www.w3.org/2000/01/rdf-schema#label> "Rating Scale"@en .
+<https://w3id.org/tsomo#RatingScale> <http://www.w3.org/2004/02/skos/core#scopeNote> "Scales are configurable. The scales defined as individuals in TSOMO are examples and may be replaced or extended by any feedback system."@en .
+<https://w3id.org/tsomo#RatingScale> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#RelativeHumidity> <http://qudt.org/schema/qudt/hasQuantityKind> <http://qudt.org/vocab/quantitykind/RelativeHumidity> .
+<https://w3id.org/tsomo#RelativeHumidity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#RelativeHumidity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/ns/sosa/ObservableProperty> .
+<https://w3id.org/tsomo#RelativeHumidity> <http://www.w3.org/2000/01/rdf-schema#comment> "The relative humidity of the air in a teaching space."@en .
+<https://w3id.org/tsomo#RelativeHumidity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#RelativeHumidity> <http://www.w3.org/2000/01/rdf-schema#label> "relative humidity"@en .
+<https://w3id.org/tsomo#RelativeHumidity> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#ScalePoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ScalePoint> <http://www.w3.org/2000/01/rdf-schema#comment> "One selectable value of a rating scale, identified by a numerical code and a label."@en .
+<https://w3id.org/tsomo#ScalePoint> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ScalePoint> <http://www.w3.org/2000/01/rdf-schema#label> "Scale Point"@en .
+<https://w3id.org/tsomo#ScalePoint> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationCold> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationCold> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationCold> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'cold' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationCold> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationCold> <http://www.w3.org/2000/01/rdf-schema#label> "cold"@en .
+<https://w3id.org/tsomo#SensationCold> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationCold> <https://w3id.org/tsomo#scalePointCode> "-3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SensationCool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationCool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationCool> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'cool' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationCool> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationCool> <http://www.w3.org/2000/01/rdf-schema#label> "cool"@en .
+<https://w3id.org/tsomo#SensationCool> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationCool> <https://w3id.org/tsomo#scalePointCode> "-2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SensationHot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationHot> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationHot> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'hot' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationHot> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationHot> <http://www.w3.org/2000/01/rdf-schema#label> "hot"@en .
+<https://w3id.org/tsomo#SensationHot> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationHot> <https://w3id.org/tsomo#scalePointCode> "3"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SensationNeutral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationNeutral> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationNeutral> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'neutral' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationNeutral> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationNeutral> <http://www.w3.org/2000/01/rdf-schema#label> "neutral"@en .
+<https://w3id.org/tsomo#SensationNeutral> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationNeutral> <https://w3id.org/tsomo#scalePointCode> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SensationSlightlyCool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationSlightlyCool> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationSlightlyCool> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'slightly cool' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationSlightlyCool> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationSlightlyCool> <http://www.w3.org/2000/01/rdf-schema#label> "slightly cool"@en .
+<https://w3id.org/tsomo#SensationSlightlyCool> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationSlightlyCool> <https://w3id.org/tsomo#scalePointCode> "-1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'slightly warm' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <http://www.w3.org/2000/01/rdf-schema#label> "slightly warm"@en .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationSlightlyWarm> <https://w3id.org/tsomo#scalePointCode> "1"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SensationWarm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SensationWarm> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#SensationWarm> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'warm' of the example seven-point thermal sensation scale."@en .
+<https://w3id.org/tsomo#SensationWarm> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SensationWarm> <http://www.w3.org/2000/01/rdf-schema#label> "warm"@en .
+<https://w3id.org/tsomo#SensationWarm> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SensationWarm> <https://w3id.org/tsomo#scalePointCode> "2"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#RatingScale> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <http://www.w3.org/2000/01/rdf-schema#comment> "An example rating scale for thermal sensation with seven points from cold to hot."@en .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <http://www.w3.org/2000/01/rdf-schema#label> "seven-point thermal sensation scale"@en .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <http://www.w3.org/2004/02/skos/core#scopeNote> "Example scale. The codes -3 to +3 are a default and should be checked against the survey instrument actually used."@en .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationCold> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationCool> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationHot> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationNeutral> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationSlightlyCool> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationSlightlyWarm> .
+<https://w3id.org/tsomo#SevenPointThermalSensationScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#SensationWarm> .
+<https://w3id.org/tsomo#SourceRecord> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#SourceRecord> <http://www.w3.org/2000/01/rdf-schema#comment> "A single record in a source dataset, such as a row of a timetable export, a sensor log or a survey export, from which one or more resources in the knowledge graph were produced."@en .
+<https://w3id.org/tsomo#SourceRecord> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#SourceRecord> <http://www.w3.org/2000/01/rdf-schema#label> "Source Record"@en .
+<https://w3id.org/tsomo#SourceRecord> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/tsomo#SourceRecord> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/2000/01/rdf-schema#comment> "A person enrolled at a higher-education institution who attends teaching sessions and may give thermal feedback."@en .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/2000/01/rdf-schema#label> "Student"@en .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Person> .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ofo#Person> .
+<https://w3id.org/tsomo#Student> <http://www.w3.org/2004/02/skos/core#scopeNote> "A student may be represented only by a pseudonymous identifier (tsomo:pseudonymousIdentifier). TSOMO does not require, and does not define properties for, names or other directly identifying data."@en .
+<https://w3id.org/tsomo#Student> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#StudentGroup> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#StudentGroup> <http://www.w3.org/2000/01/rdf-schema#comment> "A set of students who are timetabled to attend teaching sessions together, such as a module cohort or a seminar group."@en .
+<https://w3id.org/tsomo#StudentGroup> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#StudentGroup> <http://www.w3.org/2000/01/rdf-schema#label> "Student Group"@en .
+<https://w3id.org/tsomo#StudentGroup> <http://www.w3.org/2004/02/skos/core#scopeNote> "Not modelled as prov:Collection, because prov:hadMember has range prov:Entity and would classify every student as a PROV entity."@en .
+<https://w3id.org/tsomo#StudentGroup> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#TeachingActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#TeachingActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "A kind of teaching and learning activity, such as a lecture, seminar, tutorial, laboratory class or examination, that is delivered in teaching sessions."@en .
+<https://w3id.org/tsomo#TeachingActivity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#TeachingActivity> <http://www.w3.org/2000/01/rdf-schema#label> "Teaching Activity"@en .
+<https://w3id.org/tsomo#TeachingActivity> <http://www.w3.org/2004/02/skos/core#scopeNote> "An instance stands for a kind of activity and is shared by every session of that kind. TSOMO does not fix the list of kinds; the list is supplied by the institution's timetable data."@en .
+<https://w3id.org/tsomo#TeachingActivity> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#TeachingSession> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#TeachingSession> <http://www.w3.org/2000/01/rdf-schema#comment> "A single timetabled occurrence of teaching, held in one teaching space over one time interval, in which one teaching activity is delivered to one or more student groups."@en .
+<https://w3id.org/tsomo#TeachingSession> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#TeachingSession> <http://www.w3.org/2000/01/rdf-schema#label> "Teaching Session"@en .
+<https://w3id.org/tsomo#TeachingSession> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/tsomo#TeachingSession> <http://www.w3.org/2004/02/skos/core#scopeNote> "The teaching session is the central contextual entity of TSOMO. Observations, thermal assessments and thermal feedback are linked to the session in which they arose, not only to the room. A session is an activity that has a time interval (time:hasTime); it is not itself a time interval."@en .
+<https://w3id.org/tsomo#TeachingSession> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#TeachingSpace> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#TeachingSpace> <http://www.w3.org/2000/01/rdf-schema#comment> "A space in a higher-education building in which timetabled teaching sessions take place, such as a lecture theatre, seminar room, classroom or teaching laboratory."@en .
+<https://w3id.org/tsomo#TeachingSpace> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#TeachingSpace> <http://www.w3.org/2000/01/rdf-schema#label> "Teaching Space"@en .
+<https://w3id.org/tsomo#TeachingSpace> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/bot#Space> .
+<https://w3id.org/tsomo#TeachingSpace> <http://www.w3.org/2004/02/skos/core#scopeNote> "Instances are expected to be derived from a building information model. The BIM identifier of the space is recorded with tsomo:bimIdentifier."@en .
+<https://w3id.org/tsomo#TeachingSpace> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#ThermalAcceptabilityResponse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalAcceptabilityResponse> <http://www.w3.org/2000/01/rdf-schema#comment> "A feedback response stating whether the student finds the thermal environment acceptable."@en .
+<https://w3id.org/tsomo#ThermalAcceptabilityResponse> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalAcceptabilityResponse> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Acceptability Response"@en .
+<https://w3id.org/tsomo#ThermalAcceptabilityResponse> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#FeedbackResponse> .
+<https://w3id.org/tsomo#ThermalAcceptabilityResponse> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThermalAssessment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#comment> "A calculation that applies an assessment method to environmental observations and personal thermal parameters of a teaching session and produces thermal-comfort indicators."@en .
+<https://w3id.org/tsomo#ThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Assessment"@en .
+<https://w3id.org/tsomo#ThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/tsomo#ThermalAssessment> <http://www.w3.org/2004/02/skos/core#scopeNote> "The time or interval to which the assessment applies is given with time:hasTime."@en .
+<https://w3id.org/tsomo#ThermalAssessment> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThermalComfortCriterion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalComfortCriterion> <http://www.w3.org/2000/01/rdf-schema#comment> "A stated limit or range against which an environmental observation or a thermal-comfort indicator is judged."@en .
+<https://w3id.org/tsomo#ThermalComfortCriterion> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalComfortCriterion> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Comfort Criterion"@en .
+<https://w3id.org/tsomo#ThermalComfortCriterion> <http://www.w3.org/2004/02/skos/core#scopeNote> "TSOMO defines no criterion instances and asserts no limit values. Each criterion instance should cite the standard, edition and category it is taken from with dcterms:source."@en .
+<https://w3id.org/tsomo#ThermalComfortCriterion> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/2000/01/rdf-schema#comment> "A calculated value that summarises the expected thermal comfort of occupants and is produced by a thermal assessment."@en .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Comfort Indicator"@en .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://qudt.org/schema/qudt/QuantityValue> .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Entity> .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <http://www.w3.org/2004/02/skos/core#scopeNote> "The value is given with qudt:numericValue and qudt:hasUnit."@en .
+<https://w3id.org/tsomo#ThermalComfortIndicator> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#comment> "An act in which one student states how they experience the thermal environment of a teaching session, yielding one or more feedback responses."@en .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Feedback"@en .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <http://www.w3.org/ns/prov#Activity> .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/ofo#Feedback> .
+<https://w3id.org/tsomo#ThermalFeedback> <http://www.w3.org/2004/02/skos/core#scopeNote> "Modelled as an act, following the definition of ofo:Feedback. The student is linked with ofo:isFeedbackOf, the session with tsomo:aboutSession, the time with tsomo:responseTime and the responses with ofo:hasFeedbackResult. prov:wasAttributedTo is not used because its domain is prov:Entity, which is disjoint with prov:Activity."@en .
+<https://w3id.org/tsomo#ThermalFeedback> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThermalPreferenceResponse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalPreferenceResponse> <http://www.w3.org/2000/01/rdf-schema#comment> "A feedback response stating whether the student would prefer the thermal environment to be warmer, cooler or unchanged."@en .
+<https://w3id.org/tsomo#ThermalPreferenceResponse> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalPreferenceResponse> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Preference Response"@en .
+<https://w3id.org/tsomo#ThermalPreferenceResponse> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#FeedbackResponse> .
+<https://w3id.org/tsomo#ThermalPreferenceResponse> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThermalSensationResponse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Class> .
+<https://w3id.org/tsomo#ThermalSensationResponse> <http://www.w3.org/2000/01/rdf-schema#comment> "A feedback response stating how warm or cool the student feels."@en .
+<https://w3id.org/tsomo#ThermalSensationResponse> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThermalSensationResponse> <http://www.w3.org/2000/01/rdf-schema#label> "Thermal Sensation Response"@en .
+<https://w3id.org/tsomo#ThermalSensationResponse> <http://www.w3.org/2000/01/rdf-schema#subClassOf> <https://w3id.org/tsomo#FeedbackResponse> .
+<https://w3id.org/tsomo#ThermalSensationResponse> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#RatingScale> .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <http://www.w3.org/2000/01/rdf-schema#comment> "An example rating scale for thermal preference with three points: prefer cooler, no change, prefer warmer."@en .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <http://www.w3.org/2000/01/rdf-schema#label> "three-point thermal preference scale"@en .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <http://www.w3.org/2004/02/skos/core#scopeNote> "Example scale. The codes -1, 0 and +1 are a default and should be checked against the survey instrument actually used."@en .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#PreferCooler> .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#PreferNoChange> .
+<https://w3id.org/tsomo#ThreePointThermalPreferenceScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#PreferWarmer> .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#RatingScale> .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <http://www.w3.org/2000/01/rdf-schema#comment> "An example rating scale for thermal acceptability with two points: acceptable and unacceptable."@en .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <http://www.w3.org/2000/01/rdf-schema#label> "two-point thermal acceptability scale"@en .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <http://www.w3.org/2004/02/skos/core#scopeNote> "Example scale. The codes 1 and 0 are a default and should be checked against the survey instrument actually used."@en .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#Acceptable> .
+<https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale> <https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#Unacceptable> .
+<https://w3id.org/tsomo#Unacceptable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#NamedIndividual> .
+<https://w3id.org/tsomo#Unacceptable> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#Unacceptable> <http://www.w3.org/2000/01/rdf-schema#comment> "Scale point 'unacceptable' of the example two-point thermal acceptability scale."@en .
+<https://w3id.org/tsomo#Unacceptable> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#Unacceptable> <http://www.w3.org/2000/01/rdf-schema#label> "unacceptable"@en .
+<https://w3id.org/tsomo#Unacceptable> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#Unacceptable> <https://w3id.org/tsomo#scalePointCode> "0"^^<http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#aboutSession> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#aboutSession> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates thermal feedback to the teaching session it is about."@en .
+<https://w3id.org/tsomo#aboutSession> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalFeedback> .
+<https://w3id.org/tsomo#aboutSession> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#aboutSession> <http://www.w3.org/2000/01/rdf-schema#label> "about session"@en .
+<https://w3id.org/tsomo#aboutSession> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#aboutSession> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#assesses> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#assesses> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a thermal assessment to the teaching session whose conditions it assesses."@en .
+<https://w3id.org/tsomo#assesses> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#assesses> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#assesses> <http://www.w3.org/2000/01/rdf-schema#label> "assesses"@en .
+<https://w3id.org/tsomo#assesses> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#assesses> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#bimIdentifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#bimIdentifier> <http://www.w3.org/2000/01/rdf-schema#comment> "The identifier of a teaching space in the building information model from which it was derived, for example an IFC GlobalId."@en .
+<https://w3id.org/tsomo#bimIdentifier> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSpace> .
+<https://w3id.org/tsomo#bimIdentifier> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#bimIdentifier> <http://www.w3.org/2000/01/rdf-schema#label> "BIM identifier"@en .
+<https://w3id.org/tsomo#bimIdentifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/tsomo#bimIdentifier> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/2000/01/rdf-schema#comment> "States that an environmental observation or a thermal-comfort indicator meets a thermal-comfort criterion."@en .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/2000/01/rdf-schema#label> "complies with"@en .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ThermalComfortCriterion> .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/2002/07/owl#propertyDisjointWith> <https://w3id.org/tsomo#doesNotComplyWith> .
+<https://w3id.org/tsomo#compliesWith> <http://www.w3.org/2004/02/skos/core#scopeNote> "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator. The statement records an asserted outcome; TSOMO does not derive it."@en .
+<https://w3id.org/tsomo#compliesWith> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#conceptualModule> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#AnnotationProperty> .
+<https://w3id.org/tsomo#conceptualModule> <http://www.w3.org/2000/01/rdf-schema#comment> "Names the TSOMO conceptual module to which a term belongs: Teaching Space, Student, Teaching Activity or Feedback. Terms that connect modules are assigned to the module of their subject. The modules are a documentation device and are not separate ontologies."@en .
+<https://w3id.org/tsomo#conceptualModule> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#conceptualModule> <http://www.w3.org/2000/01/rdf-schema#label> "conceptual module"@en .
+<https://w3id.org/tsomo#doesNotComplyWith> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#doesNotComplyWith> <http://www.w3.org/2000/01/rdf-schema#comment> "States that an environmental observation or a thermal-comfort indicator fails to meet a thermal-comfort criterion."@en .
+<https://w3id.org/tsomo#doesNotComplyWith> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#doesNotComplyWith> <http://www.w3.org/2000/01/rdf-schema#label> "does not comply with"@en .
+<https://w3id.org/tsomo#doesNotComplyWith> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ThermalComfortCriterion> .
+<https://w3id.org/tsomo#doesNotComplyWith> <http://www.w3.org/2004/02/skos/core#scopeNote> "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator."@en .
+<https://w3id.org/tsomo#doesNotComplyWith> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#hasApplicableCriterion> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasApplicableCriterion> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a thermal assessment to a thermal-comfort criterion that applies to the session it assesses."@en .
+<https://w3id.org/tsomo#hasApplicableCriterion> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#hasApplicableCriterion> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasApplicableCriterion> <http://www.w3.org/2000/01/rdf-schema#label> "has applicable criterion"@en .
+<https://w3id.org/tsomo#hasApplicableCriterion> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ThermalComfortCriterion> .
+<https://w3id.org/tsomo#hasApplicableCriterion> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a thermal assessment to a thermal-comfort indicator it produced."@en .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/2000/01/rdf-schema#label> "has indicator result"@en .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ThermalComfortIndicator> .
+<https://w3id.org/tsomo#hasIndicatorResult> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#generated> .
+<https://w3id.org/tsomo#hasIndicatorResult> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a teaching session to an environmental or occupancy observation made in its teaching space during the session."@en .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/2000/01/rdf-schema#label> "has observation"@en .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/sosa/Observation> .
+<https://w3id.org/tsomo#hasObservation> <http://www.w3.org/2004/02/skos/core#scopeNote> "The feature of interest of the observation remains the teaching space (sosa:hasFeatureOfInterest). This property adds the session context. Environmental and occupancy observations are distinguished by sosa:observedProperty."@en .
+<https://w3id.org/tsomo#hasObservation> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#hasScalePoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasScalePoint> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a rating scale to one of its scale points."@en .
+<https://w3id.org/tsomo#hasScalePoint> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#RatingScale> .
+<https://w3id.org/tsomo#hasScalePoint> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasScalePoint> <http://www.w3.org/2000/01/rdf-schema#label> "has scale point"@en .
+<https://w3id.org/tsomo#hasScalePoint> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#hasScalePoint> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a resource in the knowledge graph to the source record from which it was produced."@en .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/2000/01/rdf-schema#label> "has source record"@en .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#SourceRecord> .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasInfluencedBy> .
+<https://w3id.org/tsomo#hasSourceRecord> <http://www.w3.org/2004/02/skos/core#scopeNote> "Defined so that one property traces sessions, observations, feedback and assessments (PROV activities) as well as responses, indicators and parameters (PROV entities). prov:wasDerivedFrom cannot be used for the former because its domain is prov:Entity."@en .
+<https://w3id.org/tsomo#hasSourceRecord> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#hasStudent> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasStudent> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a student group to a student who is a member of it."@en .
+<https://w3id.org/tsomo#hasStudent> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#StudentGroup> .
+<https://w3id.org/tsomo#hasStudent> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasStudent> <http://www.w3.org/2000/01/rdf-schema#label> "has student"@en .
+<https://w3id.org/tsomo#hasStudent> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#Student> .
+<https://w3id.org/tsomo#hasStudent> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#hasStudentGroup> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasStudentGroup> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a teaching session to a student group timetabled to attend it."@en .
+<https://w3id.org/tsomo#hasStudentGroup> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#hasStudentGroup> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasStudentGroup> <http://www.w3.org/2000/01/rdf-schema#label> "has student group"@en .
+<https://w3id.org/tsomo#hasStudentGroup> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#StudentGroup> .
+<https://w3id.org/tsomo#hasStudentGroup> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#hasTeachingActivity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasTeachingActivity> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a teaching session to the kind of teaching activity delivered in it."@en .
+<https://w3id.org/tsomo#hasTeachingActivity> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#hasTeachingActivity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasTeachingActivity> <http://www.w3.org/2000/01/rdf-schema#label> "has teaching activity"@en .
+<https://w3id.org/tsomo#hasTeachingActivity> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#TeachingActivity> .
+<https://w3id.org/tsomo#hasTeachingActivity> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a teaching session to a thermal assessment of the conditions during that session."@en .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#label> "has thermal assessment"@en .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#hasThermalAssessment> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/tsomo#assesses> .
+<https://w3id.org/tsomo#hasThermalAssessment> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a teaching session to thermal feedback given about it."@en .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#label> "has thermal feedback"@en .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ThermalFeedback> .
+<https://w3id.org/tsomo#hasThermalFeedback> <http://www.w3.org/2002/07/owl#inverseOf> <https://w3id.org/tsomo#aboutSession> .
+<https://w3id.org/tsomo#hasThermalFeedback> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#lowerLimit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#lowerLimit> <http://www.w3.org/2000/01/rdf-schema#comment> "The lowest value that meets a thermal-comfort criterion."@en .
+<https://w3id.org/tsomo#lowerLimit> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalComfortCriterion> .
+<https://w3id.org/tsomo#lowerLimit> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#lowerLimit> <http://www.w3.org/2000/01/rdf-schema#label> "lower limit"@en .
+<https://w3id.org/tsomo#lowerLimit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/tsomo#lowerLimit> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#occursIn> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#occursIn> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a teaching session to the teaching space in which it is held."@en .
+<https://w3id.org/tsomo#occursIn> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSession> .
+<https://w3id.org/tsomo#occursIn> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#occursIn> <http://www.w3.org/2000/01/rdf-schema#label> "occurs in"@en .
+<https://w3id.org/tsomo#occursIn> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#TeachingSpace> .
+<https://w3id.org/tsomo#occursIn> <https://w3id.org/tsomo#conceptualModule> "Teaching Activity" .
+<https://w3id.org/tsomo#originalResponse> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#originalResponse> <http://www.w3.org/2000/01/rdf-schema#comment> "The answer exactly as it was recorded in the source record, before it was mapped to a scale point."@en .
+<https://w3id.org/tsomo#originalResponse> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#FeedbackResponse> .
+<https://w3id.org/tsomo#originalResponse> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#originalResponse> <http://www.w3.org/2000/01/rdf-schema#label> "original response"@en .
+<https://w3id.org/tsomo#originalResponse> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/tsomo#originalResponse> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <http://www.w3.org/2000/01/rdf-schema#comment> "An identifier that stands for a student in the data without revealing who the student is."@en .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#Student> .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <http://www.w3.org/2000/01/rdf-schema#label> "pseudonymous identifier"@en .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/tsomo#pseudonymousIdentifier> <https://w3id.org/tsomo#conceptualModule> "Student" .
+<https://w3id.org/tsomo#responseTime> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#responseTime> <http://www.w3.org/2000/01/rdf-schema#comment> "The date and time at which thermal feedback was submitted."@en .
+<https://w3id.org/tsomo#responseTime> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalFeedback> .
+<https://w3id.org/tsomo#responseTime> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#responseTime> <http://www.w3.org/2000/01/rdf-schema#label> "response time"@en .
+<https://w3id.org/tsomo#responseTime> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#dateTime> .
+<https://w3id.org/tsomo#responseTime> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#scalePointCode> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#scalePointCode> <http://www.w3.org/2000/01/rdf-schema#comment> "The numerical code of a scale point within its rating scale."@en .
+<https://w3id.org/tsomo#scalePointCode> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#scalePointCode> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#scalePointCode> <http://www.w3.org/2000/01/rdf-schema#label> "scale point code"@en .
+<https://w3id.org/tsomo#scalePointCode> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#integer> .
+<https://w3id.org/tsomo#scalePointCode> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/2000/01/rdf-schema#comment> "The number of students a teaching space is designed to seat."@en .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#TeachingSpace> .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/2000/01/rdf-schema#label> "seating capacity"@en .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#nonNegativeInteger> .
+<https://w3id.org/tsomo#seatingCapacity> <http://www.w3.org/2004/02/skos/core#scopeNote> "Used to relate an observed occupancy count to the size of the space. It is a design value, not an observation."@en .
+<https://w3id.org/tsomo#seatingCapacity> <https://w3id.org/tsomo#conceptualModule> "Teaching Space" .
+<https://w3id.org/tsomo#selectedScalePoint> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#selectedScalePoint> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a feedback response to the scale point the student chose."@en .
+<https://w3id.org/tsomo#selectedScalePoint> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#FeedbackResponse> .
+<https://w3id.org/tsomo#selectedScalePoint> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#selectedScalePoint> <http://www.w3.org/2000/01/rdf-schema#label> "selected scale point"@en .
+<https://w3id.org/tsomo#selectedScalePoint> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#ScalePoint> .
+<https://w3id.org/tsomo#selectedScalePoint> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <http://www.w3.org/2000/01/rdf-schema#comment> "The identifier of the dataset or file that contains a source record."@en .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#SourceRecord> .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <http://www.w3.org/2000/01/rdf-schema#label> "source dataset identifier"@en .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/tsomo#sourceDatasetIdentifier> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <http://www.w3.org/2000/01/rdf-schema#comment> "The identifier of a source record within its dataset, such as a row number or a primary key."@en .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#SourceRecord> .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <http://www.w3.org/2000/01/rdf-schema#label> "source record identifier"@en .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#string> .
+<https://w3id.org/tsomo#sourceRecordIdentifier> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#upperLimit> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#DatatypeProperty> .
+<https://w3id.org/tsomo#upperLimit> <http://www.w3.org/2000/01/rdf-schema#comment> "The highest value that meets a thermal-comfort criterion."@en .
+<https://w3id.org/tsomo#upperLimit> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalComfortCriterion> .
+<https://w3id.org/tsomo#upperLimit> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#upperLimit> <http://www.w3.org/2000/01/rdf-schema#label> "upper limit"@en .
+<https://w3id.org/tsomo#upperLimit> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/2001/XMLSchema#decimal> .
+<https://w3id.org/tsomo#upperLimit> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#usesMethod> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#usesMethod> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a thermal assessment to the assessment method it applies."@en .
+<https://w3id.org/tsomo#usesMethod> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#usesMethod> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#usesMethod> <http://www.w3.org/2000/01/rdf-schema#label> "uses method"@en .
+<https://w3id.org/tsomo#usesMethod> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#AssessmentMethod> .
+<https://w3id.org/tsomo#usesMethod> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a thermal assessment to an observation whose result was an input to the calculation."@en .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2000/01/rdf-schema#label> "uses observation"@en .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2000/01/rdf-schema#range> <http://www.w3.org/ns/sosa/Observation> .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#wasInformedBy> .
+<https://w3id.org/tsomo#usesObservation> <http://www.w3.org/2004/02/skos/core#scopeNote> "A sub-property of prov:wasInformedBy, not prov:used: an observation is an act, and the SOSA-to-PROV alignment (http://www.w3.org/ns/sosa/prov/) maps sosa:Observation to prov:Activity."@en .
+<https://w3id.org/tsomo#usesObservation> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a thermal assessment to a personal thermal parameter that was an input to the calculation."@en .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#ThermalAssessment> .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/2000/01/rdf-schema#label> "uses personal parameter"@en .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#PersonalThermalParameter> .
+<https://w3id.org/tsomo#usesPersonalParameter> <http://www.w3.org/2000/01/rdf-schema#subPropertyOf> <http://www.w3.org/ns/prov#used> .
+<https://w3id.org/tsomo#usesPersonalParameter> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo#usesRatingScale> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#ObjectProperty> .
+<https://w3id.org/tsomo#usesRatingScale> <http://www.w3.org/2000/01/rdf-schema#comment> "Relates a feedback response to the rating scale on which it is expressed."@en .
+<https://w3id.org/tsomo#usesRatingScale> <http://www.w3.org/2000/01/rdf-schema#domain> <https://w3id.org/tsomo#FeedbackResponse> .
+<https://w3id.org/tsomo#usesRatingScale> <http://www.w3.org/2000/01/rdf-schema#isDefinedBy> <https://w3id.org/tsomo> .
+<https://w3id.org/tsomo#usesRatingScale> <http://www.w3.org/2000/01/rdf-schema#label> "uses rating scale"@en .
+<https://w3id.org/tsomo#usesRatingScale> <http://www.w3.org/2000/01/rdf-schema#range> <https://w3id.org/tsomo#RatingScale> .
+<https://w3id.org/tsomo#usesRatingScale> <https://w3id.org/tsomo#conceptualModule> "Feedback" .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/created> "2026-12-20"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/creator> "Ibrahim Motawa" .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/creator> "Safwan Abdel Aal" .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/description> "TSOMO supports occupant-centric management of higher-education teaching spaces. It connects BIM-derived teaching spaces, timetabled teaching sessions, teaching and learning activities, students and student groups, observed occupancy, environmental observations, personal thermal parameters, calculated thermal-comfort indicators and student thermal feedback, and it keeps the provenance of the source records from which these data were produced. The teaching session is the central contextual entity. The demonstration domain is student thermal comfort in university teaching spaces."@en .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/license> <https://creativecommons.org/licenses/by/4.0/> .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/modified> "2026-12-20"^^<http://www.w3.org/2001/XMLSchema#date> .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/publisher> <https://ror.org/01yp9g959> .
+<https://w3id.org/tsomo> <http://purl.org/dc/terms/title> "Teaching Space Occupant Management Ontology (TSOMO)"@en .
+<https://w3id.org/tsomo> <http://purl.org/vocab/vann/preferredNamespacePrefix> "tsomo" .
+<https://w3id.org/tsomo> <http://purl.org/vocab/vann/preferredNamespaceUri> "https://w3id.org/tsomo#" .
+<https://w3id.org/tsomo> <http://www.w3.org/1999/02/22-rdf-syntax-ns#type> <http://www.w3.org/2002/07/owl#Ontology> .
+<https://w3id.org/tsomo> <http://www.w3.org/2002/07/owl#versionIRI> <https://w3id.org/tsomo/0.1.0> .
+<https://w3id.org/tsomo> <http://www.w3.org/2002/07/owl#versionInfo> "0.1.0-dev" .
+<https://w3id.org/tsomo> <http://www.w3.org/2004/02/skos/core#scopeNote> "Out of scope for this version: automated HVAC control, energy optimisation, control strategies, academic-performance prediction, causal effects of thermal conditions on learning, a complete digital twin, and AI-agent decision-making. These are possible future applications only."@en .
+<https://w3id.org/tsomo> <https://schema.org/codeRepository> <https://github.com/sabdelaal/TSOMO> .
+<https://w3id.org/tsomo> <https://w3id.org/mod#status> "Ontology Specification Draft" .

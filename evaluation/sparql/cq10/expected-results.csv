@@ -1,0 +1,9 @@
+sessionA,spaceA,activityA,groupA,airTemperatureA,relativeHumidityA,meanSensationA,sessionB,spaceB,activityB,groupB,airTemperatureB,relativeHumidityB,meanSensationB,supports,sourceDataset,sourceRecord
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 1,illustrative-sensor-log.csv,row-1
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 1,illustrative-survey.csv,row-1
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 1,illustrative-survey.csv,row-2
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 1,illustrative-survey.csv,row-3
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 3,illustrative-sensor-log.csv,row-3
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 3,illustrative-survey.csv,row-6
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 3,illustrative-survey.csv,row-7
+Session 1,Room A (illustrative lecture theatre),Lecture,Group 1,21.5,45,-0.33,Session 3,Room B (illustrative seminar room),Lecture,Group 1,21.6,46,-1,Session 3,illustrative-survey.csv,row-8

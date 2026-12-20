@@ -1,0 +1,65 @@
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix : <https://w3id.org/tsomo/provenance#> .
+
+# Provenance of TSOMO 0.1.0-dev: what the ontology was derived from and which
+# tools produced the generated files. Authorship is a placeholder until the
+# project owner supplies it. Authors supplied 2026-12-20.
+
+<https://w3id.org/tsomo/0.1.0> a prov:Entity ;
+    dcterms:title "Teaching Space Occupant Management Ontology (TSOMO), working version 0.1.0-dev" ;
+    prov:specializationOf <https://w3id.org/tsomo> ;
+    prov:wasAttributedTo :safwan-abdel-aal , :ibrahim-motawa ;
+    prov:wasGeneratedBy :authoring ;
+    prov:wasDerivedFrom <https://w3id.org/bot#> ,
+        <http://www.w3.org/ns/sosa/> ,
+        <http://www.w3.org/2006/time> ,
+        <http://www.w3.org/ns/prov-o#> ,
+        <http://qudt.org/schema/qudt> ,
+        <http://qudt.org/vocab/unit> ,
+        <http://qudt.org/vocab/quantitykind> ,
+        <https://w3id.org/ofo#> .
+
+:safwan-abdel-aal a prov:Person ; rdfs:label "Safwan Abdel Aal" ; prov:actedOnBehalfOf <https://ror.org/01yp9g959> .
+:ibrahim-motawa a prov:Person ; rdfs:label "Ibrahim Motawa" ; prov:actedOnBehalfOf <https://ror.org/01yp9g959> .
+<https://ror.org/01yp9g959> a prov:Organization ; rdfs:label "Ulster University" .
+
+:assistant a prov:SoftwareAgent ;
+    rdfs:label "Claude (AI coding assistant, Anthropic)" ;
+    rdfs:comment "Drafted the ontology, shapes, queries, scripts, documentation and the illustrative dataset under the direction of the project owner." ;
+    prov:actedOnBehalfOf :safwan-abdel-aal .
+
+:authoring a prov:Activity ;
+    rdfs:label "Authoring of ontology/tsomo.ttl" ;
+    prov:startedAtTime "2026-12-20T00:00:00Z"^^xsd:dateTime ;
+    prov:wasAssociatedWith :safwan-abdel-aal , :ibrahim-motawa , :assistant ;
+    prov:used :requirements , :reuse-review .
+
+:requirements a prov:Entity ;
+    rdfs:label "Purpose, scope and ten competency questions supplied by the project owner" ;
+    rdfs:seeAlso <https://github.com/sabdelaal/TSOMO/blob/main/competency-questions/competency-questions.md> .
+
+:reuse-review a prov:Entity ;
+    rdfs:label "Review of external ontologies as served on 2026-12-20" ;
+    rdfs:seeAlso <https://github.com/sabdelaal/TSOMO/blob/main/docs/ontology-reuse-matrix.md> .
+
+:reference-repository a prov:Entity ;
+    rdfs:label "OCCO repository, used as a reference for repository structure and procedure only" ;
+    rdfs:comment "No text, class, evaluation result or generated documentation was copied from it." ;
+    rdfs:seeAlso <https://github.com/saiframahii/saiframahii.github.io/tree/main/occo> .
+
+:serialisation a prov:Activity ;
+    rdfs:label "Generation of RDF/XML, JSON-LD, N-Triples (rdflib) and OWL/XML (ROBOT) from tsomo.ttl" ;
+    prov:used <https://w3id.org/tsomo/0.1.0> ;
+    prov:wasAssociatedWith :rdflib , :robot .
+
+:documentation a prov:Activity ;
+    rdfs:label "Generation of HTML documentation and WebVOWL data from tsomo.ttl" ;
+    prov:used <https://w3id.org/tsomo/0.1.0> ;
+    prov:wasAssociatedWith :widoco .
+
+:rdflib a prov:SoftwareAgent ; rdfs:label "rdflib 7.6.0" ; rdfs:seeAlso <https://github.com/RDFLib/rdflib> .
+:robot a prov:SoftwareAgent ; rdfs:label "ROBOT 1.9.11" ; rdfs:seeAlso <https://github.com/ontodev/robot> .
+:widoco a prov:SoftwareAgent ; rdfs:label "WIDOCO 1.4.26" ; rdfs:seeAlso <https://github.com/dgarijo/Widoco> .

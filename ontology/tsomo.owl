@@ -1,0 +1,3405 @@
+<?xml version="1.0"?>
+<Ontology xmlns="http://www.w3.org/2002/07/owl#"
+     xml:base="https://w3id.org/tsomo"
+     xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+     xmlns:xml="http://www.w3.org/XML/1998/namespace"
+     xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+     xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+     ontologyIRI="https://w3id.org/tsomo"
+     versionIRI="https://w3id.org/tsomo/0.1.0">
+    <Prefix name="bot" IRI="https://w3id.org/bot#"/>
+    <Prefix name="mod" IRI="https://w3id.org/mod#"/>
+    <Prefix name="ofo" IRI="https://w3id.org/ofo#"/>
+    <Prefix name="owl" IRI="http://www.w3.org/2002/07/owl#"/>
+    <Prefix name="rdf" IRI="http://www.w3.org/1999/02/22-rdf-syntax-ns#"/>
+    <Prefix name="xml" IRI="http://www.w3.org/XML/1998/namespace"/>
+    <Prefix name="xsd" IRI="http://www.w3.org/2001/XMLSchema#"/>
+    <Prefix name="prov" IRI="http://www.w3.org/ns/prov#"/>
+    <Prefix name="qudt" IRI="http://qudt.org/schema/qudt/"/>
+    <Prefix name="rdfs" IRI="http://www.w3.org/2000/01/rdf-schema#"/>
+    <Prefix name="skos" IRI="http://www.w3.org/2004/02/skos/core#"/>
+    <Prefix name="sosa" IRI="http://www.w3.org/ns/sosa/"/>
+    <Prefix name="time" IRI="http://www.w3.org/2006/time#"/>
+    <Prefix name="unit" IRI="http://qudt.org/vocab/unit/"/>
+    <Prefix name="vann" IRI="http://purl.org/vocab/vann/"/>
+    <Prefix name="tsomo" IRI="https://w3id.org/tsomo#"/>
+    <Prefix name="schema" IRI="https://schema.org/"/>
+    <Prefix name="dcterms" IRI="http://purl.org/dc/terms/"/>
+    <Prefix name="quantitykind" IRI="http://qudt.org/vocab/quantitykind/"/>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:created"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#date">2026-12-20</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:creator"/>
+        <Literal>Ibrahim Motawa</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:creator"/>
+        <Literal>Safwan Abdel Aal</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:description"/>
+        <Literal xml:lang="en">TSOMO supports occupant-centric management of higher-education teaching spaces. It connects BIM-derived teaching spaces, timetabled teaching sessions, teaching and learning activities, students and student groups, observed occupancy, environmental observations, personal thermal parameters, calculated thermal-comfort indicators and student thermal feedback, and it keeps the provenance of the source records from which these data were produced. The teaching session is the central contextual entity. The demonstration domain is student thermal comfort in university teaching spaces.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:license"/>
+        <IRI>https://creativecommons.org/licenses/by/4.0/</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:modified"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#date">2026-12-20</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:publisher"/>
+        <IRI>https://ror.org/01yp9g959</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="dcterms:title"/>
+        <Literal xml:lang="en">Teaching Space Occupant Management Ontology (TSOMO)</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="vann:preferredNamespacePrefix"/>
+        <Literal>tsomo</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="vann:preferredNamespaceUri"/>
+        <Literal>https://w3id.org/tsomo#</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="owl:versionInfo"/>
+        <Literal>0.1.0-dev</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <Literal xml:lang="en">Out of scope for this version: automated HVAC control, energy optimisation, control strategies, academic-performance prediction, causal effects of thermal conditions on learning, a complete digital twin, and AI-agent decision-making. These are possible future applications only.</Literal>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="schema:codeRepository"/>
+        <IRI>https://github.com/sabdelaal/TSOMO</IRI>
+    </Annotation>
+    <Annotation>
+        <AnnotationProperty abbreviatedIRI="mod:status"/>
+        <Literal>Ontology Specification Draft</Literal>
+    </Annotation>
+    <Declaration>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="qudt:QuantityValue"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="qudt:Unit"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="time:Instant"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="time:Interval"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="time:TemporalEntity"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="prov:Agent"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="prov:Person"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="prov:Plan"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="sosa:ObservableProperty"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="sosa:Observation"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="sosa:Sensor"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="bot:Space"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="ofo:Feedback"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="ofo:Person"/>
+    </Declaration>
+    <Declaration>
+        <Class abbreviatedIRI="ofo:Result"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#AssessmentMethod"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ClothingInsulation"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#FeedbackResponse"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#MetabolicRate"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PersonalThermalParameter"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PredictedMeanVote"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#PredictedPercentageDissatisfied"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#RatingScale"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ScalePoint"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#SourceRecord"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#Student"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#StudentGroup"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TeachingActivity"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TeachingSession"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#TeachingSpace"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalAcceptabilityResponse"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalAssessment"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalComfortCriterion"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalComfortIndicator"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalFeedback"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalPreferenceResponse"/>
+    </Declaration>
+    <Declaration>
+        <Class IRI="#ThermalSensationResponse"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="qudt:hasUnit"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="time:hasBeginning"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="time:hasEnd"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="time:hasTime"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="prov:generated"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="prov:used"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="prov:wasInfluencedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="prov:wasInformedBy"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="sosa:hasFeatureOfInterest"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="sosa:hasResult"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="sosa:madeBySensor"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="sosa:observedProperty"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="sosa:phenomenonTime"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="ofo:hasFeedbackResult"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty abbreviatedIRI="ofo:isFeedbackOf"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#aboutSession"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#assesses"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#compliesWith"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#doesNotComplyWith"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasApplicableCriterion"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasIndicatorResult"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasObservation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasScalePoint"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasSourceRecord"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasStudent"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasStudentGroup"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasTeachingActivity"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasThermalAssessment"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#hasThermalFeedback"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#occursIn"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#selectedScalePoint"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesMethod"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesObservation"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesPersonalParameter"/>
+    </Declaration>
+    <Declaration>
+        <ObjectProperty IRI="#usesRatingScale"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI="time:inXSDDateTimeStamp"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty abbreviatedIRI="sosa:resultTime"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#bimIdentifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#lowerLimit"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#originalResponse"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#pseudonymousIdentifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#responseTime"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#scalePointCode"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#seatingCapacity"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#sourceDatasetIdentifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#sourceRecordIdentifier"/>
+    </Declaration>
+    <Declaration>
+        <DataProperty IRI="#upperLimit"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="quantitykind:Count"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="quantitykind:DryBulbTemperature"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="quantitykind:RelativeHumidity"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="quantitykind:Speed"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="quantitykind:Temperature"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="quantitykind:ThermalInsulance"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:CLO"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:DEG_C"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:M-PER-SEC"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:NUM"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:PERCENT"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:PERCENT_RH"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual abbreviatedIRI="unit:UNITLESS"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Acceptable"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#AirSpeed"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#AirTemperature"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#MET"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#MeanRadiantTemperature"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#OccupancyCount"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PMVPPDMethod"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PreferCooler"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PreferNoChange"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#PreferWarmer"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#RelativeHumidity"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationCold"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationCool"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationHot"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationNeutral"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationSlightlyCool"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationSlightlyWarm"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SensationWarm"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#ThreePointThermalPreferenceScale"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#TwoPointThermalAcceptabilityScale"/>
+    </Declaration>
+    <Declaration>
+        <NamedIndividual IRI="#Unacceptable"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:created"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:creator"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:description"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:license"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:modified"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:publisher"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:source"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="dcterms:title"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="vann:preferredNamespacePrefix"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="vann:preferredNamespaceUri"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="qudt:numericValue"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="skos:example"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="schema:codeRepository"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty abbreviatedIRI="mod:status"/>
+    </Declaration>
+    <Declaration>
+        <AnnotationProperty IRI="#conceptualModule"/>
+    </Declaration>
+    <Declaration>
+        <Datatype abbreviatedIRI="xsd:date"/>
+    </Declaration>
+    <SubClassOf>
+        <Class abbreviatedIRI="time:Instant"/>
+        <Class abbreviatedIRI="time:TemporalEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="time:Interval"/>
+        <Class abbreviatedIRI="time:TemporalEntity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="prov:Person"/>
+        <Class abbreviatedIRI="prov:Agent"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class abbreviatedIRI="prov:Plan"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#AssessmentMethod"/>
+        <Class abbreviatedIRI="prov:Plan"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ClothingInsulation"/>
+        <Class IRI="#PersonalThermalParameter"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FeedbackResponse"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#FeedbackResponse"/>
+        <Class abbreviatedIRI="ofo:Result"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#MetabolicRate"/>
+        <Class IRI="#PersonalThermalParameter"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PersonalThermalParameter"/>
+        <Class abbreviatedIRI="qudt:QuantityValue"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PersonalThermalParameter"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PredictedMeanVote"/>
+        <Class IRI="#ThermalComfortIndicator"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#PredictedPercentageDissatisfied"/>
+        <Class IRI="#ThermalComfortIndicator"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#SourceRecord"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Student"/>
+        <Class abbreviatedIRI="prov:Person"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#Student"/>
+        <Class abbreviatedIRI="ofo:Person"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#TeachingSession"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#TeachingSpace"/>
+        <Class abbreviatedIRI="bot:Space"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalAcceptabilityResponse"/>
+        <Class IRI="#FeedbackResponse"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalAssessment"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalComfortIndicator"/>
+        <Class abbreviatedIRI="qudt:QuantityValue"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalComfortIndicator"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalFeedback"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalFeedback"/>
+        <Class abbreviatedIRI="ofo:Feedback"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalPreferenceResponse"/>
+        <Class IRI="#FeedbackResponse"/>
+    </SubClassOf>
+    <SubClassOf>
+        <Class IRI="#ThermalSensationResponse"/>
+        <Class IRI="#FeedbackResponse"/>
+    </SubClassOf>
+    <DisjointClasses>
+        <Class abbreviatedIRI="prov:Activity"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </DisjointClasses>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:Count"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:DryBulbTemperature"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:RelativeHumidity"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:Speed"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:Temperature"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:ThermalInsulance"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:CLO"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:DEG_C"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:M-PER-SEC"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:NUM"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:PERCENT"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:PERCENT_RH"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual abbreviatedIRI="unit:UNITLESS"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#Acceptable"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="sosa:ObservableProperty"/>
+        <NamedIndividual IRI="#AirSpeed"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="sosa:ObservableProperty"/>
+        <NamedIndividual IRI="#AirTemperature"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="qudt:Unit"/>
+        <NamedIndividual IRI="#MET"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="sosa:ObservableProperty"/>
+        <NamedIndividual IRI="#MeanRadiantTemperature"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="sosa:ObservableProperty"/>
+        <NamedIndividual IRI="#OccupancyCount"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#AssessmentMethod"/>
+        <NamedIndividual IRI="#PMVPPDMethod"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#PreferCooler"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#PreferNoChange"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#PreferWarmer"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class abbreviatedIRI="sosa:ObservableProperty"/>
+        <NamedIndividual IRI="#RelativeHumidity"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationCold"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationCool"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationHot"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationNeutral"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationSlightlyCool"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationSlightlyWarm"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#SensationWarm"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#RatingScale"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#RatingScale"/>
+        <NamedIndividual IRI="#ThreePointThermalPreferenceScale"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#RatingScale"/>
+        <NamedIndividual IRI="#TwoPointThermalAcceptabilityScale"/>
+    </ClassAssertion>
+    <ClassAssertion>
+        <Class IRI="#ScalePoint"/>
+        <NamedIndividual IRI="#Unacceptable"/>
+    </ClassAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+        <NamedIndividual IRI="#AirSpeed"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:Speed"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+        <NamedIndividual IRI="#AirTemperature"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:DryBulbTemperature"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+        <NamedIndividual IRI="#MeanRadiantTemperature"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:Temperature"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+        <NamedIndividual IRI="#OccupancyCount"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:Count"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+        <NamedIndividual IRI="#RelativeHumidity"/>
+        <NamedIndividual abbreviatedIRI="quantitykind:RelativeHumidity"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationCold"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationCool"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationHot"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationNeutral"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationSlightlyCool"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationSlightlyWarm"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#SevenPointThermalSensationScale"/>
+        <NamedIndividual IRI="#SensationWarm"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#ThreePointThermalPreferenceScale"/>
+        <NamedIndividual IRI="#PreferCooler"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#ThreePointThermalPreferenceScale"/>
+        <NamedIndividual IRI="#PreferNoChange"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#ThreePointThermalPreferenceScale"/>
+        <NamedIndividual IRI="#PreferWarmer"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#TwoPointThermalAcceptabilityScale"/>
+        <NamedIndividual IRI="#Acceptable"/>
+    </ObjectPropertyAssertion>
+    <ObjectPropertyAssertion>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <NamedIndividual IRI="#TwoPointThermalAcceptabilityScale"/>
+        <NamedIndividual IRI="#Unacceptable"/>
+    </ObjectPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#Acceptable"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#PreferCooler"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">-1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#PreferNoChange"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#PreferWarmer"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationCold"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">-3</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationCool"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">-2</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationHot"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">3</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationNeutral"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationSlightlyCool"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">-1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationSlightlyWarm"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">1</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#SensationWarm"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">2</Literal>
+    </DataPropertyAssertion>
+    <DataPropertyAssertion>
+        <DataProperty IRI="#scalePointCode"/>
+        <NamedIndividual IRI="#Unacceptable"/>
+        <Literal datatypeIRI="http://www.w3.org/2001/XMLSchema#integer">0</Literal>
+    </DataPropertyAssertion>
+    <SubObjectPropertyOf>
+        <ObjectProperty abbreviatedIRI="time:hasBeginning"/>
+        <ObjectProperty abbreviatedIRI="time:hasTime"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty abbreviatedIRI="time:hasEnd"/>
+        <ObjectProperty abbreviatedIRI="time:hasTime"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty abbreviatedIRI="prov:used"/>
+        <ObjectProperty abbreviatedIRI="prov:wasInfluencedBy"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty abbreviatedIRI="prov:wasInformedBy"/>
+        <ObjectProperty abbreviatedIRI="prov:wasInfluencedBy"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasIndicatorResult"/>
+        <ObjectProperty abbreviatedIRI="prov:generated"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#hasSourceRecord"/>
+        <ObjectProperty abbreviatedIRI="prov:wasInfluencedBy"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#usesObservation"/>
+        <ObjectProperty abbreviatedIRI="prov:wasInformedBy"/>
+    </SubObjectPropertyOf>
+    <SubObjectPropertyOf>
+        <ObjectProperty IRI="#usesPersonalParameter"/>
+        <ObjectProperty abbreviatedIRI="prov:used"/>
+    </SubObjectPropertyOf>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#aboutSession"/>
+        <ObjectProperty IRI="#hasThermalFeedback"/>
+    </InverseObjectProperties>
+    <InverseObjectProperties>
+        <ObjectProperty IRI="#assesses"/>
+        <ObjectProperty IRI="#hasThermalAssessment"/>
+    </InverseObjectProperties>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="time:hasBeginning"/>
+        <Class abbreviatedIRI="time:TemporalEntity"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="time:hasEnd"/>
+        <Class abbreviatedIRI="time:TemporalEntity"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="prov:generated"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="prov:used"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="prov:wasInformedBy"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="ofo:hasFeedbackResult"/>
+        <Class abbreviatedIRI="ofo:Feedback"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty abbreviatedIRI="ofo:isFeedbackOf"/>
+        <Class abbreviatedIRI="ofo:Feedback"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#aboutSession"/>
+        <Class IRI="#ThermalFeedback"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#assesses"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasApplicableCriterion"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasIndicatorResult"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasObservation"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <Class IRI="#RatingScale"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasStudent"/>
+        <Class IRI="#StudentGroup"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasStudentGroup"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasTeachingActivity"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasThermalAssessment"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#hasThermalFeedback"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#occursIn"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#selectedScalePoint"/>
+        <Class IRI="#FeedbackResponse"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesMethod"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesObservation"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesPersonalParameter"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyDomain>
+        <ObjectProperty IRI="#usesRatingScale"/>
+        <Class IRI="#FeedbackResponse"/>
+    </ObjectPropertyDomain>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="qudt:hasQuantityKind"/>
+        <Class abbreviatedIRI="qudt:QuantityKind"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="qudt:hasUnit"/>
+        <Class abbreviatedIRI="qudt:Unit"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="time:hasBeginning"/>
+        <Class abbreviatedIRI="time:Instant"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="time:hasEnd"/>
+        <Class abbreviatedIRI="time:Instant"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="time:hasTime"/>
+        <Class abbreviatedIRI="time:TemporalEntity"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="prov:generated"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="prov:used"/>
+        <Class abbreviatedIRI="prov:Entity"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="prov:wasInformedBy"/>
+        <Class abbreviatedIRI="prov:Activity"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="ofo:hasFeedbackResult"/>
+        <Class abbreviatedIRI="ofo:Result"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty abbreviatedIRI="ofo:isFeedbackOf"/>
+        <Class abbreviatedIRI="ofo:Person"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#aboutSession"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#assesses"/>
+        <Class IRI="#TeachingSession"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#compliesWith"/>
+        <Class IRI="#ThermalComfortCriterion"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#doesNotComplyWith"/>
+        <Class IRI="#ThermalComfortCriterion"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasApplicableCriterion"/>
+        <Class IRI="#ThermalComfortCriterion"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasIndicatorResult"/>
+        <Class IRI="#ThermalComfortIndicator"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasObservation"/>
+        <Class abbreviatedIRI="sosa:Observation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasScalePoint"/>
+        <Class IRI="#ScalePoint"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasSourceRecord"/>
+        <Class IRI="#SourceRecord"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasStudent"/>
+        <Class IRI="#Student"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasStudentGroup"/>
+        <Class IRI="#StudentGroup"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasTeachingActivity"/>
+        <Class IRI="#TeachingActivity"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasThermalAssessment"/>
+        <Class IRI="#ThermalAssessment"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#hasThermalFeedback"/>
+        <Class IRI="#ThermalFeedback"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#occursIn"/>
+        <Class IRI="#TeachingSpace"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#selectedScalePoint"/>
+        <Class IRI="#ScalePoint"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesMethod"/>
+        <Class IRI="#AssessmentMethod"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesObservation"/>
+        <Class abbreviatedIRI="sosa:Observation"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesPersonalParameter"/>
+        <Class IRI="#PersonalThermalParameter"/>
+    </ObjectPropertyRange>
+    <ObjectPropertyRange>
+        <ObjectProperty IRI="#usesRatingScale"/>
+        <Class IRI="#RatingScale"/>
+    </ObjectPropertyRange>
+    <DisjointObjectProperties>
+        <ObjectProperty IRI="#compliesWith"/>
+        <ObjectProperty IRI="#doesNotComplyWith"/>
+    </DisjointObjectProperties>
+    <DataPropertyDomain>
+        <DataProperty abbreviatedIRI="time:inXSDDateTimeStamp"/>
+        <Class abbreviatedIRI="time:Instant"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#bimIdentifier"/>
+        <Class IRI="#TeachingSpace"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#lowerLimit"/>
+        <Class IRI="#ThermalComfortCriterion"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#originalResponse"/>
+        <Class IRI="#FeedbackResponse"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#pseudonymousIdentifier"/>
+        <Class IRI="#Student"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#responseTime"/>
+        <Class IRI="#ThermalFeedback"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#scalePointCode"/>
+        <Class IRI="#ScalePoint"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#seatingCapacity"/>
+        <Class IRI="#TeachingSpace"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#sourceDatasetIdentifier"/>
+        <Class IRI="#SourceRecord"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#sourceRecordIdentifier"/>
+        <Class IRI="#SourceRecord"/>
+    </DataPropertyDomain>
+    <DataPropertyDomain>
+        <DataProperty IRI="#upperLimit"/>
+        <Class IRI="#ThermalComfortCriterion"/>
+    </DataPropertyDomain>
+    <DataPropertyRange>
+        <DataProperty abbreviatedIRI="time:inXSDDateTimeStamp"/>
+        <Datatype abbreviatedIRI="xsd:dateTimeStamp"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty abbreviatedIRI="sosa:resultTime"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#bimIdentifier"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#lowerLimit"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#originalResponse"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#pseudonymousIdentifier"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#responseTime"/>
+        <Datatype abbreviatedIRI="xsd:dateTime"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#scalePointCode"/>
+        <Datatype abbreviatedIRI="xsd:integer"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#seatingCapacity"/>
+        <Datatype abbreviatedIRI="xsd:nonNegativeInteger"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#sourceDatasetIdentifier"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#sourceRecordIdentifier"/>
+        <Datatype abbreviatedIRI="xsd:string"/>
+    </DataPropertyRange>
+    <DataPropertyRange>
+        <DataProperty IRI="#upperLimit"/>
+        <Datatype abbreviatedIRI="xsd:decimal"/>
+    </DataPropertyRange>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>qudt:QuantityKind</AbbreviatedIRI>
+        <IRI>http://qudt.org/schema/qudt</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>qudt:QuantityKind</AbbreviatedIRI>
+        <Literal>Quantity Kind</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>qudt:QuantityValue</AbbreviatedIRI>
+        <IRI>http://qudt.org/schema/qudt</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>qudt:QuantityValue</AbbreviatedIRI>
+        <Literal>Quantity value</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>qudt:Unit</AbbreviatedIRI>
+        <IRI>http://qudt.org/schema/qudt</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>qudt:Unit</AbbreviatedIRI>
+        <Literal>Unit</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>qudt:hasQuantityKind</AbbreviatedIRI>
+        <IRI>http://qudt.org/schema/qudt</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>qudt:hasQuantityKind</AbbreviatedIRI>
+        <Literal>has quantity kind</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>qudt:hasUnit</AbbreviatedIRI>
+        <IRI>http://qudt.org/schema/qudt</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>qudt:hasUnit</AbbreviatedIRI>
+        <Literal>has unit</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>qudt:numericValue</AbbreviatedIRI>
+        <IRI>http://qudt.org/schema/qudt</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>qudt:numericValue</AbbreviatedIRI>
+        <Literal>numeric value</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>quantitykind:Count</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/quantitykind</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>quantitykind:Count</AbbreviatedIRI>
+        <Literal>Count</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>quantitykind:DryBulbTemperature</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/quantitykind</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>quantitykind:DryBulbTemperature</AbbreviatedIRI>
+        <Literal>Dry Bulb Temperature</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>quantitykind:RelativeHumidity</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/quantitykind</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>quantitykind:RelativeHumidity</AbbreviatedIRI>
+        <Literal>Relative Humidity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>quantitykind:Speed</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/quantitykind</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>quantitykind:Speed</AbbreviatedIRI>
+        <Literal>Speed</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>quantitykind:Temperature</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/quantitykind</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>quantitykind:Temperature</AbbreviatedIRI>
+        <Literal>Temperature</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>quantitykind:ThermalInsulance</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/quantitykind</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>quantitykind:ThermalInsulance</AbbreviatedIRI>
+        <Literal>Thermal Insulance</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:CLO</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:CLO</AbbreviatedIRI>
+        <Literal>Clo</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:DEG_C</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:DEG_C</AbbreviatedIRI>
+        <Literal>Degree Celsius</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:M-PER-SEC</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:M-PER-SEC</AbbreviatedIRI>
+        <Literal>Metre per Second</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:NUM</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:NUM</AbbreviatedIRI>
+        <Literal>Number</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:PERCENT</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:PERCENT</AbbreviatedIRI>
+        <Literal>Percent</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:PERCENT_RH</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:PERCENT_RH</AbbreviatedIRI>
+        <Literal>Percent Relative Humidity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>unit:UNITLESS</AbbreviatedIRI>
+        <IRI>http://qudt.org/vocab/unit</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>unit:UNITLESS</AbbreviatedIRI>
+        <Literal>Unitless</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:Instant</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:Instant</AbbreviatedIRI>
+        <Literal xml:lang="en">Time instant</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:Interval</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:Interval</AbbreviatedIRI>
+        <Literal xml:lang="en">Time interval</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:TemporalEntity</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:TemporalEntity</AbbreviatedIRI>
+        <Literal xml:lang="en">Temporal entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:hasBeginning</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:hasBeginning</AbbreviatedIRI>
+        <Literal xml:lang="en">has beginning</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:hasEnd</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:hasEnd</AbbreviatedIRI>
+        <Literal xml:lang="en">has end</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:hasTime</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:hasTime</AbbreviatedIRI>
+        <Literal xml:lang="en">has time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>time:inXSDDateTimeStamp</AbbreviatedIRI>
+        <IRI>http://www.w3.org/2006/time</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>time:inXSDDateTimeStamp</AbbreviatedIRI>
+        <Literal xml:lang="en">in XSD Date-Time-Stamp</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:Activity</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:Activity</AbbreviatedIRI>
+        <Literal>Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:Agent</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:Agent</AbbreviatedIRI>
+        <Literal>Agent</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:Entity</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:Entity</AbbreviatedIRI>
+        <Literal>Entity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:Person</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:Person</AbbreviatedIRI>
+        <Literal>Person</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:Plan</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:Plan</AbbreviatedIRI>
+        <Literal>Plan</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:generated</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:generated</AbbreviatedIRI>
+        <Literal>generated</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:used</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:used</AbbreviatedIRI>
+        <Literal>used</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:wasInfluencedBy</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:wasInfluencedBy</AbbreviatedIRI>
+        <Literal>wasInfluencedBy</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>prov:wasInformedBy</AbbreviatedIRI>
+        <IRI>http://www.w3.org/ns/prov-o#</IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>prov:wasInformedBy</AbbreviatedIRI>
+        <Literal>wasInformedBy</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:ObservableProperty</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:ObservableProperty</AbbreviatedIRI>
+        <Literal xml:lang="en">Observable Property</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:Observation</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:Observation</AbbreviatedIRI>
+        <Literal xml:lang="en">Observation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:Sensor</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:Sensor</AbbreviatedIRI>
+        <Literal xml:lang="en">Sensor</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:hasFeatureOfInterest</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:hasFeatureOfInterest</AbbreviatedIRI>
+        <Literal xml:lang="en">has feature of interest</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:hasResult</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:hasResult</AbbreviatedIRI>
+        <Literal xml:lang="en">has result</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:madeBySensor</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:madeBySensor</AbbreviatedIRI>
+        <Literal xml:lang="en">made by sensor</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:observedProperty</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:observedProperty</AbbreviatedIRI>
+        <Literal xml:lang="en">observed property</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:phenomenonTime</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:phenomenonTime</AbbreviatedIRI>
+        <Literal xml:lang="en">phenomenon time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>sosa:resultTime</AbbreviatedIRI>
+        <AbbreviatedIRI>sosa:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>sosa:resultTime</AbbreviatedIRI>
+        <Literal xml:lang="en">result time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>https://ror.org/01yp9g959</IRI>
+        <Literal xml:lang="en">Ulster University</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>bot:Space</AbbreviatedIRI>
+        <AbbreviatedIRI>bot:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>bot:Space</AbbreviatedIRI>
+        <Literal xml:lang="en">Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>ofo:Feedback</AbbreviatedIRI>
+        <AbbreviatedIRI>ofo:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>ofo:Feedback</AbbreviatedIRI>
+        <Literal xml:lang="en">Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>ofo:Person</AbbreviatedIRI>
+        <AbbreviatedIRI>ofo:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>ofo:Person</AbbreviatedIRI>
+        <Literal xml:lang="en">Person</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>ofo:Result</AbbreviatedIRI>
+        <AbbreviatedIRI>ofo:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>ofo:Result</AbbreviatedIRI>
+        <Literal xml:lang="en">Result</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>ofo:hasFeedbackResult</AbbreviatedIRI>
+        <AbbreviatedIRI>ofo:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>ofo:hasFeedbackResult</AbbreviatedIRI>
+        <Literal xml:lang="en">has feedback result</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <AbbreviatedIRI>ofo:isFeedbackOf</AbbreviatedIRI>
+        <AbbreviatedIRI>ofo:</AbbreviatedIRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <AbbreviatedIRI>ofo:isFeedbackOf</AbbreviatedIRI>
+        <Literal xml:lang="en">is feedback of</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Acceptable</IRI>
+        <Literal xml:lang="en">Scale point &apos;acceptable&apos; of the example two-point thermal acceptability scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Acceptable</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Acceptable</IRI>
+        <Literal xml:lang="en">acceptable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#Acceptable</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AirSpeed</IRI>
+        <Literal xml:lang="en">The speed of air movement in a teaching space, irrespective of direction.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#AirSpeed</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AirSpeed</IRI>
+        <Literal xml:lang="en">air speed</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#AirSpeed</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AirTemperature</IRI>
+        <Literal xml:lang="en">The temperature of the air in a teaching space.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#AirTemperature</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AirTemperature</IRI>
+        <Literal xml:lang="en">air temperature</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#AirTemperature</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#AssessmentMethod</IRI>
+        <Literal xml:lang="en">A documented calculation method by which a thermal assessment is carried out.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#AssessmentMethod</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#AssessmentMethod</IRI>
+        <Literal xml:lang="en">Assessment Method</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#AssessmentMethod</IRI>
+        <Literal xml:lang="en">The standard and edition that define a method are cited with dcterms:source on the method instance.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#AssessmentMethod</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ClothingInsulation</IRI>
+        <Literal xml:lang="en">A personal thermal parameter giving the thermal insulation provided by an occupant&apos;s clothing.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ClothingInsulation</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ClothingInsulation</IRI>
+        <Literal xml:lang="en">Clothing Insulation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#ClothingInsulation</IRI>
+        <Literal xml:lang="en">The QUDT unit for clo is unit:CLO (http://qudt.org/vocab/unit/CLO).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ClothingInsulation</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#FeedbackResponse</IRI>
+        <Literal xml:lang="en">A single answer given within thermal feedback, expressed as one point of one rating scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#FeedbackResponse</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#FeedbackResponse</IRI>
+        <Literal xml:lang="en">Feedback Response</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#FeedbackResponse</IRI>
+        <Literal xml:lang="en">A response reaches its student, session and response time through the thermal feedback that reports it (inverse of ofo:hasFeedbackResult).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#FeedbackResponse</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MET</IRI>
+        <Literal xml:lang="en">The met, a unit of metabolic rate per unit of body surface area, conventionally the metabolic rate of a seated person at rest.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#MET</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#MET</IRI>
+        <Literal xml:lang="en">met</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#MET</IRI>
+        <Literal xml:lang="en">Defined by TSOMO because QUDT has no met unit. This is not a QUDT term. The conversion factor to watts per square metre is deliberately not asserted here; it must be taken from the thermal-comfort standard named by the project owner.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#MET</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MeanRadiantTemperature</IRI>
+        <Literal xml:lang="en">The uniform temperature of an imaginary enclosure in which the radiant heat exchange of an occupant would equal that in the actual teaching space.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#MeanRadiantTemperature</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#MeanRadiantTemperature</IRI>
+        <Literal xml:lang="en">mean radiant temperature</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#MeanRadiantTemperature</IRI>
+        <Literal xml:lang="en">QUDT has no quantity kind for mean radiant temperature (checked 2026-12-20). The property is therefore linked to the broader quantity kind Temperature.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#MeanRadiantTemperature</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#MetabolicRate</IRI>
+        <Literal xml:lang="en">A personal thermal parameter giving the rate at which an occupant&apos;s body produces heat for the activity being carried out.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#MetabolicRate</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#MetabolicRate</IRI>
+        <Literal xml:lang="en">Metabolic Rate</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#MetabolicRate</IRI>
+        <Literal xml:lang="en">QUDT defines no met unit (checked 2026-12-20). Values in met use tsomo:MET.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#MetabolicRate</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#OccupancyCount</IRI>
+        <Literal xml:lang="en">The number of people present in a teaching space.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#OccupancyCount</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#OccupancyCount</IRI>
+        <Literal xml:lang="en">occupancy count</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#OccupancyCount</IRI>
+        <Literal xml:lang="en">An occupancy count is an observation of people present. Timetable enrolment is not an occupancy count.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#OccupancyCount</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PMVPPDMethod</IRI>
+        <Literal xml:lang="en">The assessment method that calculates the predicted mean vote (PMV) and the predicted percentage dissatisfied (PPD) from air temperature, mean radiant temperature, air speed, humidity, clothing insulation and metabolic rate.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PMVPPDMethod</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PMVPPDMethod</IRI>
+        <Literal xml:lang="en">PMV/PPD method</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#PMVPPDMethod</IRI>
+        <Literal xml:lang="en">TSOMO does not assert which standard or edition is applied. A dataset that uses this method should state the standard with dcterms:source on its own description of the assessment or define a more specific method instance.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PMVPPDMethod</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PersonalThermalParameter</IRI>
+        <Literal xml:lang="en">A recorded or assumed value of a personal factor that affects the thermal balance of an occupant and is used as an input to a thermal assessment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PersonalThermalParameter</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PersonalThermalParameter</IRI>
+        <Literal xml:lang="en">Personal Thermal Parameter</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#PersonalThermalParameter</IRI>
+        <Literal xml:lang="en">The value is given with qudt:numericValue and qudt:hasUnit. Whether a value was recorded or assumed should be evident from its source record.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PersonalThermalParameter</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PredictedMeanVote</IRI>
+        <Literal xml:lang="en">A thermal-comfort indicator that predicts the mean thermal-sensation vote of a large group of people exposed to the same environment (PMV).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PredictedMeanVote</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PredictedMeanVote</IRI>
+        <Literal xml:lang="en">Predicted Mean Vote</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#PredictedMeanVote</IRI>
+        <Literal xml:lang="en">Dimensionless; expressed with unit:UNITLESS.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PredictedMeanVote</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PredictedPercentageDissatisfied</IRI>
+        <Literal xml:lang="en">A thermal-comfort indicator that predicts the percentage of people likely to be thermally dissatisfied in a given environment (PPD).</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PredictedPercentageDissatisfied</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PredictedPercentageDissatisfied</IRI>
+        <Literal xml:lang="en">Predicted Percentage Dissatisfied</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#PredictedPercentageDissatisfied</IRI>
+        <Literal xml:lang="en">Expressed with unit:PERCENT.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PredictedPercentageDissatisfied</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PreferCooler</IRI>
+        <Literal xml:lang="en">Scale point &apos;prefer cooler&apos; of the example three-point thermal preference scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PreferCooler</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PreferCooler</IRI>
+        <Literal xml:lang="en">prefer cooler</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PreferCooler</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PreferNoChange</IRI>
+        <Literal xml:lang="en">Scale point &apos;no change&apos; of the example three-point thermal preference scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PreferNoChange</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PreferNoChange</IRI>
+        <Literal xml:lang="en">no change</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PreferNoChange</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#PreferWarmer</IRI>
+        <Literal xml:lang="en">Scale point &apos;prefer warmer&apos; of the example three-point thermal preference scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#PreferWarmer</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#PreferWarmer</IRI>
+        <Literal xml:lang="en">prefer warmer</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#PreferWarmer</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RatingScale</IRI>
+        <Literal xml:lang="en">An ordered set of scale points from which the answer to a feedback question is chosen.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#RatingScale</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#RatingScale</IRI>
+        <Literal xml:lang="en">Rating Scale</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#RatingScale</IRI>
+        <Literal xml:lang="en">Scales are configurable. The scales defined as individuals in TSOMO are examples and may be replaced or extended by any feedback system.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#RatingScale</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#RelativeHumidity</IRI>
+        <Literal xml:lang="en">The relative humidity of the air in a teaching space.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#RelativeHumidity</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#RelativeHumidity</IRI>
+        <Literal xml:lang="en">relative humidity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#RelativeHumidity</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ScalePoint</IRI>
+        <Literal xml:lang="en">One selectable value of a rating scale, identified by a numerical code and a label.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ScalePoint</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ScalePoint</IRI>
+        <Literal xml:lang="en">Scale Point</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ScalePoint</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationCold</IRI>
+        <Literal xml:lang="en">Scale point &apos;cold&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationCold</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationCold</IRI>
+        <Literal xml:lang="en">cold</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationCold</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationCool</IRI>
+        <Literal xml:lang="en">Scale point &apos;cool&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationCool</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationCool</IRI>
+        <Literal xml:lang="en">cool</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationCool</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationHot</IRI>
+        <Literal xml:lang="en">Scale point &apos;hot&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationHot</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationHot</IRI>
+        <Literal xml:lang="en">hot</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationHot</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationNeutral</IRI>
+        <Literal xml:lang="en">Scale point &apos;neutral&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationNeutral</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationNeutral</IRI>
+        <Literal xml:lang="en">neutral</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationNeutral</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationSlightlyCool</IRI>
+        <Literal xml:lang="en">Scale point &apos;slightly cool&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationSlightlyCool</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationSlightlyCool</IRI>
+        <Literal xml:lang="en">slightly cool</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationSlightlyCool</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationSlightlyWarm</IRI>
+        <Literal xml:lang="en">Scale point &apos;slightly warm&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationSlightlyWarm</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationSlightlyWarm</IRI>
+        <Literal xml:lang="en">slightly warm</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationSlightlyWarm</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SensationWarm</IRI>
+        <Literal xml:lang="en">Scale point &apos;warm&apos; of the example seven-point thermal sensation scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SensationWarm</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SensationWarm</IRI>
+        <Literal xml:lang="en">warm</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SensationWarm</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SevenPointThermalSensationScale</IRI>
+        <Literal xml:lang="en">An example rating scale for thermal sensation with seven points from cold to hot.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SevenPointThermalSensationScale</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SevenPointThermalSensationScale</IRI>
+        <Literal xml:lang="en">seven-point thermal sensation scale</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#SevenPointThermalSensationScale</IRI>
+        <Literal xml:lang="en">Example scale. The codes -3 to +3 are a default and should be checked against the survey instrument actually used.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SevenPointThermalSensationScale</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#SourceRecord</IRI>
+        <Literal xml:lang="en">A single record in a source dataset, such as a row of a timetable export, a sensor log or a survey export, from which one or more resources in the knowledge graph were produced.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#SourceRecord</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#SourceRecord</IRI>
+        <Literal xml:lang="en">Source Record</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#SourceRecord</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Student</IRI>
+        <Literal xml:lang="en">A person enrolled at a higher-education institution who attends teaching sessions and may give thermal feedback.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Student</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Student</IRI>
+        <Literal xml:lang="en">Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#Student</IRI>
+        <Literal xml:lang="en">A student may be represented only by a pseudonymous identifier (tsomo:pseudonymousIdentifier). TSOMO does not require, and does not define properties for, names or other directly identifying data.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#Student</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#StudentGroup</IRI>
+        <Literal xml:lang="en">A set of students who are timetabled to attend teaching sessions together, such as a module cohort or a seminar group.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#StudentGroup</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#StudentGroup</IRI>
+        <Literal xml:lang="en">Student Group</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#StudentGroup</IRI>
+        <Literal xml:lang="en">Not modelled as prov:Collection, because prov:hadMember has range prov:Entity and would classify every student as a PROV entity.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#StudentGroup</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#TeachingActivity</IRI>
+        <Literal xml:lang="en">A kind of teaching and learning activity, such as a lecture, seminar, tutorial, laboratory class or examination, that is delivered in teaching sessions.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#TeachingActivity</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#TeachingActivity</IRI>
+        <Literal xml:lang="en">Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#TeachingActivity</IRI>
+        <Literal xml:lang="en">An instance stands for a kind of activity and is shared by every session of that kind. TSOMO does not fix the list of kinds; the list is supplied by the institution&apos;s timetable data.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#TeachingActivity</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#TeachingSession</IRI>
+        <Literal xml:lang="en">A single timetabled occurrence of teaching, held in one teaching space over one time interval, in which one teaching activity is delivered to one or more student groups.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#TeachingSession</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#TeachingSession</IRI>
+        <Literal xml:lang="en">Teaching Session</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#TeachingSession</IRI>
+        <Literal xml:lang="en">The teaching session is the central contextual entity of TSOMO. Observations, thermal assessments and thermal feedback are linked to the session in which they arose, not only to the room. A session is an activity that has a time interval (time:hasTime); it is not itself a time interval.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#TeachingSession</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#TeachingSpace</IRI>
+        <Literal xml:lang="en">A space in a higher-education building in which timetabled teaching sessions take place, such as a lecture theatre, seminar room, classroom or teaching laboratory.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#TeachingSpace</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#TeachingSpace</IRI>
+        <Literal xml:lang="en">Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#TeachingSpace</IRI>
+        <Literal xml:lang="en">Instances are expected to be derived from a building information model. The BIM identifier of the space is recorded with tsomo:bimIdentifier.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#TeachingSpace</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalAcceptabilityResponse</IRI>
+        <Literal xml:lang="en">A feedback response stating whether the student finds the thermal environment acceptable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalAcceptabilityResponse</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalAcceptabilityResponse</IRI>
+        <Literal xml:lang="en">Thermal Acceptability Response</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalAcceptabilityResponse</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalAssessment</IRI>
+        <Literal xml:lang="en">A calculation that applies an assessment method to environmental observations and personal thermal parameters of a teaching session and produces thermal-comfort indicators.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalAssessment</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalAssessment</IRI>
+        <Literal xml:lang="en">Thermal Assessment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#ThermalAssessment</IRI>
+        <Literal xml:lang="en">The time or interval to which the assessment applies is given with time:hasTime.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalAssessment</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalComfortCriterion</IRI>
+        <Literal xml:lang="en">A stated limit or range against which an environmental observation or a thermal-comfort indicator is judged.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalComfortCriterion</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalComfortCriterion</IRI>
+        <Literal xml:lang="en">Thermal Comfort Criterion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#ThermalComfortCriterion</IRI>
+        <Literal xml:lang="en">TSOMO defines no criterion instances and asserts no limit values. Each criterion instance should cite the standard, edition and category it is taken from with dcterms:source.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalComfortCriterion</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalComfortIndicator</IRI>
+        <Literal xml:lang="en">A calculated value that summarises the expected thermal comfort of occupants and is produced by a thermal assessment.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalComfortIndicator</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalComfortIndicator</IRI>
+        <Literal xml:lang="en">Thermal Comfort Indicator</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#ThermalComfortIndicator</IRI>
+        <Literal xml:lang="en">The value is given with qudt:numericValue and qudt:hasUnit.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalComfortIndicator</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalFeedback</IRI>
+        <Literal xml:lang="en">An act in which one student states how they experience the thermal environment of a teaching session, yielding one or more feedback responses.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalFeedback</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalFeedback</IRI>
+        <Literal xml:lang="en">Thermal Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#ThermalFeedback</IRI>
+        <Literal xml:lang="en">Modelled as an act, following the definition of ofo:Feedback. The student is linked with ofo:isFeedbackOf, the session with tsomo:aboutSession, the time with tsomo:responseTime and the responses with ofo:hasFeedbackResult. prov:wasAttributedTo is not used because its domain is prov:Entity, which is disjoint with prov:Activity.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalFeedback</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalPreferenceResponse</IRI>
+        <Literal xml:lang="en">A feedback response stating whether the student would prefer the thermal environment to be warmer, cooler or unchanged.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalPreferenceResponse</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalPreferenceResponse</IRI>
+        <Literal xml:lang="en">Thermal Preference Response</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalPreferenceResponse</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThermalSensationResponse</IRI>
+        <Literal xml:lang="en">A feedback response stating how warm or cool the student feels.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThermalSensationResponse</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThermalSensationResponse</IRI>
+        <Literal xml:lang="en">Thermal Sensation Response</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThermalSensationResponse</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#ThreePointThermalPreferenceScale</IRI>
+        <Literal xml:lang="en">An example rating scale for thermal preference with three points: prefer cooler, no change, prefer warmer.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#ThreePointThermalPreferenceScale</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#ThreePointThermalPreferenceScale</IRI>
+        <Literal xml:lang="en">three-point thermal preference scale</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#ThreePointThermalPreferenceScale</IRI>
+        <Literal xml:lang="en">Example scale. The codes -1, 0 and +1 are a default and should be checked against the survey instrument actually used.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#ThreePointThermalPreferenceScale</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#TwoPointThermalAcceptabilityScale</IRI>
+        <Literal xml:lang="en">An example rating scale for thermal acceptability with two points: acceptable and unacceptable.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#TwoPointThermalAcceptabilityScale</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#TwoPointThermalAcceptabilityScale</IRI>
+        <Literal xml:lang="en">two-point thermal acceptability scale</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#TwoPointThermalAcceptabilityScale</IRI>
+        <Literal xml:lang="en">Example scale. The codes 1 and 0 are a default and should be checked against the survey instrument actually used.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#TwoPointThermalAcceptabilityScale</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#Unacceptable</IRI>
+        <Literal xml:lang="en">Scale point &apos;unacceptable&apos; of the example two-point thermal acceptability scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#Unacceptable</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#Unacceptable</IRI>
+        <Literal xml:lang="en">unacceptable</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#Unacceptable</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#aboutSession</IRI>
+        <Literal xml:lang="en">Relates thermal feedback to the teaching session it is about.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#aboutSession</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#aboutSession</IRI>
+        <Literal xml:lang="en">about session</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#aboutSession</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#assesses</IRI>
+        <Literal xml:lang="en">Relates a thermal assessment to the teaching session whose conditions it assesses.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#assesses</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#assesses</IRI>
+        <Literal xml:lang="en">assesses</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#assesses</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#bimIdentifier</IRI>
+        <Literal xml:lang="en">The identifier of a teaching space in the building information model from which it was derived, for example an IFC GlobalId.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#bimIdentifier</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#bimIdentifier</IRI>
+        <Literal xml:lang="en">BIM identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#bimIdentifier</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#compliesWith</IRI>
+        <Literal xml:lang="en">States that an environmental observation or a thermal-comfort indicator meets a thermal-comfort criterion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#compliesWith</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#compliesWith</IRI>
+        <Literal xml:lang="en">complies with</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#compliesWith</IRI>
+        <Literal xml:lang="en">No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator. The statement records an asserted outcome; TSOMO does not derive it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#compliesWith</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#conceptualModule</IRI>
+        <Literal xml:lang="en">Names the TSOMO conceptual module to which a term belongs: Teaching Space, Student, Teaching Activity or Feedback. Terms that connect modules are assigned to the module of their subject. The modules are a documentation device and are not separate ontologies.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#conceptualModule</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#conceptualModule</IRI>
+        <Literal xml:lang="en">conceptual module</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#doesNotComplyWith</IRI>
+        <Literal xml:lang="en">States that an environmental observation or a thermal-comfort indicator fails to meet a thermal-comfort criterion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#doesNotComplyWith</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#doesNotComplyWith</IRI>
+        <Literal xml:lang="en">does not comply with</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#doesNotComplyWith</IRI>
+        <Literal xml:lang="en">No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#doesNotComplyWith</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasApplicableCriterion</IRI>
+        <Literal xml:lang="en">Relates a thermal assessment to a thermal-comfort criterion that applies to the session it assesses.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasApplicableCriterion</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasApplicableCriterion</IRI>
+        <Literal xml:lang="en">has applicable criterion</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasApplicableCriterion</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasIndicatorResult</IRI>
+        <Literal xml:lang="en">Relates a thermal assessment to a thermal-comfort indicator it produced.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasIndicatorResult</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasIndicatorResult</IRI>
+        <Literal xml:lang="en">has indicator result</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasIndicatorResult</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasObservation</IRI>
+        <Literal xml:lang="en">Relates a teaching session to an environmental or occupancy observation made in its teaching space during the session.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasObservation</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasObservation</IRI>
+        <Literal xml:lang="en">has observation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#hasObservation</IRI>
+        <Literal xml:lang="en">The feature of interest of the observation remains the teaching space (sosa:hasFeatureOfInterest). This property adds the session context. Environmental and occupancy observations are distinguished by sosa:observedProperty.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasObservation</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasScalePoint</IRI>
+        <Literal xml:lang="en">Relates a rating scale to one of its scale points.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasScalePoint</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasScalePoint</IRI>
+        <Literal xml:lang="en">has scale point</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasScalePoint</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasSourceRecord</IRI>
+        <Literal xml:lang="en">Relates a resource in the knowledge graph to the source record from which it was produced.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasSourceRecord</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasSourceRecord</IRI>
+        <Literal xml:lang="en">has source record</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#hasSourceRecord</IRI>
+        <Literal xml:lang="en">Defined so that one property traces sessions, observations, feedback and assessments (PROV activities) as well as responses, indicators and parameters (PROV entities). prov:wasDerivedFrom cannot be used for the former because its domain is prov:Entity.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasSourceRecord</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasStudent</IRI>
+        <Literal xml:lang="en">Relates a student group to a student who is a member of it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasStudent</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasStudent</IRI>
+        <Literal xml:lang="en">has student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasStudent</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasStudentGroup</IRI>
+        <Literal xml:lang="en">Relates a teaching session to a student group timetabled to attend it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasStudentGroup</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasStudentGroup</IRI>
+        <Literal xml:lang="en">has student group</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasStudentGroup</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasTeachingActivity</IRI>
+        <Literal xml:lang="en">Relates a teaching session to the kind of teaching activity delivered in it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasTeachingActivity</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasTeachingActivity</IRI>
+        <Literal xml:lang="en">has teaching activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasTeachingActivity</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasThermalAssessment</IRI>
+        <Literal xml:lang="en">Relates a teaching session to a thermal assessment of the conditions during that session.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasThermalAssessment</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasThermalAssessment</IRI>
+        <Literal xml:lang="en">has thermal assessment</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasThermalAssessment</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#hasThermalFeedback</IRI>
+        <Literal xml:lang="en">Relates a teaching session to thermal feedback given about it.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#hasThermalFeedback</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#hasThermalFeedback</IRI>
+        <Literal xml:lang="en">has thermal feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#hasThermalFeedback</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#lowerLimit</IRI>
+        <Literal xml:lang="en">The lowest value that meets a thermal-comfort criterion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#lowerLimit</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#lowerLimit</IRI>
+        <Literal xml:lang="en">lower limit</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#lowerLimit</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#occursIn</IRI>
+        <Literal xml:lang="en">Relates a teaching session to the teaching space in which it is held.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#occursIn</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#occursIn</IRI>
+        <Literal xml:lang="en">occurs in</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#occursIn</IRI>
+        <Literal>Teaching Activity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#originalResponse</IRI>
+        <Literal xml:lang="en">The answer exactly as it was recorded in the source record, before it was mapped to a scale point.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#originalResponse</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#originalResponse</IRI>
+        <Literal xml:lang="en">original response</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#originalResponse</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#pseudonymousIdentifier</IRI>
+        <Literal xml:lang="en">An identifier that stands for a student in the data without revealing who the student is.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#pseudonymousIdentifier</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#pseudonymousIdentifier</IRI>
+        <Literal xml:lang="en">pseudonymous identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#pseudonymousIdentifier</IRI>
+        <Literal>Student</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#responseTime</IRI>
+        <Literal xml:lang="en">The date and time at which thermal feedback was submitted.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#responseTime</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#responseTime</IRI>
+        <Literal xml:lang="en">response time</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#responseTime</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#scalePointCode</IRI>
+        <Literal xml:lang="en">The numerical code of a scale point within its rating scale.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#scalePointCode</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#scalePointCode</IRI>
+        <Literal xml:lang="en">scale point code</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#scalePointCode</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#seatingCapacity</IRI>
+        <Literal xml:lang="en">The number of students a teaching space is designed to seat.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#seatingCapacity</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#seatingCapacity</IRI>
+        <Literal xml:lang="en">seating capacity</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#seatingCapacity</IRI>
+        <Literal xml:lang="en">Used to relate an observed occupancy count to the size of the space. It is a design value, not an observation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#seatingCapacity</IRI>
+        <Literal>Teaching Space</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#selectedScalePoint</IRI>
+        <Literal xml:lang="en">Relates a feedback response to the scale point the student chose.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#selectedScalePoint</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#selectedScalePoint</IRI>
+        <Literal xml:lang="en">selected scale point</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#selectedScalePoint</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#sourceDatasetIdentifier</IRI>
+        <Literal xml:lang="en">The identifier of the dataset or file that contains a source record.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#sourceDatasetIdentifier</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#sourceDatasetIdentifier</IRI>
+        <Literal xml:lang="en">source dataset identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#sourceDatasetIdentifier</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#sourceRecordIdentifier</IRI>
+        <Literal xml:lang="en">The identifier of a source record within its dataset, such as a row number or a primary key.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#sourceRecordIdentifier</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#sourceRecordIdentifier</IRI>
+        <Literal xml:lang="en">source record identifier</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#sourceRecordIdentifier</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#upperLimit</IRI>
+        <Literal xml:lang="en">The highest value that meets a thermal-comfort criterion.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#upperLimit</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#upperLimit</IRI>
+        <Literal xml:lang="en">upper limit</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#upperLimit</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#usesMethod</IRI>
+        <Literal xml:lang="en">Relates a thermal assessment to the assessment method it applies.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#usesMethod</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#usesMethod</IRI>
+        <Literal xml:lang="en">uses method</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#usesMethod</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#usesObservation</IRI>
+        <Literal xml:lang="en">Relates a thermal assessment to an observation whose result was an input to the calculation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#usesObservation</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#usesObservation</IRI>
+        <Literal xml:lang="en">uses observation</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="skos:scopeNote"/>
+        <IRI>#usesObservation</IRI>
+        <Literal xml:lang="en">A sub-property of prov:wasInformedBy, not prov:used: an observation is an act, and the SOSA-to-PROV alignment (http://www.w3.org/ns/sosa/prov/) maps sosa:Observation to prov:Activity.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#usesObservation</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#usesPersonalParameter</IRI>
+        <Literal xml:lang="en">Relates a thermal assessment to a personal thermal parameter that was an input to the calculation.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#usesPersonalParameter</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#usesPersonalParameter</IRI>
+        <Literal xml:lang="en">uses personal parameter</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#usesPersonalParameter</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:comment"/>
+        <IRI>#usesRatingScale</IRI>
+        <Literal xml:lang="en">Relates a feedback response to the rating scale on which it is expressed.</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:isDefinedBy"/>
+        <IRI>#usesRatingScale</IRI>
+        <IRI></IRI>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty abbreviatedIRI="rdfs:label"/>
+        <IRI>#usesRatingScale</IRI>
+        <Literal xml:lang="en">uses rating scale</Literal>
+    </AnnotationAssertion>
+    <AnnotationAssertion>
+        <AnnotationProperty IRI="#conceptualModule"/>
+        <IRI>#usesRatingScale</IRI>
+        <Literal>Feedback</Literal>
+    </AnnotationAssertion>
+</Ontology>
+
+
+
+<!-- Generated by the OWL API (version 4.5.29) https://github.com/owlcs/owlapi -->
+

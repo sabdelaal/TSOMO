@@ -1,0 +1,32 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "tsomo"
+version = "0.1.0.dev0"
+description = "Validation and build tooling for the Teaching Space Occupant Management Ontology (TSOMO)"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "rdflib>=7.0",
+    "pyshacl>=0.26",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "markdown>=3.5",
+]
+
+[project.urls]
+Ontology = "https://w3id.org/tsomo"
+Repository = "https://github.com/sabdelaal/TSOMO"
+
+# The repository ships scripts, not an importable package.
+[tool.setuptools]
+py-modules = []
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"

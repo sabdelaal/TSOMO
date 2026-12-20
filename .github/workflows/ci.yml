@@ -1,0 +1,49 @@
+name: TSOMO checks
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install Python dependencies
+        run: python -m pip install ".[dev]"
+
+      - name: Download ROBOT (OWL/XML conversion and HermiT)
+        run: |
+          mkdir -p tools
+          curl -sSL -o tools/robot.jar https://github.com/ontodev/robot/releases/download/v1.9.11/robot.jar
+
+      - name: RDF and SPARQL syntax, namespaces, labels, forbidden terms
+        run: python scripts/validate_rdf.py
+
+      - name: Generated serialisations are equivalent to tsomo.ttl
+        run: python scripts/convert_serialisations.py --check
+
+      - name: SHACL validation of the illustrative example
+        run: python scripts/validate_shacl.py
+
+      - name: Competency-question SPARQL tests
+        run: python scripts/run_sparql_tests.py
+
+      - name: Versions, links, placeholders, release contents
+        run: python scripts/check_release.py
+
+      - name: Test suite
+        run: python -m pytest

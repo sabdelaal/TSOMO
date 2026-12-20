@@ -1,0 +1,5 @@
+activity,property,minValue,maxValue,sessions
+Lecture,air speed,0.1,0.15,2
+Lecture,air temperature,21.5,21.6,2
+Lecture,mean radiant temperature,19,21.8,2
+Lecture,relative humidity,45,46,2

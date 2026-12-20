@@ -1,0 +1,4 @@
+session,observationsEvaluated,observationsCompliant,observationProportion,indicatorsEvaluated,indicatorsCompliant,assessmentProportion
+Session 1,2,2,1,2,2,1
+Session 2,2,1,0.5,2,2,1
+Session 3,2,2,1,2,0,0

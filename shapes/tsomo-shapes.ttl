@@ -1,0 +1,455 @@
+@prefix tsh: <https://w3id.org/tsomo/shapes#> .
+@prefix tsomo: <https://w3id.org/tsomo#> .
+@prefix sh: <http://www.w3.org/ns/shacl#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ofo: <https://w3id.org/ofo#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+
+# =====================================================================
+#  TSOMO SHACL shapes — closed-world validation of TSOMO instance data.
+#
+#  The ontology (ontology/tsomo.ttl) carries no cardinality axioms.
+#  Application requirements are expressed here.
+#
+#  Severity: sh:Violation (default) marks data that breaks a TSOMO
+#  pattern. sh:Warning marks information that should be present where
+#  it is available.
+# =====================================================================
+
+<https://w3id.org/tsomo/shapes> a owl:Ontology ;
+    dcterms:title "TSOMO SHACL shapes"@en ;
+    owl:versionInfo "0.1.0-dev" ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    sh:declare tsh:prefixes-tsomo , tsh:prefixes-sosa , tsh:prefixes-time , tsh:prefixes-xsd , tsh:prefixes-prov , tsh:prefixes-ofo .
+
+tsh:prefixes-tsomo sh:prefix "tsomo" ; sh:namespace "https://w3id.org/tsomo#"^^xsd:anyURI .
+tsh:prefixes-sosa sh:prefix "sosa" ; sh:namespace "http://www.w3.org/ns/sosa/"^^xsd:anyURI .
+tsh:prefixes-time sh:prefix "time" ; sh:namespace "http://www.w3.org/2006/time#"^^xsd:anyURI .
+tsh:prefixes-xsd sh:prefix "xsd" ; sh:namespace "http://www.w3.org/2001/XMLSchema#"^^xsd:anyURI .
+tsh:prefixes-prov sh:prefix "prov" ; sh:namespace "http://www.w3.org/ns/prov#"^^xsd:anyURI .
+tsh:prefixes-ofo sh:prefix "ofo" ; sh:namespace "https://w3id.org/ofo#"^^xsd:anyURI .
+
+# ---------------------------------------------------------------------
+#  Reusable value shapes
+# ---------------------------------------------------------------------
+
+tsh:InstantShape a sh:NodeShape ;
+    sh:property [
+        sh:path time:inXSDDateTimeStamp ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:dateTimeStamp ;
+        sh:message "An instant must have exactly one time:inXSDDateTimeStamp value of datatype xsd:dateTimeStamp."@en
+    ] .
+
+tsh:IntervalShape a sh:NodeShape ;
+    sh:class time:Interval ;
+    sh:property [
+        sh:path time:hasBeginning ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node tsh:InstantShape ;
+        sh:message "An interval must have exactly one valid beginning."@en
+    ] ;
+    sh:property [
+        sh:path time:hasEnd ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node tsh:InstantShape ;
+        sh:message "An interval must have exactly one valid end."@en
+    ] .
+
+tsh:QuantityValueShape a sh:NodeShape ;
+    sh:property [
+        sh:path qudt:numericValue ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:or ( [ sh:datatype xsd:decimal ] [ sh:datatype xsd:integer ] [ sh:datatype xsd:double ] ) ;
+        sh:message "A quantity value must have exactly one numeric qudt:numericValue."@en
+    ] ;
+    sh:property [
+        sh:path qudt:hasUnit ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:nodeKind sh:IRI ;
+        sh:message "A quantity value must have exactly one unit (qudt:hasUnit)."@en
+    ] .
+
+# ---------------------------------------------------------------------
+#  Teaching session
+# ---------------------------------------------------------------------
+
+tsh:TeachingSessionShape a sh:NodeShape ;
+    sh:targetClass tsomo:TeachingSession ;
+    sh:property [
+        sh:path tsomo:occursIn ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:TeachingSpace ;
+        sh:message "A teaching session must occur in exactly one teaching space."@en
+    ] ;
+    sh:property [
+        sh:path time:hasTime ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node tsh:IntervalShape ;
+        sh:message "A teaching session must have exactly one time interval with a valid beginning and end."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:hasTeachingActivity ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:TeachingActivity ;
+        sh:message "A teaching session must have exactly one teaching activity."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:hasStudentGroup ;
+        sh:minCount 1 ;
+        sh:class tsomo:StudentGroup ;
+        sh:message "A teaching session must have at least one student group."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class tsomo:SourceRecord ;
+        sh:message "A teaching session must be traceable to at least one source record."@en
+    ] ;
+    sh:sparql [
+        sh:message "The beginning of a teaching session must be earlier than its end."@en ;
+        sh:prefixes <https://w3id.org/tsomo/shapes> ;
+        sh:select """
+            SELECT $this WHERE {
+                $this time:hasTime ?i .
+                ?i time:hasBeginning/time:inXSDDateTimeStamp ?b ;
+                   time:hasEnd/time:inXSDDateTimeStamp ?e .
+                FILTER ( xsd:dateTime(STR(?b)) >= xsd:dateTime(STR(?e)) )
+            }"""
+    ] .
+
+# ---------------------------------------------------------------------
+#  SOSA observation
+# ---------------------------------------------------------------------
+
+tsh:ObservationShape a sh:NodeShape ;
+    sh:targetClass sosa:Observation ;
+    sh:property [
+        sh:path sosa:hasFeatureOfInterest ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:message "An observation must have exactly one feature of interest."@en
+    ] ;
+    sh:property [
+        sh:path sosa:observedProperty ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class sosa:ObservableProperty ;
+        sh:message "An observation must have exactly one observed property."@en
+    ] ;
+    sh:property [
+        sh:path sosa:hasResult ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node tsh:QuantityValueShape ;
+        sh:message "An observation must have exactly one result with a numeric value and a unit."@en
+    ] ;
+    sh:property [
+        sh:path sosa:resultTime ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "An observation must have exactly one result time of datatype xsd:dateTime."@en
+    ] ;
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:maxCount 1 ;
+        sh:class sosa:Sensor ;
+        sh:message "An observation may name at most one sensor, which must be a sosa:Sensor."@en
+    ] ;
+    sh:property [
+        sh:path sosa:madeBySensor ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "Sensor information should be given where it is available."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath tsomo:hasObservation ] ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "An observation should be linked to the teaching session during which it was made."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class tsomo:SourceRecord ;
+        sh:message "An observation must be traceable to at least one source record."@en
+    ] .
+
+# ---------------------------------------------------------------------
+#  Thermal feedback, responses and rating scales
+# ---------------------------------------------------------------------
+
+tsh:ThermalFeedbackShape a sh:NodeShape ;
+    sh:targetClass tsomo:ThermalFeedback ;
+    sh:property [
+        sh:path tsomo:aboutSession ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:TeachingSession ;
+        sh:message "Thermal feedback must be about exactly one teaching session."@en
+    ] ;
+    sh:property [
+        sh:path ofo:isFeedbackOf ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:Student ;
+        sh:message "Thermal feedback must be attributed to exactly one student, who may be pseudonymised."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:responseTime ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:dateTime ;
+        sh:message "Thermal feedback must have exactly one response time of datatype xsd:dateTime."@en
+    ] ;
+    sh:property [
+        sh:path ofo:hasFeedbackResult ;
+        sh:minCount 1 ;
+        sh:class tsomo:FeedbackResponse ;
+        sh:message "Thermal feedback must report at least one feedback response."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class tsomo:SourceRecord ;
+        sh:message "Thermal feedback must be traceable to at least one source record."@en
+    ] .
+
+tsh:FeedbackResponseShape a sh:NodeShape ;
+    sh:targetClass tsomo:FeedbackResponse ;
+    sh:property [
+        sh:path tsomo:usesRatingScale ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:RatingScale ;
+        sh:message "A feedback response must use exactly one defined rating scale."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:selectedScalePoint ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:ScalePoint ;
+        sh:message "A feedback response must select exactly one scale point."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:originalResponse ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A feedback response must preserve the original response exactly once."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath ofo:hasFeedbackResult ] ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:ThermalFeedback ;
+        sh:message "A feedback response must be reported by exactly one thermal feedback."@en
+    ] ;
+    sh:sparql [
+        sh:message "The selected scale point must belong to the rating scale that the response uses."@en ;
+        sh:prefixes <https://w3id.org/tsomo/shapes> ;
+        sh:select """
+            SELECT $this WHERE {
+                $this tsomo:usesRatingScale ?scale ;
+                      tsomo:selectedScalePoint ?point .
+                FILTER NOT EXISTS { ?scale tsomo:hasScalePoint ?point }
+            }"""
+    ] .
+
+tsh:RatingScaleShape a sh:NodeShape ;
+    sh:targetClass tsomo:RatingScale ;
+    sh:property [
+        sh:path tsomo:hasScalePoint ;
+        sh:minCount 2 ;
+        sh:class tsomo:ScalePoint ;
+        sh:message "A rating scale must have at least two scale points."@en
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "A rating scale must have a label."@en
+    ] ;
+    sh:sparql [
+        sh:message "Scale point codes must be unique within a rating scale."@en ;
+        sh:prefixes <https://w3id.org/tsomo/shapes> ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this tsomo:hasScalePoint ?p1 , ?p2 .
+                ?p1 tsomo:scalePointCode ?code .
+                ?p2 tsomo:scalePointCode ?code .
+                FILTER ( ?p1 != ?p2 )
+            }"""
+    ] .
+
+tsh:ScalePointShape a sh:NodeShape ;
+    sh:targetClass tsomo:ScalePoint ;
+    sh:property [
+        sh:path tsomo:scalePointCode ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:integer ;
+        sh:message "A scale point must have exactly one integer code."@en
+    ] ;
+    sh:property [
+        sh:path rdfs:label ;
+        sh:minCount 1 ;
+        sh:message "A scale point must have a label."@en
+    ] .
+
+# ---------------------------------------------------------------------
+#  Thermal assessment, indicators, parameters and criteria
+# ---------------------------------------------------------------------
+
+tsh:ThermalAssessmentShape a sh:NodeShape ;
+    sh:targetClass tsomo:ThermalAssessment ;
+    sh:property [
+        sh:path tsomo:assesses ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:TeachingSession ;
+        sh:message "A thermal assessment must assess exactly one teaching session."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:usesMethod ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:AssessmentMethod ;
+        sh:message "A thermal assessment must identify exactly one assessment method."@en
+    ] ;
+    sh:or (
+        [ sh:path tsomo:usesObservation ; sh:minCount 1 ]
+        [ sh:path tsomo:usesPersonalParameter ; sh:minCount 1 ]
+    ) ;
+    sh:property [
+        sh:path tsomo:usesObservation ;
+        sh:class sosa:Observation
+    ] ;
+    sh:property [
+        sh:path tsomo:usesPersonalParameter ;
+        sh:class tsomo:PersonalThermalParameter
+    ] ;
+    sh:property [
+        sh:path tsomo:hasSourceRecord ;
+        sh:minCount 1 ;
+        sh:class tsomo:SourceRecord ;
+        sh:message "A thermal assessment must be traceable to at least one source record."@en
+    ] ;
+    # PMV/PPD demonstration scenario: applies only when the PMV/PPD method is used.
+    sh:or (
+        [ sh:not [ sh:path tsomo:usesMethod ; sh:hasValue tsomo:PMVPPDMethod ] ]
+        tsh:PMVPPDAssessmentShape
+    ) .
+
+tsh:PMVPPDAssessmentShape a sh:NodeShape ;
+    rdfs:comment "Requirements on a thermal assessment that uses tsomo:PMVPPDMethod: one PMV result, one PPD result, the four environmental observations and the two personal parameters used as inputs."@en ;
+    sh:property [
+        sh:path tsomo:hasIndicatorResult ;
+        sh:qualifiedValueShape [ sh:class tsomo:PredictedMeanVote ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:hasIndicatorResult ;
+        sh:qualifiedValueShape [ sh:class tsomo:PredictedPercentageDissatisfied ] ;
+        sh:qualifiedMinCount 1 ; sh:qualifiedMaxCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:usesObservation ;
+        sh:qualifiedValueShape [ sh:path sosa:observedProperty ; sh:hasValue tsomo:AirTemperature ] ;
+        sh:qualifiedMinCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:usesObservation ;
+        sh:qualifiedValueShape [ sh:path sosa:observedProperty ; sh:hasValue tsomo:MeanRadiantTemperature ] ;
+        sh:qualifiedMinCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:usesObservation ;
+        sh:qualifiedValueShape [ sh:path sosa:observedProperty ; sh:hasValue tsomo:AirSpeed ] ;
+        sh:qualifiedMinCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:usesObservation ;
+        sh:qualifiedValueShape [ sh:path sosa:observedProperty ; sh:hasValue tsomo:RelativeHumidity ] ;
+        sh:qualifiedMinCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:usesPersonalParameter ;
+        sh:qualifiedValueShape [ sh:class tsomo:ClothingInsulation ] ;
+        sh:qualifiedMinCount 1
+    ] ;
+    sh:property [
+        sh:path tsomo:usesPersonalParameter ;
+        sh:qualifiedValueShape [ sh:class tsomo:MetabolicRate ] ;
+        sh:qualifiedMinCount 1
+    ] .
+
+tsh:ThermalComfortIndicatorShape a sh:NodeShape ;
+    sh:targetClass tsomo:ThermalComfortIndicator ;
+    sh:node tsh:QuantityValueShape ;
+    sh:property [
+        sh:path [ sh:inversePath tsomo:hasIndicatorResult ] ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:class tsomo:ThermalAssessment ;
+        sh:message "A thermal-comfort indicator must be produced by exactly one thermal assessment."@en
+    ] ;
+    sh:sparql [
+        sh:message "Where compliance of an indicator with a criterion is asserted, the assessment that produced the indicator must name that criterion as applicable."@en ;
+        sh:prefixes <https://w3id.org/tsomo/shapes> ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                { $this tsomo:compliesWith ?criterion } UNION { $this tsomo:doesNotComplyWith ?criterion }
+                FILTER NOT EXISTS {
+                    ?assessment tsomo:hasIndicatorResult $this ;
+                                tsomo:hasApplicableCriterion ?criterion .
+                }
+            }"""
+    ] .
+
+tsh:PersonalThermalParameterShape a sh:NodeShape ;
+    sh:targetClass tsomo:PersonalThermalParameter ;
+    sh:node tsh:QuantityValueShape .
+
+tsh:ThermalComfortCriterionShape a sh:NodeShape ;
+    sh:targetClass tsomo:ThermalComfortCriterion ;
+    sh:or (
+        [ sh:path tsomo:lowerLimit ; sh:minCount 1 ]
+        [ sh:path tsomo:upperLimit ; sh:minCount 1 ]
+    ) ;
+    sh:property [ sh:path tsomo:lowerLimit ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [ sh:path tsomo:upperLimit ; sh:maxCount 1 ; sh:datatype xsd:decimal ] ;
+    sh:property [
+        sh:path dcterms:source ;
+        sh:minCount 1 ;
+        sh:severity sh:Warning ;
+        sh:message "A thermal-comfort criterion should cite the standard, edition and category it is taken from (dcterms:source)."@en
+    ] .
+
+tsh:ComplianceConsistencyShape a sh:NodeShape ;
+    sh:targetSubjectsOf tsomo:compliesWith ;
+    sh:sparql [
+        sh:message "A resource cannot both comply with and not comply with the same criterion."@en ;
+        sh:prefixes <https://w3id.org/tsomo/shapes> ;
+        sh:select """
+            SELECT DISTINCT $this WHERE {
+                $this tsomo:compliesWith ?criterion ;
+                      tsomo:doesNotComplyWith ?criterion .
+            }"""
+    ] .
+
+# ---------------------------------------------------------------------
+#  Source record
+# ---------------------------------------------------------------------
+
+tsh:SourceRecordShape a sh:NodeShape ;
+    sh:targetClass tsomo:SourceRecord ;
+    sh:property [
+        sh:path tsomo:sourceDatasetIdentifier ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A source record must have exactly one source dataset identifier."@en
+    ] ;
+    sh:property [
+        sh:path tsomo:sourceRecordIdentifier ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:datatype xsd:string ;
+        sh:message "A source record must have exactly one source record identifier."@en
+    ] ;
+    sh:property [
+        sh:path [ sh:inversePath tsomo:hasSourceRecord ] ;
+        sh:minCount 1 ;
+        sh:message "A source record must be the source of at least one generated resource."@en
+    ] .

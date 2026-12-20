@@ -1,0 +1,29 @@
+# CQ-05: During which teaching activities were students most and least satisfied with the thermal environment?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?activity
+       (COUNT(?feedback) AS ?feedbackCount)
+       (SUM(IF(?point = tsomo:Acceptable, 1, 0)) AS ?acceptableCount)
+       (ROUND(100 * SUM(IF(?point = tsomo:Acceptable, 1, 0)) / COUNT(?feedback)) AS ?percentAcceptable)
+WHERE {
+  ?feedback a tsomo:ThermalFeedback ;
+            tsomo:aboutSession ?session ;
+            ofo:hasFeedbackResult ?response .
+  ?response a tsomo:ThermalAcceptabilityResponse ;
+            tsomo:selectedScalePoint ?point .
+  ?session tsomo:hasTeachingActivity ?activityNode .
+  ?activityNode rdfs:label ?activity .
+}
+GROUP BY ?activity
+ORDER BY DESC(?percentAcceptable) ?activity

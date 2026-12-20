@@ -1,0 +1,317 @@
+@prefix ex: <https://example.org/tsomo/illustrative/> .
+@prefix tsomo: <https://w3id.org/tsomo#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix ofo: <https://w3id.org/ofo#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+
+# =====================================================================
+#  ILLUSTRATIVE EXAMPLE — NOT A RESEARCH RESULT
+#
+#  Every value in this file is invented to exercise the TSOMO patterns.
+#  The file was written by hand during the ontology-establishment phase
+#  (drafted with an AI coding assistant). No value was measured, and the
+#  PMV and PPD values were NOT computed with a comfort model. The
+#  criteria are arbitrary limits chosen so that the example contains
+#  both compliant and non-compliant cases; they are not taken from any
+#  standard.
+#
+#  The evaluated ABox will be generated later by TSOMO-KGG from CSV or
+#  JSON source records. This file must not be cited as evidence.
+#
+#  Scenario: two teaching spaces, two kinds of activity, two student
+#  groups, five pseudonymised students, three teaching sessions.
+# =====================================================================
+
+# --- Teaching spaces, activities, students ---------------------------
+
+ex:room-A a tsomo:TeachingSpace ; rdfs:label "Room A (illustrative lecture theatre)" ;
+    tsomo:bimIdentifier "ILLUSTRATIVE-GUID-ROOM-A" ; tsomo:seatingCapacity "60"^^xsd:nonNegativeInteger .
+ex:room-B a tsomo:TeachingSpace ; rdfs:label "Room B (illustrative seminar room)" ;
+    tsomo:bimIdentifier "ILLUSTRATIVE-GUID-ROOM-B" ; tsomo:seatingCapacity "30"^^xsd:nonNegativeInteger .
+
+ex:lecture a tsomo:TeachingActivity ; rdfs:label "Lecture" .
+ex:seminar a tsomo:TeachingActivity ; rdfs:label "Seminar" .
+
+ex:student-1 a tsomo:Student ; tsomo:pseudonymousIdentifier "P001" .
+ex:student-2 a tsomo:Student ; tsomo:pseudonymousIdentifier "P002" .
+ex:student-3 a tsomo:Student ; tsomo:pseudonymousIdentifier "P003" .
+ex:student-4 a tsomo:Student ; tsomo:pseudonymousIdentifier "P004" .
+ex:student-5 a tsomo:Student ; tsomo:pseudonymousIdentifier "P005" .
+
+ex:group-1 a tsomo:StudentGroup ; rdfs:label "Group 1" ; tsomo:hasStudent ex:student-1 , ex:student-2 , ex:student-3 .
+ex:group-2 a tsomo:StudentGroup ; rdfs:label "Group 2" ; tsomo:hasStudent ex:student-4 , ex:student-5 .
+
+ex:sensor-A-climate a sosa:Sensor ; rdfs:label "Room A climate sensor" .
+ex:sensor-A-counter a sosa:Sensor ; rdfs:label "Room A people counter" .
+ex:sensor-B-climate a sosa:Sensor ; rdfs:label "Room B climate sensor" .
+ex:sensor-B-counter a sosa:Sensor ; rdfs:label "Room B people counter" .
+
+# --- Illustrative criteria (arbitrary limits, no standard cited) -------
+
+ex:criterion-air-temperature a tsomo:ThermalComfortCriterion ; rdfs:label "Illustrative air temperature range" ;
+    tsomo:lowerLimit 20.0 ; tsomo:upperLimit 24.0 ; qudt:hasUnit unit:DEG_C .
+ex:criterion-relative-humidity a tsomo:ThermalComfortCriterion ; rdfs:label "Illustrative relative humidity range" ;
+    tsomo:lowerLimit 30.0 ; tsomo:upperLimit 60.0 ; qudt:hasUnit unit:PERCENT_RH .
+ex:criterion-pmv a tsomo:ThermalComfortCriterion ; rdfs:label "Illustrative PMV range" ;
+    tsomo:lowerLimit -0.5 ; tsomo:upperLimit 0.5 ; qudt:hasUnit unit:UNITLESS .
+ex:criterion-ppd a tsomo:ThermalComfortCriterion ; rdfs:label "Illustrative PPD limit" ;
+    tsomo:upperLimit 10.0 ; qudt:hasUnit unit:PERCENT .
+
+# =====================================================================
+#  SESSION 1 — Room A, lecture, Group 1, 2026-03-02 09:00–10:00 UTC
+# =====================================================================
+
+ex:session-1 a tsomo:TeachingSession ; rdfs:label "Session 1" ;
+    tsomo:occursIn ex:room-A ; tsomo:hasTeachingActivity ex:lecture ; tsomo:hasStudentGroup ex:group-1 ;
+    time:hasTime [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T10:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    tsomo:hasObservation ex:obs-1-ta , ex:obs-1-rh , ex:obs-1-va , ex:obs-1-mrt , ex:obs-1-occ ;
+    tsomo:hasThermalAssessment ex:assessment-1 ;
+    tsomo:hasThermalFeedback ex:feedback-1-1 , ex:feedback-1-2 , ex:feedback-1-3 ;
+    tsomo:hasSourceRecord ex:src-timetable-1 .
+
+ex:obs-1-ta a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:AirTemperature ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 21.5 ; qudt:hasUnit unit:DEG_C ] ;
+    sosa:resultTime "2026-03-02T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:compliesWith ex:criterion-air-temperature ; tsomo:hasSourceRecord ex:src-sensor-1 .
+ex:obs-1-rh a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:RelativeHumidity ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 45.0 ; qudt:hasUnit unit:PERCENT_RH ] ;
+    sosa:resultTime "2026-03-02T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:compliesWith ex:criterion-relative-humidity ; tsomo:hasSourceRecord ex:src-sensor-1 .
+ex:obs-1-va a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:AirSpeed ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 0.10 ; qudt:hasUnit unit:M-PER-SEC ] ;
+    sosa:resultTime "2026-03-02T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:hasSourceRecord ex:src-sensor-1 .
+ex:obs-1-mrt a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:MeanRadiantTemperature ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 21.8 ; qudt:hasUnit unit:DEG_C ] ;
+    sosa:resultTime "2026-03-02T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:hasSourceRecord ex:src-sensor-1 .
+ex:obs-1-occ a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:OccupancyCount ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 48 ; qudt:hasUnit unit:NUM ] ;
+    sosa:resultTime "2026-03-02T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-counter ;
+    tsomo:hasSourceRecord ex:src-occupancy-1 .
+
+ex:clo-1 a tsomo:ClothingInsulation ; qudt:numericValue 1.0 ; qudt:hasUnit unit:CLO ; tsomo:hasSourceRecord ex:src-assessment-1 .
+ex:met-1 a tsomo:MetabolicRate ; qudt:numericValue 1.2 ; qudt:hasUnit tsomo:MET ; tsomo:hasSourceRecord ex:src-assessment-1 .
+
+ex:assessment-1 a tsomo:ThermalAssessment ; tsomo:assesses ex:session-1 ; tsomo:usesMethod tsomo:PMVPPDMethod ;
+    tsomo:usesObservation ex:obs-1-ta , ex:obs-1-rh , ex:obs-1-va , ex:obs-1-mrt ;
+    tsomo:usesPersonalParameter ex:clo-1 , ex:met-1 ;
+    tsomo:hasIndicatorResult ex:pmv-1 , ex:ppd-1 ;
+    tsomo:hasApplicableCriterion ex:criterion-pmv , ex:criterion-ppd ;
+    time:hasTime [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T09:30:00Z"^^xsd:dateTimeStamp ] ;
+    tsomo:hasSourceRecord ex:src-assessment-1 .
+ex:pmv-1 a tsomo:PredictedMeanVote ; qudt:numericValue -0.20 ; qudt:hasUnit unit:UNITLESS ;
+    tsomo:compliesWith ex:criterion-pmv ; tsomo:hasSourceRecord ex:src-assessment-1 .
+ex:ppd-1 a tsomo:PredictedPercentageDissatisfied ; qudt:numericValue 5.8 ; qudt:hasUnit unit:PERCENT ;
+    tsomo:compliesWith ex:criterion-ppd ; tsomo:hasSourceRecord ex:src-assessment-1 .
+
+ex:feedback-1-1 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-1 ; ofo:isFeedbackOf ex:student-1 ;
+    tsomo:responseTime "2026-03-02T09:40:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-1-1-s , ex:resp-1-1-p , ex:resp-1-1-a ; tsomo:hasSourceRecord ex:src-survey-1 .
+ex:resp-1-1-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationNeutral ; tsomo:originalResponse "Neutral" .
+ex:resp-1-1-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferNoChange ; tsomo:originalResponse "No change" .
+ex:resp-1-1-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Acceptable ; tsomo:originalResponse "Acceptable" .
+
+ex:feedback-1-2 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-1 ; ofo:isFeedbackOf ex:student-2 ;
+    tsomo:responseTime "2026-03-02T09:41:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-1-2-s , ex:resp-1-2-p , ex:resp-1-2-a ; tsomo:hasSourceRecord ex:src-survey-2 .
+ex:resp-1-2-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationSlightlyCool ; tsomo:originalResponse "Slightly cool" .
+ex:resp-1-2-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferWarmer ; tsomo:originalResponse "Warmer" .
+ex:resp-1-2-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Acceptable ; tsomo:originalResponse "Acceptable" .
+
+ex:feedback-1-3 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-1 ; ofo:isFeedbackOf ex:student-3 ;
+    tsomo:responseTime "2026-03-02T09:42:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-1-3-s , ex:resp-1-3-p , ex:resp-1-3-a ; tsomo:hasSourceRecord ex:src-survey-3 .
+ex:resp-1-3-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationNeutral ; tsomo:originalResponse "Neutral" .
+ex:resp-1-3-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferNoChange ; tsomo:originalResponse "No change" .
+ex:resp-1-3-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Acceptable ; tsomo:originalResponse "Acceptable" .
+
+# =====================================================================
+#  SESSION 2 — Room A, seminar, Group 2, 2026-03-02 14:00–15:00 UTC
+# =====================================================================
+
+ex:session-2 a tsomo:TeachingSession ; rdfs:label "Session 2" ;
+    tsomo:occursIn ex:room-A ; tsomo:hasTeachingActivity ex:seminar ; tsomo:hasStudentGroup ex:group-2 ;
+    time:hasTime [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T14:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T15:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    tsomo:hasObservation ex:obs-2-ta , ex:obs-2-rh , ex:obs-2-va , ex:obs-2-mrt , ex:obs-2-occ ;
+    tsomo:hasThermalAssessment ex:assessment-2 ;
+    tsomo:hasThermalFeedback ex:feedback-2-4 , ex:feedback-2-5 ;
+    tsomo:hasSourceRecord ex:src-timetable-2 .
+
+ex:obs-2-ta a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:AirTemperature ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 24.5 ; qudt:hasUnit unit:DEG_C ] ;
+    sosa:resultTime "2026-03-02T14:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:doesNotComplyWith ex:criterion-air-temperature ; tsomo:hasSourceRecord ex:src-sensor-2 .
+ex:obs-2-rh a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:RelativeHumidity ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 50.0 ; qudt:hasUnit unit:PERCENT_RH ] ;
+    sosa:resultTime "2026-03-02T14:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:compliesWith ex:criterion-relative-humidity ; tsomo:hasSourceRecord ex:src-sensor-2 .
+ex:obs-2-va a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:AirSpeed ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 0.10 ; qudt:hasUnit unit:M-PER-SEC ] ;
+    sosa:resultTime "2026-03-02T14:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:hasSourceRecord ex:src-sensor-2 .
+ex:obs-2-mrt a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:MeanRadiantTemperature ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 25.0 ; qudt:hasUnit unit:DEG_C ] ;
+    sosa:resultTime "2026-03-02T14:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-climate ;
+    tsomo:hasSourceRecord ex:src-sensor-2 .
+ex:obs-2-occ a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-A ; sosa:observedProperty tsomo:OccupancyCount ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 20 ; qudt:hasUnit unit:NUM ] ;
+    sosa:resultTime "2026-03-02T14:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-A-counter ;
+    tsomo:hasSourceRecord ex:src-occupancy-2 .
+
+ex:clo-2 a tsomo:ClothingInsulation ; qudt:numericValue 1.0 ; qudt:hasUnit unit:CLO ; tsomo:hasSourceRecord ex:src-assessment-2 .
+ex:met-2 a tsomo:MetabolicRate ; qudt:numericValue 1.2 ; qudt:hasUnit tsomo:MET ; tsomo:hasSourceRecord ex:src-assessment-2 .
+
+ex:assessment-2 a tsomo:ThermalAssessment ; tsomo:assesses ex:session-2 ; tsomo:usesMethod tsomo:PMVPPDMethod ;
+    tsomo:usesObservation ex:obs-2-ta , ex:obs-2-rh , ex:obs-2-va , ex:obs-2-mrt ;
+    tsomo:usesPersonalParameter ex:clo-2 , ex:met-2 ;
+    tsomo:hasIndicatorResult ex:pmv-2 , ex:ppd-2 ;
+    tsomo:hasApplicableCriterion ex:criterion-pmv , ex:criterion-ppd ;
+    time:hasTime [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-02T14:30:00Z"^^xsd:dateTimeStamp ] ;
+    tsomo:hasSourceRecord ex:src-assessment-2 .
+ex:pmv-2 a tsomo:PredictedMeanVote ; qudt:numericValue 0.40 ; qudt:hasUnit unit:UNITLESS ;
+    tsomo:compliesWith ex:criterion-pmv ; tsomo:hasSourceRecord ex:src-assessment-2 .
+ex:ppd-2 a tsomo:PredictedPercentageDissatisfied ; qudt:numericValue 8.3 ; qudt:hasUnit unit:PERCENT ;
+    tsomo:compliesWith ex:criterion-ppd ; tsomo:hasSourceRecord ex:src-assessment-2 .
+
+ex:feedback-2-4 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-2 ; ofo:isFeedbackOf ex:student-4 ;
+    tsomo:responseTime "2026-03-02T14:40:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-2-4-s , ex:resp-2-4-p , ex:resp-2-4-a ; tsomo:hasSourceRecord ex:src-survey-4 .
+ex:resp-2-4-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationWarm ; tsomo:originalResponse "Warm" .
+ex:resp-2-4-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferCooler ; tsomo:originalResponse "Cooler" .
+ex:resp-2-4-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Unacceptable ; tsomo:originalResponse "Unacceptable" .
+
+ex:feedback-2-5 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-2 ; ofo:isFeedbackOf ex:student-5 ;
+    tsomo:responseTime "2026-03-02T14:41:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-2-5-s , ex:resp-2-5-p , ex:resp-2-5-a ; tsomo:hasSourceRecord ex:src-survey-5 .
+ex:resp-2-5-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationSlightlyWarm ; tsomo:originalResponse "Slightly warm" .
+ex:resp-2-5-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferCooler ; tsomo:originalResponse "Cooler" .
+ex:resp-2-5-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Unacceptable ; tsomo:originalResponse "Unacceptable" .
+
+# =====================================================================
+#  SESSION 3 — Room B, lecture, Group 1, 2026-03-03 09:00–10:00 UTC
+# =====================================================================
+
+ex:session-3 a tsomo:TeachingSession ; rdfs:label "Session 3" ;
+    tsomo:occursIn ex:room-B ; tsomo:hasTeachingActivity ex:lecture ; tsomo:hasStudentGroup ex:group-1 ;
+    time:hasTime [ a time:Interval ;
+        time:hasBeginning [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-03T09:00:00Z"^^xsd:dateTimeStamp ] ;
+        time:hasEnd [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-03T10:00:00Z"^^xsd:dateTimeStamp ] ] ;
+    tsomo:hasObservation ex:obs-3-ta , ex:obs-3-rh , ex:obs-3-va , ex:obs-3-mrt , ex:obs-3-occ ;
+    tsomo:hasThermalAssessment ex:assessment-3 ;
+    tsomo:hasThermalFeedback ex:feedback-3-1 , ex:feedback-3-2 , ex:feedback-3-3 ;
+    tsomo:hasSourceRecord ex:src-timetable-3 .
+
+ex:obs-3-ta a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-B ; sosa:observedProperty tsomo:AirTemperature ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 21.6 ; qudt:hasUnit unit:DEG_C ] ;
+    sosa:resultTime "2026-03-03T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-B-climate ;
+    tsomo:compliesWith ex:criterion-air-temperature ; tsomo:hasSourceRecord ex:src-sensor-3 .
+ex:obs-3-rh a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-B ; sosa:observedProperty tsomo:RelativeHumidity ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 46.0 ; qudt:hasUnit unit:PERCENT_RH ] ;
+    sosa:resultTime "2026-03-03T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-B-climate ;
+    tsomo:compliesWith ex:criterion-relative-humidity ; tsomo:hasSourceRecord ex:src-sensor-3 .
+ex:obs-3-va a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-B ; sosa:observedProperty tsomo:AirSpeed ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 0.15 ; qudt:hasUnit unit:M-PER-SEC ] ;
+    sosa:resultTime "2026-03-03T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-B-climate ;
+    tsomo:hasSourceRecord ex:src-sensor-3 .
+ex:obs-3-mrt a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-B ; sosa:observedProperty tsomo:MeanRadiantTemperature ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 19.0 ; qudt:hasUnit unit:DEG_C ] ;
+    sosa:resultTime "2026-03-03T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-B-climate ;
+    tsomo:hasSourceRecord ex:src-sensor-3 .
+ex:obs-3-occ a sosa:Observation ; sosa:hasFeatureOfInterest ex:room-B ; sosa:observedProperty tsomo:OccupancyCount ;
+    sosa:hasResult [ a qudt:QuantityValue ; qudt:numericValue 28 ; qudt:hasUnit unit:NUM ] ;
+    sosa:resultTime "2026-03-03T09:30:00Z"^^xsd:dateTime ; sosa:madeBySensor ex:sensor-B-counter ;
+    tsomo:hasSourceRecord ex:src-occupancy-3 .
+
+ex:clo-3 a tsomo:ClothingInsulation ; qudt:numericValue 1.0 ; qudt:hasUnit unit:CLO ; tsomo:hasSourceRecord ex:src-assessment-3 .
+ex:met-3 a tsomo:MetabolicRate ; qudt:numericValue 1.2 ; qudt:hasUnit tsomo:MET ; tsomo:hasSourceRecord ex:src-assessment-3 .
+
+ex:assessment-3 a tsomo:ThermalAssessment ; tsomo:assesses ex:session-3 ; tsomo:usesMethod tsomo:PMVPPDMethod ;
+    tsomo:usesObservation ex:obs-3-ta , ex:obs-3-rh , ex:obs-3-va , ex:obs-3-mrt ;
+    tsomo:usesPersonalParameter ex:clo-3 , ex:met-3 ;
+    tsomo:hasIndicatorResult ex:pmv-3 , ex:ppd-3 ;
+    tsomo:hasApplicableCriterion ex:criterion-pmv , ex:criterion-ppd ;
+    time:hasTime [ a time:Instant ; time:inXSDDateTimeStamp "2026-03-03T09:30:00Z"^^xsd:dateTimeStamp ] ;
+    tsomo:hasSourceRecord ex:src-assessment-3 .
+ex:pmv-3 a tsomo:PredictedMeanVote ; qudt:numericValue -0.70 ; qudt:hasUnit unit:UNITLESS ;
+    tsomo:doesNotComplyWith ex:criterion-pmv ; tsomo:hasSourceRecord ex:src-assessment-3 .
+ex:ppd-3 a tsomo:PredictedPercentageDissatisfied ; qudt:numericValue 15.3 ; qudt:hasUnit unit:PERCENT ;
+    tsomo:doesNotComplyWith ex:criterion-ppd ; tsomo:hasSourceRecord ex:src-assessment-3 .
+
+ex:feedback-3-1 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-3 ; ofo:isFeedbackOf ex:student-1 ;
+    tsomo:responseTime "2026-03-03T09:40:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-3-1-s , ex:resp-3-1-p , ex:resp-3-1-a ; tsomo:hasSourceRecord ex:src-survey-6 .
+ex:resp-3-1-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationCool ; tsomo:originalResponse "Cool" .
+ex:resp-3-1-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferWarmer ; tsomo:originalResponse "Warmer" .
+ex:resp-3-1-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Unacceptable ; tsomo:originalResponse "Unacceptable" .
+
+ex:feedback-3-2 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-3 ; ofo:isFeedbackOf ex:student-2 ;
+    tsomo:responseTime "2026-03-03T09:41:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-3-2-s , ex:resp-3-2-p , ex:resp-3-2-a ; tsomo:hasSourceRecord ex:src-survey-7 .
+ex:resp-3-2-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationSlightlyCool ; tsomo:originalResponse "Slightly cool" .
+ex:resp-3-2-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferWarmer ; tsomo:originalResponse "Warmer" .
+ex:resp-3-2-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Unacceptable ; tsomo:originalResponse "Unacceptable" .
+
+ex:feedback-3-3 a tsomo:ThermalFeedback ; tsomo:aboutSession ex:session-3 ; ofo:isFeedbackOf ex:student-3 ;
+    tsomo:responseTime "2026-03-03T09:42:00Z"^^xsd:dateTime ;
+    ofo:hasFeedbackResult ex:resp-3-3-s , ex:resp-3-3-p , ex:resp-3-3-a ; tsomo:hasSourceRecord ex:src-survey-8 .
+ex:resp-3-3-s a tsomo:ThermalSensationResponse ; tsomo:usesRatingScale tsomo:SevenPointThermalSensationScale ;
+    tsomo:selectedScalePoint tsomo:SensationNeutral ; tsomo:originalResponse "Neutral" .
+ex:resp-3-3-p a tsomo:ThermalPreferenceResponse ; tsomo:usesRatingScale tsomo:ThreePointThermalPreferenceScale ;
+    tsomo:selectedScalePoint tsomo:PreferNoChange ; tsomo:originalResponse "No change" .
+ex:resp-3-3-a a tsomo:ThermalAcceptabilityResponse ; tsomo:usesRatingScale tsomo:TwoPointThermalAcceptabilityScale ;
+    tsomo:selectedScalePoint tsomo:Acceptable ; tsomo:originalResponse "Acceptable" .
+
+# =====================================================================
+#  SOURCE RECORDS (illustrative file names and row numbers)
+# =====================================================================
+
+ex:src-timetable-1 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-timetable.csv" ; tsomo:sourceRecordIdentifier "row-1" .
+ex:src-timetable-2 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-timetable.csv" ; tsomo:sourceRecordIdentifier "row-2" .
+ex:src-timetable-3 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-timetable.csv" ; tsomo:sourceRecordIdentifier "row-3" .
+ex:src-sensor-1 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-sensor-log.csv" ; tsomo:sourceRecordIdentifier "row-1" .
+ex:src-sensor-2 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-sensor-log.csv" ; tsomo:sourceRecordIdentifier "row-2" .
+ex:src-sensor-3 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-sensor-log.csv" ; tsomo:sourceRecordIdentifier "row-3" .
+ex:src-occupancy-1 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-occupancy-log.csv" ; tsomo:sourceRecordIdentifier "row-1" .
+ex:src-occupancy-2 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-occupancy-log.csv" ; tsomo:sourceRecordIdentifier "row-2" .
+ex:src-occupancy-3 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-occupancy-log.csv" ; tsomo:sourceRecordIdentifier "row-3" .
+ex:src-assessment-1 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-assessment.csv" ; tsomo:sourceRecordIdentifier "row-1" .
+ex:src-assessment-2 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-assessment.csv" ; tsomo:sourceRecordIdentifier "row-2" .
+ex:src-assessment-3 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-assessment.csv" ; tsomo:sourceRecordIdentifier "row-3" .
+ex:src-survey-1 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-1" .
+ex:src-survey-2 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-2" .
+ex:src-survey-3 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-3" .
+ex:src-survey-4 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-4" .
+ex:src-survey-5 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-5" .
+ex:src-survey-6 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-6" .
+ex:src-survey-7 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-7" .
+ex:src-survey-8 a tsomo:SourceRecord ; tsomo:sourceDatasetIdentifier "illustrative-survey.csv" ; tsomo:sourceRecordIdentifier "row-8" .

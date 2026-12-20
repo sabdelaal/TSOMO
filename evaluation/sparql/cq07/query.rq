@@ -1,0 +1,48 @@
+# CQ-07: How did thermal conditions and reported student experience vary across observed occupancy levels?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?occupancyLevel
+       (COUNT(?session) AS ?sessions)
+       (AVG(?ratio) AS ?meanOccupancyRatio)
+       (AVG(?ta) AS ?meanAirTemperature)
+       (AVG(?pmv) AS ?meanPMV)
+       (SUM(?feedbackN) AS ?feedbackCount)
+       (ROUND(100 * SUM(?negativeN) / SUM(?feedbackN)) AS ?percentUnacceptable)
+WHERE {
+  {
+    SELECT ?session (COUNT(?feedback) AS ?feedbackN) (SUM(IF(?point = tsomo:Unacceptable, 1, 0)) AS ?negativeN)
+    WHERE {
+      ?feedback a tsomo:ThermalFeedback ;
+                tsomo:aboutSession ?session ;
+                ofo:hasFeedbackResult ?response .
+      ?response a tsomo:ThermalAcceptabilityResponse ;
+                tsomo:selectedScalePoint ?point .
+    }
+    GROUP BY ?session
+  }
+  ?session tsomo:occursIn ?space ;
+           tsomo:hasObservation ?occObs , ?taObs ;
+           tsomo:hasThermalAssessment/tsomo:hasIndicatorResult ?pmvResult .
+  ?space tsomo:seatingCapacity ?capacity .
+  ?occObs sosa:observedProperty tsomo:OccupancyCount ;
+          sosa:hasResult/qudt:numericValue ?count .
+  ?taObs sosa:observedProperty tsomo:AirTemperature ;
+         sosa:hasResult/qudt:numericValue ?ta .
+  ?pmvResult a tsomo:PredictedMeanVote ;
+             qudt:numericValue ?pmv .
+  BIND ( xsd:decimal(?count) / xsd:decimal(?capacity) AS ?ratio )
+  BIND ( IF(?ratio < 0.50, "low", IF(?ratio < 0.85, "medium", "high")) AS ?occupancyLevel )
+}
+GROUP BY ?occupancyLevel
+ORDER BY ?meanOccupancyRatio

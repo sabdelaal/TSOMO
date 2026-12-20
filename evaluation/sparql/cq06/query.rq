@@ -1,0 +1,31 @@
+# CQ-06: What environmental conditions corresponded with acceptable thermal feedback for each type of teaching activity?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?activity ?property (MIN(?value) AS ?minValue) (MAX(?value) AS ?maxValue) (COUNT(DISTINCT ?session) AS ?sessions)
+WHERE {
+  ?session a tsomo:TeachingSession ;
+           tsomo:hasTeachingActivity ?activityNode ;
+           tsomo:hasObservation ?obs .
+  ?activityNode rdfs:label ?activity .
+  FILTER EXISTS {
+    ?feedback tsomo:aboutSession ?session ;
+              ofo:hasFeedbackResult/tsomo:selectedScalePoint tsomo:Acceptable .
+  }
+  ?obs sosa:observedProperty ?propertyNode ;
+       sosa:hasResult/qudt:numericValue ?value .
+  FILTER ( ?propertyNode != tsomo:OccupancyCount )
+  ?propertyNode rdfs:label ?property .
+}
+GROUP BY ?activity ?property
+ORDER BY ?activity ?property

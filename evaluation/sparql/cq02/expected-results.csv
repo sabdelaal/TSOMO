@@ -1,0 +1,3 @@
+feedbackCategory,feedbackCount,minAirTemperature,maxAirTemperature,minRelativeHumidity,maxRelativeHumidity
+acceptable,4,21.5,21.6,45,46
+no change,3,21.5,21.6,45,46

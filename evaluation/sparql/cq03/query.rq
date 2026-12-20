@@ -1,0 +1,39 @@
+# CQ-03: Which teaching spaces or sessions received negative thermal feedback, and did students predominantly prefer warmer or cooler conditions?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?space ?session ?negativeFeedback ?preferWarmer ?preferCooler
+       (IF(?preferWarmer > ?preferCooler, "warmer",
+           IF(?preferCooler > ?preferWarmer, "cooler", "no predominant preference")) AS ?predominantPreference)
+WHERE {
+  {
+    SELECT ?spaceNode ?sessionNode
+           (COUNT(?feedback) AS ?negativeFeedback)
+           (SUM(IF(?preference = tsomo:PreferWarmer, 1, 0)) AS ?preferWarmer)
+           (SUM(IF(?preference = tsomo:PreferCooler, 1, 0)) AS ?preferCooler)
+    WHERE {
+      ?feedback a tsomo:ThermalFeedback ;
+                tsomo:aboutSession ?sessionNode ;
+                ofo:hasFeedbackResult ?acceptability , ?preferenceResponse .
+      ?acceptability a tsomo:ThermalAcceptabilityResponse ;
+                     tsomo:selectedScalePoint tsomo:Unacceptable .
+      ?preferenceResponse a tsomo:ThermalPreferenceResponse ;
+                          tsomo:selectedScalePoint ?preference .
+      ?sessionNode tsomo:occursIn ?spaceNode .
+    }
+    GROUP BY ?spaceNode ?sessionNode
+  }
+  ?spaceNode rdfs:label ?space .
+  ?sessionNode rdfs:label ?session .
+}
+ORDER BY ?space ?session

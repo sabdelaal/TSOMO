@@ -1,0 +1,72 @@
+# CQ-10: Were similar environmental conditions perceived differently across teaching spaces, activities or student groups, and which source records support each comparison?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?sessionA ?spaceA ?activityA ?groupA ?airTemperatureA ?relativeHumidityA ?meanSensationA
+       ?sessionB ?spaceB ?activityB ?groupB ?airTemperatureB ?relativeHumidityB ?meanSensationB
+       ?supports ?sourceDataset ?sourceRecord
+WHERE {
+  {
+    SELECT ?a (AVG(?codeA) AS ?meanA)
+    WHERE {
+      ?fa tsomo:aboutSession ?a ; ofo:hasFeedbackResult ?ra .
+      ?ra a tsomo:ThermalSensationResponse ; tsomo:selectedScalePoint/tsomo:scalePointCode ?codeA .
+    }
+    GROUP BY ?a
+  }
+  {
+    SELECT ?b (AVG(?codeB) AS ?meanB)
+    WHERE {
+      ?fb tsomo:aboutSession ?b ; ofo:hasFeedbackResult ?rb .
+      ?rb a tsomo:ThermalSensationResponse ; tsomo:selectedScalePoint/tsomo:scalePointCode ?codeB .
+    }
+    GROUP BY ?b
+  }
+  FILTER ( STR(?a) < STR(?b) )
+  FILTER ( ?meanA != ?meanB )
+
+  ?a rdfs:label ?sessionA ; tsomo:occursIn/rdfs:label ?spaceA ;
+     tsomo:hasTeachingActivity/rdfs:label ?activityA ; tsomo:hasStudentGroup/rdfs:label ?groupA ;
+     tsomo:hasObservation ?taObsA , ?rhObsA .
+  ?taObsA sosa:observedProperty tsomo:AirTemperature ; sosa:hasResult/qudt:numericValue ?airTemperatureA .
+  ?rhObsA sosa:observedProperty tsomo:RelativeHumidity ; sosa:hasResult/qudt:numericValue ?relativeHumidityA .
+
+  ?b rdfs:label ?sessionB ; tsomo:occursIn/rdfs:label ?spaceB ;
+     tsomo:hasTeachingActivity/rdfs:label ?activityB ; tsomo:hasStudentGroup/rdfs:label ?groupB ;
+     tsomo:hasObservation ?taObsB , ?rhObsB .
+  ?taObsB sosa:observedProperty tsomo:AirTemperature ; sosa:hasResult/qudt:numericValue ?airTemperatureB .
+  ?rhObsB sosa:observedProperty tsomo:RelativeHumidity ; sosa:hasResult/qudt:numericValue ?relativeHumidityB .
+
+  FILTER ( ABS(?airTemperatureA - ?airTemperatureB) <= 0.5 )
+  FILTER ( ABS(?relativeHumidityA - ?relativeHumidityB) <= 5 )
+
+  BIND ( ROUND(?meanA * 100) / 100 AS ?meanSensationA )
+  BIND ( ROUND(?meanB * 100) / 100 AS ?meanSensationB )
+
+  VALUES ?side { "A" "B" }
+  BIND ( IF(?side = "A", ?a, ?b) AS ?s )
+  BIND ( IF(?side = "A", ?sessionA, ?sessionB) AS ?supports )
+  {
+    { ?s tsomo:hasObservation ?item . ?item sosa:observedProperty ?p .
+      FILTER ( ?p IN (tsomo:AirTemperature, tsomo:RelativeHumidity) ) }
+    UNION
+    { ?item tsomo:aboutSession ?s . }
+  }
+  ?item tsomo:hasSourceRecord ?record .
+  ?record tsomo:sourceDatasetIdentifier ?sourceDataset ;
+          tsomo:sourceRecordIdentifier ?sourceRecord .
+}
+GROUP BY ?sessionA ?spaceA ?activityA ?groupA ?airTemperatureA ?relativeHumidityA ?meanSensationA
+         ?sessionB ?spaceB ?activityB ?groupB ?airTemperatureB ?relativeHumidityB ?meanSensationB
+         ?supports ?sourceDataset ?sourceRecord
+ORDER BY ?sessionA ?sessionB ?supports ?sourceDataset ?sourceRecord

@@ -1,0 +1,3818 @@
+{
+  "_comment" : "Created with OWL2VOWL (version 1.1.0), http://vowl.visualdataweb.org",
+  "header" : {
+    "languages" : [ "en", "undefined" ],
+    "baseIris" : [ "https://w3id.org/bot", "http://www.w3.org/1999/02/22-rdf-syntax-ns", "https://w3id.org/ofo", "http://qudt.org/schema/qudt", "http://www.w3.org/2000/01/rdf-schema", "http://www.w3.org/ns/prov", "http://www.w3.org/2001/XMLSchema", "http://www.w3.org/ns/sosa", "http://www.w3.org/2006/time", "https://w3id.org/tsomo" ],
+    "prefixList" : {
+      "owl" : "http://www.w3.org/2002/07/owl#",
+      "vann" : "http://purl.org/vocab/vann/",
+      "dcterms" : "http://purl.org/dc/terms/",
+      "quantitykind" : "http://qudt.org/vocab/quantitykind/",
+      "xsd" : "http://www.w3.org/2001/XMLSchema#",
+      "qudt" : "http://qudt.org/schema/qudt/",
+      "mod" : "https://w3id.org/mod#",
+      "prov" : "http://www.w3.org/ns/prov#",
+      "rdfs" : "http://www.w3.org/2000/01/rdf-schema#",
+      "unit" : "http://qudt.org/vocab/unit/",
+      "tsomo" : "https://w3id.org/tsomo#",
+      "rdf" : "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+      "ofo" : "https://w3id.org/ofo#",
+      "skos" : "http://www.w3.org/2004/02/skos/core#",
+      "sosa" : "http://www.w3.org/ns/sosa/",
+      "time" : "http://www.w3.org/2006/time#",
+      "xml" : "http://www.w3.org/XML/1998/namespace",
+      "schema" : "https://schema.org/",
+      "bot" : "https://w3id.org/bot#"
+    },
+    "title" : {
+      "en" : "Teaching Space Occupant Management Ontology (TSOMO)"
+    },
+    "iri" : "https://w3id.org/tsomo",
+    "version" : "0.1.0-dev",
+    "author" : [ "Ibrahim Motawa", "Safwan Abdel Aal" ],
+    "description" : {
+      "en" : "TSOMO supports occupant-centric management of higher-education teaching spaces. It connects BIM-derived teaching spaces, timetabled teaching sessions, teaching and learning activities, students and student groups, observed occupancy, environmental observations, personal thermal parameters, calculated thermal-comfort indicators and student thermal feedback, and it keeps the provenance of the source records from which these data were produced. The teaching session is the central contextual entity. The demonstration domain is student thermal comfort in university teaching spaces."
+    },
+    "other" : {
+      "license" : [ {
+        "identifier" : "license",
+        "language" : "undefined",
+        "value" : "https://creativecommons.org/licenses/by/4.0/",
+        "type" : "iri"
+      } ],
+      "creator" : [ {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Ibrahim Motawa",
+        "type" : "label"
+      }, {
+        "identifier" : "creator",
+        "language" : "undefined",
+        "value" : "Safwan Abdel Aal",
+        "type" : "label"
+      } ],
+      "created" : [ {
+        "identifier" : "created",
+        "language" : "undefined",
+        "value" : "2026-12-20",
+        "type" : "label"
+      } ],
+      "preferredNamespacePrefix" : [ {
+        "identifier" : "preferredNamespacePrefix",
+        "language" : "undefined",
+        "value" : "tsomo",
+        "type" : "label"
+      } ],
+      "publisher" : [ {
+        "identifier" : "publisher",
+        "language" : "undefined",
+        "value" : "https://ror.org/01yp9g959",
+        "type" : "iri"
+      } ],
+      "modified" : [ {
+        "identifier" : "modified",
+        "language" : "undefined",
+        "value" : "2026-12-20",
+        "type" : "label"
+      } ],
+      "preferredNamespaceUri" : [ {
+        "identifier" : "preferredNamespaceUri",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo#",
+        "type" : "label"
+      } ],
+      "versionInfo" : [ {
+        "identifier" : "versionInfo",
+        "language" : "undefined",
+        "value" : "0.1.0-dev",
+        "type" : "label"
+      } ],
+      "codeRepository" : [ {
+        "identifier" : "codeRepository",
+        "language" : "undefined",
+        "value" : "https://github.com/sabdelaal/TSOMO",
+        "type" : "iri"
+      } ],
+      "title" : [ {
+        "identifier" : "title",
+        "language" : "en",
+        "value" : "Teaching Space Occupant Management Ontology (TSOMO)",
+        "type" : "label"
+      } ],
+      "status" : [ {
+        "identifier" : "status",
+        "language" : "undefined",
+        "value" : "Ontology Specification Draft",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Out of scope for this version: automated HVAC control, energy optimisation, control strategies, academic-performance prediction, causal effects of thermal conditions on learning, a complete digital twin, and AI-agent decision-making. These are possible future applications only.",
+        "type" : "label"
+      } ]
+    }
+  },
+  "namespace" : [ ],
+  "class" : [ {
+    "id" : "5",
+    "type" : "owl:Class"
+  }, {
+    "id" : "7",
+    "type" : "owl:Class"
+  }, {
+    "id" : "16",
+    "type" : "owl:Class"
+  }, {
+    "id" : "17",
+    "type" : "owl:Class"
+  }, {
+    "id" : "18",
+    "type" : "owl:Class"
+  }, {
+    "id" : "32",
+    "type" : "owl:Class"
+  }, {
+    "id" : "30",
+    "type" : "owl:Class"
+  }, {
+    "id" : "48",
+    "type" : "owl:Class"
+  }, {
+    "id" : "10",
+    "type" : "owl:Class"
+  }, {
+    "id" : "35",
+    "type" : "owl:Class"
+  }, {
+    "id" : "52",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "51",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "56",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "1",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "37",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "24",
+    "type" : "owl:Thing"
+  }, {
+    "id" : "31",
+    "type" : "owl:Class"
+  }, {
+    "id" : "20",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "62",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "66",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "4",
+    "type" : "owl:Class"
+  }, {
+    "id" : "70",
+    "type" : "owl:Class"
+  }, {
+    "id" : "22",
+    "type" : "owl:Class"
+  }, {
+    "id" : "60",
+    "type" : "owl:Class"
+  }, {
+    "id" : "8",
+    "type" : "owl:Class"
+  }, {
+    "id" : "80",
+    "type" : "owl:Class"
+  }, {
+    "id" : "9",
+    "type" : "owl:Class"
+  }, {
+    "id" : "26",
+    "type" : "owl:Class"
+  }, {
+    "id" : "27",
+    "type" : "owl:Class"
+  }, {
+    "id" : "79",
+    "type" : "owl:Class"
+  }, {
+    "id" : "85",
+    "type" : "owl:Class"
+  }, {
+    "id" : "64",
+    "type" : "owl:Class"
+  }, {
+    "id" : "90",
+    "type" : "owl:Class"
+  }, {
+    "id" : "3",
+    "type" : "owl:Class"
+  }, {
+    "id" : "12",
+    "type" : "owl:Class"
+  }, {
+    "id" : "65",
+    "type" : "owl:Class"
+  }, {
+    "id" : "88",
+    "type" : "owl:Class"
+  }, {
+    "id" : "82",
+    "type" : "owl:Class"
+  }, {
+    "id" : "117",
+    "type" : "owl:Class"
+  }, {
+    "id" : "34",
+    "type" : "owl:Class"
+  }, {
+    "id" : "111",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "119",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "120",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "104",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "42",
+    "type" : "owl:Class"
+  }, {
+    "id" : "102",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "122",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "123",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "23",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "55",
+    "type" : "owl:Class"
+  }, {
+    "id" : "126",
+    "type" : "owl:Class"
+  }, {
+    "id" : "58",
+    "type" : "rdfs:Datatype"
+  }, {
+    "id" : "92",
+    "type" : "owl:Class"
+  }, {
+    "id" : "14",
+    "type" : "owl:Class"
+  }, {
+    "id" : "76",
+    "type" : "owl:Class"
+  }, {
+    "id" : "6",
+    "type" : "owl:Class"
+  }, {
+    "id" : "28",
+    "type" : "owl:Class"
+  }, {
+    "id" : "95",
+    "type" : "owl:Class"
+  } ],
+  "classAttribute" : [ {
+    "iri" : "http://www.w3.org/2006/time#Interval",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Interval",
+      "en" : "Time interval"
+    },
+    "attributes" : [ "external" ],
+    "id" : "5",
+    "superClasses" : [ "6" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Activity",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Activity",
+      "undefined" : "Activity"
+    },
+    "subClasses" : [ "8", "9", "10" ],
+    "attributes" : [ "external" ],
+    "id" : "7"
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/Unit",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://qudt.org/schema/qudt",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Unit",
+      "undefined" : "Unit"
+    },
+    "individuals" : [ {
+      "iri" : "http://qudt.org/vocab/unit/UNITLESS",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "UNITLESS",
+        "undefined" : "Unitless"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/unit/PERCENT_RH",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "PERCENT_RH",
+        "undefined" : "Percent Relative Humidity"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/unit/DEG_C",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "DEG_C",
+        "undefined" : "Degree Celsius"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/unit/M-PER-SEC",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "M-PER-SEC",
+        "undefined" : "Metre per Second"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#MET",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Student",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Defined by TSOMO because QUDT has no met unit. This is not a QUDT term. The conversion factor to watts per square metre is deliberately not asserted here; it must be taken from the thermal-comfort standard named by the project owner.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The met, a unit of metabolic rate per unit of body surface area, conventionally the metabolic rate of a seated person at rest."
+      },
+      "labels" : {
+        "IRI-based" : "MET",
+        "en" : "met"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/unit/PERCENT",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "PERCENT",
+        "undefined" : "Percent"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/unit/NUM",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "NUM",
+        "undefined" : "Number"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/unit/CLO",
+      "baseIri" : "http://qudt.org/vocab/unit",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/unit",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "CLO",
+        "undefined" : "Clo"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "16"
+  }, {
+    "iri" : "https://w3id.org/tsomo#SourceRecord",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "SourceRecord",
+      "en" : "Source Record"
+    },
+    "comment" : {
+      "en" : "A single record in a source dataset, such as a row of a timetable export, a sensor log or a survey export, from which one or more resources in the knowledge graph were produced."
+    },
+    "id" : "17",
+    "superClasses" : [ "18" ]
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Entity",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Entity",
+      "undefined" : "Entity"
+    },
+    "subClasses" : [ "3", "26", "27", "28", "17" ],
+    "attributes" : [ "external" ],
+    "id" : "18"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Observation",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Observation",
+      "en" : "Observation"
+    },
+    "attributes" : [ "external" ],
+    "id" : "32"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Person",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Person",
+      "undefined" : "Person"
+    },
+    "subClasses" : [ "42" ],
+    "attributes" : [ "external" ],
+    "id" : "30",
+    "superClasses" : [ "31" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#PredictedMeanVote",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Dimensionless; expressed with unit:UNITLESS.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "PredictedMeanVote",
+      "en" : "Predicted Mean Vote"
+    },
+    "comment" : {
+      "en" : "A thermal-comfort indicator that predicts the mean thermal-sensation vote of a large group of people exposed to the same environment (PMV)."
+    },
+    "id" : "48",
+    "superClasses" : [ "26" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#TeachingSession",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The teaching session is the central contextual entity of TSOMO. Observations, thermal assessments and thermal feedback are linked to the session in which they arose, not only to the room. A session is an activity that has a time interval (time:hasTime); it is not itself a time interval.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "TeachingSession",
+      "en" : "Teaching Session"
+    },
+    "comment" : {
+      "en" : "A single timetabled occurrence of teaching, held in one teaching space over one time interval, in which one teaching activity is delivered to one or more student groups."
+    },
+    "id" : "10",
+    "superClasses" : [ "7" ]
+  }, {
+    "iri" : "https://w3id.org/bot#Space",
+    "baseIri" : "https://w3id.org/bot",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/bot#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Space",
+      "en" : "Space"
+    },
+    "subClasses" : [ "34" ],
+    "attributes" : [ "external" ],
+    "id" : "35"
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "52",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "51",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "56",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "1",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "37",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2002/07/owl#Thing",
+    "baseIri" : "http://owl2vowl.de",
+    "id" : "24",
+    "label" : {
+      "undefined" : "Thing"
+    }
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Agent",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Agent",
+      "undefined" : "Agent"
+    },
+    "subClasses" : [ "30" ],
+    "attributes" : [ "external" ],
+    "id" : "31"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "20",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "62",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "66",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "https://w3id.org/ofo#Result",
+    "baseIri" : "https://w3id.org/ofo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ofo#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Result",
+      "en" : "Result"
+    },
+    "subClasses" : [ "3" ],
+    "attributes" : [ "external" ],
+    "id" : "4"
+  }, {
+    "iri" : "https://w3id.org/tsomo#MetabolicRate",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "QUDT defines no met unit (checked 2026-12-20). Values in met use tsomo:MET.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "MetabolicRate",
+      "en" : "Metabolic Rate"
+    },
+    "comment" : {
+      "en" : "A personal thermal parameter giving the rate at which an occupant's body produces heat for the activity being carried out."
+    },
+    "id" : "70",
+    "superClasses" : [ "27" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalComfortCriterion",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "TSOMO defines no criterion instances and asserts no limit values. Each criterion instance should cite the standard, edition and category it is taken from with dcterms:source.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalComfortCriterion",
+      "en" : "Thermal Comfort Criterion"
+    },
+    "comment" : {
+      "en" : "A stated limit or range against which an environmental observation or a thermal-comfort indicator is judged."
+    },
+    "id" : "22"
+  }, {
+    "iri" : "https://w3id.org/tsomo#StudentGroup",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Not modelled as prov:Collection, because prov:hadMember has range prov:Entity and would classify every student as a PROV entity.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "StudentGroup",
+      "en" : "Student Group"
+    },
+    "comment" : {
+      "en" : "A set of students who are timetabled to attend teaching sessions together, such as a module cohort or a seminar group."
+    },
+    "id" : "60"
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalFeedback",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Modelled as an act, following the definition of ofo:Feedback. The student is linked with ofo:isFeedbackOf, the session with tsomo:aboutSession, the time with tsomo:responseTime and the responses with ofo:hasFeedbackResult. prov:wasAttributedTo is not used because its domain is prov:Entity, which is disjoint with prov:Activity.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalFeedback",
+      "en" : "Thermal Feedback"
+    },
+    "comment" : {
+      "en" : "An act in which one student states how they experience the thermal environment of a teaching session, yielding one or more feedback responses."
+    },
+    "id" : "8",
+    "superClasses" : [ "7", "64" ]
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/QuantityKind",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://qudt.org/schema/qudt",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "QuantityKind",
+      "undefined" : "Quantity Kind"
+    },
+    "individuals" : [ {
+      "iri" : "http://qudt.org/vocab/quantitykind/ThermalInsulance",
+      "baseIri" : "http://qudt.org/vocab/quantitykind",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/quantitykind",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "ThermalInsulance",
+        "undefined" : "Thermal Insulance"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/quantitykind/RelativeHumidity",
+      "baseIri" : "http://qudt.org/vocab/quantitykind",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/quantitykind",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "RelativeHumidity",
+        "undefined" : "Relative Humidity"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/quantitykind/Speed",
+      "baseIri" : "http://qudt.org/vocab/quantitykind",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/quantitykind",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Speed",
+        "undefined" : "Speed"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/quantitykind/Temperature",
+      "baseIri" : "http://qudt.org/vocab/quantitykind",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/quantitykind",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Temperature",
+        "undefined" : "Temperature"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/quantitykind/DryBulbTemperature",
+      "baseIri" : "http://qudt.org/vocab/quantitykind",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/quantitykind",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "DryBulbTemperature",
+        "undefined" : "Dry Bulb Temperature"
+      }
+    }, {
+      "iri" : "http://qudt.org/vocab/quantitykind/Count",
+      "baseIri" : "http://qudt.org/vocab/quantitykind",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "http://qudt.org/vocab/quantitykind",
+          "type" : "iri"
+        } ]
+      },
+      "labels" : {
+        "IRI-based" : "Count",
+        "undefined" : "Count"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "80"
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalAssessment",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The time or interval to which the assessment applies is given with time:hasTime.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalAssessment",
+      "en" : "Thermal Assessment"
+    },
+    "comment" : {
+      "en" : "A calculation that applies an assessment method to environmental observations and personal thermal parameters of a teaching session and produces thermal-comfort indicators."
+    },
+    "id" : "9",
+    "superClasses" : [ "7" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalComfortIndicator",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The value is given with qudt:numericValue and qudt:hasUnit.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalComfortIndicator",
+      "en" : "Thermal Comfort Indicator"
+    },
+    "subClasses" : [ "48", "92" ],
+    "comment" : {
+      "en" : "A calculated value that summarises the expected thermal comfort of occupants and is produced by a thermal assessment."
+    },
+    "id" : "26",
+    "superClasses" : [ "18", "76" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#PersonalThermalParameter",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The value is given with qudt:numericValue and qudt:hasUnit. Whether a value was recorded or assumed should be evident from its source record.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "PersonalThermalParameter",
+      "en" : "Personal Thermal Parameter"
+    },
+    "subClasses" : [ "70", "95" ],
+    "comment" : {
+      "en" : "A recorded or assumed value of a personal factor that affects the thermal balance of an occupant and is used as an input to a thermal assessment."
+    },
+    "id" : "27",
+    "superClasses" : [ "18", "76" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#RatingScale",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Scales are configurable. The scales defined as individuals in TSOMO are examples and may be replaced or extended by any feedback system.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "RatingScale",
+      "en" : "Rating Scale"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/tsomo#ThreePointThermalPreferenceScale",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Example scale. The codes -1, 0 and +1 are a default and should be checked against the survey instrument actually used.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "An example rating scale for thermal preference with three points: prefer cooler, no change, prefer warmer."
+      },
+      "labels" : {
+        "IRI-based" : "ThreePointThermalPreferenceScale",
+        "en" : "three-point thermal preference scale"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#TwoPointThermalAcceptabilityScale",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Example scale. The codes 1 and 0 are a default and should be checked against the survey instrument actually used.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "An example rating scale for thermal acceptability with two points: acceptable and unacceptable."
+      },
+      "labels" : {
+        "IRI-based" : "TwoPointThermalAcceptabilityScale",
+        "en" : "two-point thermal acceptability scale"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SevenPointThermalSensationScale",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "Example scale. The codes -3 to +3 are a default and should be checked against the survey instrument actually used.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "An example rating scale for thermal sensation with seven points from cold to hot."
+      },
+      "labels" : {
+        "IRI-based" : "SevenPointThermalSensationScale",
+        "en" : "seven-point thermal sensation scale"
+      }
+    } ],
+    "comment" : {
+      "en" : "An ordered set of scale points from which the answer to a feedback question is chosen."
+    },
+    "id" : "79"
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalAcceptabilityResponse",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalAcceptabilityResponse",
+      "en" : "Thermal Acceptability Response"
+    },
+    "comment" : {
+      "en" : "A feedback response stating whether the student finds the thermal environment acceptable."
+    },
+    "id" : "85",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "https://w3id.org/ofo#Feedback",
+    "baseIri" : "https://w3id.org/ofo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ofo#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Feedback",
+      "en" : "Feedback"
+    },
+    "subClasses" : [ "8" ],
+    "attributes" : [ "external" ],
+    "id" : "64"
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalSensationResponse",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalSensationResponse",
+      "en" : "Thermal Sensation Response"
+    },
+    "comment" : {
+      "en" : "A feedback response stating how warm or cool the student feels."
+    },
+    "id" : "90",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#FeedbackResponse",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "A response reaches its student, session and response time through the thermal feedback that reports it (inverse of ofo:hasFeedbackResult).",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "FeedbackResponse",
+      "en" : "Feedback Response"
+    },
+    "subClasses" : [ "85", "90", "88" ],
+    "comment" : {
+      "en" : "A single answer given within thermal feedback, expressed as one point of one rating scale."
+    },
+    "id" : "3",
+    "superClasses" : [ "4", "18" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#AssessmentMethod",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The standard and edition that define a method are cited with dcterms:source on the method instance.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "AssessmentMethod",
+      "en" : "Assessment Method"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/tsomo#PMVPPDMethod",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "TSOMO does not assert which standard or edition is applied. A dataset that uses this method should state the standard with dcterms:source on its own description of the assessment or define a more specific method instance.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The assessment method that calculates the predicted mean vote (PMV) and the predicted percentage dissatisfied (PPD) from air temperature, mean radiant temperature, air speed, humidity, clothing insulation and metabolic rate."
+      },
+      "labels" : {
+        "IRI-based" : "PMVPPDMethod",
+        "en" : "PMV/PPD method"
+      }
+    } ],
+    "comment" : {
+      "en" : "A documented calculation method by which a thermal assessment is carried out."
+    },
+    "id" : "12",
+    "superClasses" : [ "28" ]
+  }, {
+    "iri" : "https://w3id.org/ofo#Person",
+    "baseIri" : "https://w3id.org/ofo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ofo#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Person",
+      "en" : "Person"
+    },
+    "subClasses" : [ "42" ],
+    "attributes" : [ "external" ],
+    "id" : "65"
+  }, {
+    "iri" : "https://w3id.org/tsomo#ThermalPreferenceResponse",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ThermalPreferenceResponse",
+      "en" : "Thermal Preference Response"
+    },
+    "comment" : {
+      "en" : "A feedback response stating whether the student would prefer the thermal environment to be warmer, cooler or unchanged."
+    },
+    "id" : "88",
+    "superClasses" : [ "3" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#ScalePoint",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ScalePoint",
+      "en" : "Scale Point"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/tsomo#SensationWarm",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'warm' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationWarm",
+        "en" : "warm"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#PreferWarmer",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'prefer warmer' of the example three-point thermal preference scale."
+      },
+      "labels" : {
+        "IRI-based" : "PreferWarmer",
+        "en" : "prefer warmer"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#Acceptable",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'acceptable' of the example two-point thermal acceptability scale."
+      },
+      "labels" : {
+        "IRI-based" : "Acceptable",
+        "en" : "acceptable"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SensationCool",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'cool' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationCool",
+        "en" : "cool"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SensationNeutral",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'neutral' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationNeutral",
+        "en" : "neutral"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SensationSlightlyWarm",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'slightly warm' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationSlightlyWarm",
+        "en" : "slightly warm"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SensationCold",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'cold' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationCold",
+        "en" : "cold"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#PreferNoChange",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'no change' of the example three-point thermal preference scale."
+      },
+      "labels" : {
+        "IRI-based" : "PreferNoChange",
+        "en" : "no change"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#PreferCooler",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'prefer cooler' of the example three-point thermal preference scale."
+      },
+      "labels" : {
+        "IRI-based" : "PreferCooler",
+        "en" : "prefer cooler"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SensationHot",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'hot' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationHot",
+        "en" : "hot"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#SensationSlightlyCool",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'slightly cool' of the example seven-point thermal sensation scale."
+      },
+      "labels" : {
+        "IRI-based" : "SensationSlightlyCool",
+        "en" : "slightly cool"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#Unacceptable",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Feedback",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "Scale point 'unacceptable' of the example two-point thermal acceptability scale."
+      },
+      "labels" : {
+        "IRI-based" : "Unacceptable",
+        "en" : "unacceptable"
+      }
+    } ],
+    "comment" : {
+      "en" : "One selectable value of a rating scale, identified by a numerical code and a label."
+    },
+    "id" : "82"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/ObservableProperty",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ObservableProperty",
+      "en" : "Observable Property"
+    },
+    "individuals" : [ {
+      "iri" : "https://w3id.org/tsomo#AirTemperature",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Teaching Space",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The temperature of the air in a teaching space."
+      },
+      "labels" : {
+        "IRI-based" : "AirTemperature",
+        "en" : "air temperature"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#AirSpeed",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Teaching Space",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The speed of air movement in a teaching space, irrespective of direction."
+      },
+      "labels" : {
+        "IRI-based" : "AirSpeed",
+        "en" : "air speed"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#RelativeHumidity",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Teaching Space",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The relative humidity of the air in a teaching space."
+      },
+      "labels" : {
+        "IRI-based" : "RelativeHumidity",
+        "en" : "relative humidity"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#MeanRadiantTemperature",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Teaching Space",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "QUDT has no quantity kind for mean radiant temperature (checked 2026-12-20). The property is therefore linked to the broader quantity kind Temperature.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The uniform temperature of an imaginary enclosure in which the radiant heat exchange of an occupant would equal that in the actual teaching space."
+      },
+      "labels" : {
+        "IRI-based" : "MeanRadiantTemperature",
+        "en" : "mean radiant temperature"
+      }
+    }, {
+      "iri" : "https://w3id.org/tsomo#OccupancyCount",
+      "baseIri" : "https://w3id.org/tsomo",
+      "annotations" : {
+        "isDefinedBy" : [ {
+          "identifier" : "isDefinedBy",
+          "language" : "undefined",
+          "value" : "https://w3id.org/tsomo",
+          "type" : "iri"
+        } ],
+        "conceptualModule" : [ {
+          "identifier" : "conceptualModule",
+          "language" : "undefined",
+          "value" : "Teaching Space",
+          "type" : "label"
+        } ],
+        "scopeNote" : [ {
+          "identifier" : "scopeNote",
+          "language" : "en",
+          "value" : "An occupancy count is an observation of people present. Timetable enrolment is not an occupancy count.",
+          "type" : "label"
+        } ]
+      },
+      "comment" : {
+        "en" : "The number of people present in a teaching space."
+      },
+      "labels" : {
+        "IRI-based" : "OccupancyCount",
+        "en" : "occupancy count"
+      }
+    } ],
+    "attributes" : [ "external" ],
+    "id" : "117"
+  }, {
+    "iri" : "https://w3id.org/tsomo#TeachingSpace",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Space",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Instances are expected to be derived from a building information model. The BIM identifier of the space is recorded with tsomo:bimIdentifier.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "TeachingSpace",
+      "en" : "Teaching Space"
+    },
+    "comment" : {
+      "en" : "A space in a higher-education building in which timetabled teaching sessions take place, such as a lecture theatre, seminar room, classroom or teaching laboratory."
+    },
+    "id" : "34",
+    "superClasses" : [ "35" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "111",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTime",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "119",
+    "label" : {
+      "IRI-based" : "dateTime"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "120",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#nonNegativeInteger",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "104",
+    "label" : {
+      "IRI-based" : "nonNegativeInteger"
+    }
+  }, {
+    "iri" : "https://w3id.org/tsomo#Student",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "A student may be represented only by a pseudonymous identifier (tsomo:pseudonymousIdentifier). TSOMO does not require, and does not define properties for, names or other directly identifying data.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Student",
+      "en" : "Student"
+    },
+    "comment" : {
+      "en" : "A person enrolled at a higher-education institution who attends teaching sessions and may give thermal feedback."
+    },
+    "id" : "42",
+    "superClasses" : [ "30", "65" ]
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "102",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#integer",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "122",
+    "label" : {
+      "IRI-based" : "integer"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#dateTimeStamp",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "123",
+    "label" : {
+      "IRI-based" : "dateTimeStamp"
+    }
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#decimal",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "23",
+    "label" : {
+      "IRI-based" : "decimal"
+    }
+  }, {
+    "iri" : "https://w3id.org/tsomo#TeachingActivity",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "An instance stands for a kind of activity and is shared by every session of that kind. TSOMO does not fix the list of kinds; the list is supplied by the institution's timetable data.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "TeachingActivity",
+      "en" : "Teaching Activity"
+    },
+    "comment" : {
+      "en" : "A kind of teaching and learning activity, such as a lecture, seminar, tutorial, laboratory class or examination, that is delivered in teaching sessions."
+    },
+    "id" : "55"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/Sensor",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Sensor",
+      "en" : "Sensor"
+    },
+    "attributes" : [ "external" ],
+    "id" : "126"
+  }, {
+    "iri" : "http://www.w3.org/2001/XMLSchema#string",
+    "baseIri" : "http://www.w3.org/2001/XMLSchema",
+    "id" : "58",
+    "label" : {
+      "IRI-based" : "string"
+    }
+  }, {
+    "iri" : "https://w3id.org/tsomo#PredictedPercentageDissatisfied",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Expressed with unit:PERCENT.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "PredictedPercentageDissatisfied",
+      "en" : "Predicted Percentage Dissatisfied"
+    },
+    "comment" : {
+      "en" : "A thermal-comfort indicator that predicts the percentage of people likely to be thermally dissatisfied in a given environment (PPD)."
+    },
+    "id" : "92",
+    "superClasses" : [ "26" ]
+  }, {
+    "iri" : "http://www.w3.org/2006/time#Instant",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Instant",
+      "en" : "Time instant"
+    },
+    "attributes" : [ "external" ],
+    "id" : "14",
+    "superClasses" : [ "6" ]
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/QuantityValue",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://qudt.org/schema/qudt",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "QuantityValue",
+      "undefined" : "Quantity value"
+    },
+    "subClasses" : [ "26", "27" ],
+    "attributes" : [ "external" ],
+    "id" : "76"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#TemporalEntity",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "TemporalEntity",
+      "en" : "Temporal entity"
+    },
+    "subClasses" : [ "5", "14" ],
+    "attributes" : [ "external" ],
+    "id" : "6"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#Plan",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "Plan",
+      "undefined" : "Plan"
+    },
+    "subClasses" : [ "12" ],
+    "attributes" : [ "external" ],
+    "id" : "28",
+    "superClasses" : [ "18" ]
+  }, {
+    "iri" : "https://w3id.org/tsomo#ClothingInsulation",
+    "baseIri" : "https://w3id.org/tsomo",
+    "instances" : 0,
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The QUDT unit for clo is unit:CLO (http://qudt.org/vocab/unit/CLO).",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "ClothingInsulation",
+      "en" : "Clothing Insulation"
+    },
+    "comment" : {
+      "en" : "A personal thermal parameter giving the thermal insulation provided by an occupant's clothing."
+    },
+    "id" : "95",
+    "superClasses" : [ "27" ]
+  } ],
+  "property" : [ {
+    "id" : "0",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "2",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "11",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "13",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "19",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "21",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "15",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "29",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "33",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "36",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "38",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "39",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "40",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "41",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "43",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "44",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "45",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "46",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "47",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "49",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "25",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "50",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "53",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "54",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "57",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "59",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "61",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "63",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "67",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "68",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "69",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "71",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "72",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "73",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "74",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "75",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "77",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "78",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "81",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "83",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "84",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "86",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "87",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "89",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "91",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "93",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "94",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "96",
+    "type" : "rdfs:SubClassOf"
+  }, {
+    "id" : "97",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "100",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "101",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "103",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "105",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "106",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "107",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "108",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "109",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "110",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "112",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "114",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "115",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "113",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "118",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "116",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "98",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "99",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "121",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "124",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "125",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "127",
+    "type" : "owl:disjointWith"
+  }, {
+    "id" : "128",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "129",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "130",
+    "type" : "owl:datatypeProperty"
+  }, {
+    "id" : "131",
+    "type" : "owl:objectProperty"
+  }, {
+    "id" : "132",
+    "type" : "owl:objectProperty"
+  } ],
+  "propertyAttribute" : [ {
+    "iri" : "http://www.w3.org/ns/sosa/observedProperty",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "observedProperty",
+      "en" : "observed property"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "0"
+  }, {
+    "range" : "4",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "2"
+  }, {
+    "iri" : "https://w3id.org/tsomo#usesMethod",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "12",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "usesMethod",
+      "en" : "uses method"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Relates a thermal assessment to the assessment method it applies."
+    },
+    "attributes" : [ "object" ],
+    "id" : "11"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#hasBeginning",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "range" : "14",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasBeginning",
+      "en" : "has beginning"
+    },
+    "superproperty" : [ "15" ],
+    "domain" : "6",
+    "attributes" : [ "external", "object" ],
+    "id" : "13"
+  }, {
+    "iri" : "https://w3id.org/tsomo#originalResponse",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "20",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "originalResponse",
+      "en" : "original response"
+    },
+    "domain" : "3",
+    "comment" : {
+      "en" : "The answer exactly as it was recorded in the source record, before it was mapped to a scale point."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "19"
+  }, {
+    "iri" : "https://w3id.org/tsomo#lowerLimit",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "23",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "lowerLimit",
+      "en" : "lower limit"
+    },
+    "domain" : "22",
+    "comment" : {
+      "en" : "The lowest value that meets a thermal-comfort criterion."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "21"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#hasTime",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "range" : "6",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasTime",
+      "en" : "has time"
+    },
+    "domain" : "24",
+    "subproperty" : [ "25", "13" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "15"
+  }, {
+    "range" : "31",
+    "domain" : "30",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "29"
+  }, {
+    "range" : "35",
+    "domain" : "34",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "33"
+  }, {
+    "iri" : "https://w3id.org/tsomo#compliesWith",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "22",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator. The statement records an asserted outcome; TSOMO does not derive it.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "compliesWith",
+      "en" : "complies with"
+    },
+    "domain" : "37",
+    "comment" : {
+      "en" : "States that an environmental observation or a thermal-comfort indicator meets a thermal-comfort criterion."
+    },
+    "attributes" : [ "object" ],
+    "id" : "36"
+  }, {
+    "range" : "18",
+    "domain" : "28",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "38"
+  }, {
+    "iri" : "https://w3id.org/tsomo#doesNotComplyWith",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "22",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "doesNotComplyWith",
+      "en" : "does not comply with"
+    },
+    "domain" : "37",
+    "comment" : {
+      "en" : "States that an environmental observation or a thermal-comfort indicator fails to meet a thermal-comfort criterion."
+    },
+    "attributes" : [ "object" ],
+    "id" : "39"
+  }, {
+    "range" : "18",
+    "domain" : "27",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "40"
+  }, {
+    "range" : "30",
+    "domain" : "42",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "41"
+  }, {
+    "range" : "18",
+    "domain" : "17",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "43"
+  }, {
+    "range" : "7",
+    "domain" : "10",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "44"
+  }, {
+    "range" : "7",
+    "domain" : "9",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "45"
+  }, {
+    "range" : "18",
+    "domain" : "26",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "46"
+  }, {
+    "range" : "18",
+    "domain" : "3",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "47"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasObservation",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "32",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "The feature of interest of the observation remains the teaching space (sosa:hasFeatureOfInterest). This property adds the session context. Environmental and occupancy observations are distinguished by sosa:observedProperty.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasObservation",
+      "en" : "has observation"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Relates a teaching session to an environmental or occupancy observation made in its teaching space during the session."
+    },
+    "attributes" : [ "object" ],
+    "id" : "49"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#hasEnd",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "range" : "14",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasEnd",
+      "en" : "has end"
+    },
+    "superproperty" : [ "15" ],
+    "domain" : "6",
+    "attributes" : [ "external", "object" ],
+    "id" : "25"
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/hasUnit",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "range" : "16",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://qudt.org/schema/qudt",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasUnit",
+      "undefined" : "has unit"
+    },
+    "domain" : "51",
+    "attributes" : [ "external", "object" ],
+    "id" : "50"
+  }, {
+    "range" : "7",
+    "domain" : "8",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "53"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasTeachingActivity",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "55",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasTeachingActivity",
+      "en" : "has teaching activity"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Relates a teaching session to the kind of teaching activity delivered in it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "54"
+  }, {
+    "iri" : "https://w3id.org/tsomo#sourceDatasetIdentifier",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "58",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "sourceDatasetIdentifier",
+      "en" : "source dataset identifier"
+    },
+    "domain" : "17",
+    "comment" : {
+      "en" : "The identifier of the dataset or file that contains a source record."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "57"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasStudent",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "42",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasStudent",
+      "en" : "has student"
+    },
+    "domain" : "60",
+    "comment" : {
+      "en" : "Relates a student group to a student who is a member of it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "59"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/hasResult",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasResult",
+      "en" : "has result"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "61"
+  }, {
+    "iri" : "https://w3id.org/ofo#isFeedbackOf",
+    "baseIri" : "https://w3id.org/ofo",
+    "range" : "65",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ofo#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "isFeedbackOf",
+      "en" : "is feedback of"
+    },
+    "domain" : "64",
+    "attributes" : [ "external", "object" ],
+    "id" : "63"
+  }, {
+    "iri" : "https://w3id.org/tsomo#assesses",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "10",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "assesses",
+      "en" : "assesses"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Relates a thermal assessment to the teaching session whose conditions it assesses."
+    },
+    "attributes" : [ "object" ],
+    "id" : "67"
+  }, {
+    "iri" : "https://w3id.org/tsomo#occursIn",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "34",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "occursIn",
+      "en" : "occurs in"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Relates a teaching session to the teaching space in which it is held."
+    },
+    "attributes" : [ "object" ],
+    "id" : "68"
+  }, {
+    "iri" : "https://w3id.org/ofo#hasFeedbackResult",
+    "baseIri" : "https://w3id.org/ofo",
+    "range" : "4",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/ofo#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasFeedbackResult",
+      "en" : "has feedback result"
+    },
+    "domain" : "64",
+    "attributes" : [ "external", "object" ],
+    "id" : "69"
+  }, {
+    "iri" : "https://w3id.org/tsomo#responseTime",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "62",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "responseTime",
+      "en" : "response time"
+    },
+    "domain" : "8",
+    "comment" : {
+      "en" : "The date and time at which thermal feedback was submitted."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "71"
+  }, {
+    "range" : "6",
+    "domain" : "14",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "72"
+  }, {
+    "range" : "6",
+    "domain" : "5",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "73"
+  }, {
+    "range" : "28",
+    "domain" : "12",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "74"
+  }, {
+    "range" : "76",
+    "domain" : "27",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "75"
+  }, {
+    "range" : "76",
+    "domain" : "26",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "77"
+  }, {
+    "iri" : "https://w3id.org/tsomo#usesRatingScale",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "79",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "usesRatingScale",
+      "en" : "uses rating scale"
+    },
+    "domain" : "3",
+    "comment" : {
+      "en" : "Relates a feedback response to the rating scale on which it is expressed."
+    },
+    "attributes" : [ "object" ],
+    "id" : "78"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasScalePoint",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "82",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasScalePoint",
+      "en" : "has scale point"
+    },
+    "domain" : "79",
+    "comment" : {
+      "en" : "Relates a rating scale to one of its scale points."
+    },
+    "attributes" : [ "object" ],
+    "id" : "81"
+  }, {
+    "range" : "65",
+    "domain" : "42",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "83"
+  }, {
+    "range" : "3",
+    "domain" : "85",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "84"
+  }, {
+    "range" : "64",
+    "domain" : "8",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "86"
+  }, {
+    "range" : "3",
+    "domain" : "88",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "87"
+  }, {
+    "range" : "3",
+    "domain" : "90",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "89"
+  }, {
+    "range" : "26",
+    "domain" : "92",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "91"
+  }, {
+    "range" : "26",
+    "domain" : "48",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "93"
+  }, {
+    "range" : "27",
+    "domain" : "95",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "94"
+  }, {
+    "range" : "27",
+    "domain" : "70",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "96"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#used",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "18",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "used",
+      "undefined" : "used"
+    },
+    "superproperty" : [ "98" ],
+    "domain" : "7",
+    "subproperty" : [ "99" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "97"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasSourceRecord",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "17",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Defined so that one property traces sessions, observations, feedback and assessments (PROV activities) as well as responses, indicators and parameters (PROV entities). prov:wasDerivedFrom cannot be used for the former because its domain is prov:Entity.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasSourceRecord",
+      "en" : "has source record"
+    },
+    "superproperty" : [ "98" ],
+    "domain" : "56",
+    "comment" : {
+      "en" : "Relates a resource in the knowledge graph to the source record from which it was produced."
+    },
+    "attributes" : [ "object" ],
+    "id" : "100"
+  }, {
+    "iri" : "https://w3id.org/tsomo#bimIdentifier",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "102",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Space",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "bimIdentifier",
+      "en" : "BIM identifier"
+    },
+    "domain" : "34",
+    "comment" : {
+      "en" : "The identifier of a teaching space in the building information model from which it was derived, for example an IFC GlobalId."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "101"
+  }, {
+    "iri" : "https://w3id.org/tsomo#seatingCapacity",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "104",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Space",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "Used to relate an observed occupancy count to the size of the space. It is a design value, not an observation.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "seatingCapacity",
+      "en" : "seating capacity"
+    },
+    "domain" : "34",
+    "comment" : {
+      "en" : "The number of students a teaching space is designed to seat."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "103"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/hasFeatureOfInterest",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasFeatureOfInterest",
+      "en" : "has feature of interest"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "105"
+  }, {
+    "iri" : "https://w3id.org/tsomo#upperLimit",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "66",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "upperLimit",
+      "en" : "upper limit"
+    },
+    "domain" : "22",
+    "comment" : {
+      "en" : "The highest value that meets a thermal-comfort criterion."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "106"
+  }, {
+    "iri" : "https://w3id.org/tsomo#aboutSession",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "10",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "aboutSession",
+      "en" : "about session"
+    },
+    "domain" : "8",
+    "comment" : {
+      "en" : "Relates thermal feedback to the teaching session it is about."
+    },
+    "attributes" : [ "object" ],
+    "id" : "107"
+  }, {
+    "iri" : "https://w3id.org/tsomo#selectedScalePoint",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "82",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "selectedScalePoint",
+      "en" : "selected scale point"
+    },
+    "domain" : "3",
+    "comment" : {
+      "en" : "Relates a feedback response to the scale point the student chose."
+    },
+    "attributes" : [ "object" ],
+    "id" : "108"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasThermalFeedback",
+    "inverse" : "107",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "8",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasThermalFeedback",
+      "en" : "has thermal feedback"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Relates a teaching session to thermal feedback given about it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "109"
+  }, {
+    "iri" : "https://w3id.org/tsomo#sourceRecordIdentifier",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "111",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "sourceRecordIdentifier",
+      "en" : "source record identifier"
+    },
+    "domain" : "17",
+    "comment" : {
+      "en" : "The identifier of a source record within its dataset, such as a row number or a primary key."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "110"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasInformedBy",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "7",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "wasInformedBy",
+      "undefined" : "wasInformedBy"
+    },
+    "superproperty" : [ "98" ],
+    "domain" : "7",
+    "subproperty" : [ "113" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "112"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasApplicableCriterion",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "22",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasApplicableCriterion",
+      "en" : "has applicable criterion"
+    },
+    "domain" : "9",
+    "comment" : {
+      "en" : "Relates a thermal assessment to a thermal-comfort criterion that applies to the session it assesses."
+    },
+    "attributes" : [ "object" ],
+    "id" : "114"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#generated",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "18",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "generated",
+      "undefined" : "generated"
+    },
+    "domain" : "7",
+    "subproperty" : [ "116" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "115"
+  }, {
+    "iri" : "https://w3id.org/tsomo#usesObservation",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "32",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ],
+      "scopeNote" : [ {
+        "identifier" : "scopeNote",
+        "language" : "en",
+        "value" : "A sub-property of prov:wasInformedBy, not prov:used: an observation is an act, and the SOSA-to-PROV alignment (http://www.w3.org/ns/sosa/prov/) maps sosa:Observation to prov:Activity.",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "usesObservation",
+      "en" : "uses observation"
+    },
+    "superproperty" : [ "112" ],
+    "domain" : "9",
+    "comment" : {
+      "en" : "Relates a thermal assessment to an observation whose result was an input to the calculation."
+    },
+    "attributes" : [ "object" ],
+    "id" : "113"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasThermalAssessment",
+    "inverse" : "67",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "9",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasThermalAssessment",
+      "en" : "has thermal assessment"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Relates a teaching session to a thermal assessment of the conditions during that session."
+    },
+    "attributes" : [ "object" ],
+    "id" : "118"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasIndicatorResult",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "26",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasIndicatorResult",
+      "en" : "has indicator result"
+    },
+    "superproperty" : [ "115" ],
+    "domain" : "9",
+    "comment" : {
+      "en" : "Relates a thermal assessment to a thermal-comfort indicator it produced."
+    },
+    "attributes" : [ "object" ],
+    "id" : "116"
+  }, {
+    "iri" : "http://www.w3.org/ns/prov#wasInfluencedBy",
+    "baseIri" : "http://www.w3.org/ns/prov",
+    "range" : "1",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/prov-o#",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "wasInfluencedBy",
+      "undefined" : "wasInfluencedBy"
+    },
+    "domain" : "1",
+    "subproperty" : [ "97", "100", "112" ],
+    "attributes" : [ "external", "object" ],
+    "id" : "98"
+  }, {
+    "iri" : "https://w3id.org/tsomo#usesPersonalParameter",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "27",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "usesPersonalParameter",
+      "en" : "uses personal parameter"
+    },
+    "superproperty" : [ "97" ],
+    "domain" : "9",
+    "comment" : {
+      "en" : "Relates a thermal assessment to a personal thermal parameter that was an input to the calculation."
+    },
+    "attributes" : [ "object" ],
+    "id" : "99"
+  }, {
+    "iri" : "http://qudt.org/schema/qudt/hasQuantityKind",
+    "baseIri" : "http://qudt.org/schema/qudt",
+    "range" : "80",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://qudt.org/schema/qudt",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasQuantityKind",
+      "undefined" : "has quantity kind"
+    },
+    "domain" : "52",
+    "attributes" : [ "external", "object" ],
+    "id" : "121"
+  }, {
+    "iri" : "https://w3id.org/tsomo#pseudonymousIdentifier",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "120",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Student",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "pseudonymousIdentifier",
+      "en" : "pseudonymous identifier"
+    },
+    "domain" : "42",
+    "comment" : {
+      "en" : "An identifier that stands for a student in the data without revealing who the student is."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "124"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/phenomenonTime",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "phenomenonTime",
+      "en" : "phenomenon time"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "125"
+  }, {
+    "range" : "18",
+    "domain" : "7",
+    "attributes" : [ "anonymous", "object" ],
+    "id" : "127"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/resultTime",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "119",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "resultTime",
+      "en" : "result time"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "datatype" ],
+    "id" : "128"
+  }, {
+    "iri" : "http://www.w3.org/2006/time#inXSDDateTimeStamp",
+    "baseIri" : "http://www.w3.org/2006/time",
+    "range" : "123",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/2006/time",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "inXSDDateTimeStamp",
+      "en" : "in XSD Date-Time-Stamp"
+    },
+    "domain" : "14",
+    "attributes" : [ "external", "datatype" ],
+    "id" : "129"
+  }, {
+    "iri" : "https://w3id.org/tsomo#scalePointCode",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "122",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Feedback",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "scalePointCode",
+      "en" : "scale point code"
+    },
+    "domain" : "82",
+    "comment" : {
+      "en" : "The numerical code of a scale point within its rating scale."
+    },
+    "attributes" : [ "datatype" ],
+    "id" : "130"
+  }, {
+    "iri" : "http://www.w3.org/ns/sosa/madeBySensor",
+    "baseIri" : "http://www.w3.org/ns/sosa",
+    "range" : "1",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "http://www.w3.org/ns/sosa/",
+        "type" : "iri"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "madeBySensor",
+      "en" : "made by sensor"
+    },
+    "domain" : "1",
+    "attributes" : [ "external", "object" ],
+    "id" : "131"
+  }, {
+    "iri" : "https://w3id.org/tsomo#hasStudentGroup",
+    "baseIri" : "https://w3id.org/tsomo",
+    "range" : "60",
+    "annotations" : {
+      "isDefinedBy" : [ {
+        "identifier" : "isDefinedBy",
+        "language" : "undefined",
+        "value" : "https://w3id.org/tsomo",
+        "type" : "iri"
+      } ],
+      "conceptualModule" : [ {
+        "identifier" : "conceptualModule",
+        "language" : "undefined",
+        "value" : "Teaching Activity",
+        "type" : "label"
+      } ]
+    },
+    "label" : {
+      "IRI-based" : "hasStudentGroup",
+      "en" : "has student group"
+    },
+    "domain" : "10",
+    "comment" : {
+      "en" : "Relates a teaching session to a student group timetabled to attend it."
+    },
+    "attributes" : [ "object" ],
+    "id" : "132"
+  } ]
+}

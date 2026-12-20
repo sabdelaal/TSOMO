@@ -1,0 +1,929 @@
+@prefix tsomo: <https://w3id.org/tsomo#> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix vann: <http://purl.org/vocab/vann/> .
+@prefix mod: <https://w3id.org/mod#> .
+@prefix schema: <https://schema.org/> .
+@prefix bot: <https://w3id.org/bot#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix time: <http://www.w3.org/2006/time#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix ofo: <https://w3id.org/ofo#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix quantitykind: <http://qudt.org/vocab/quantitykind/> .
+
+# =====================================================================
+#  Teaching Space Occupant Management Ontology (TSOMO)
+#
+#  THIS FILE IS THE SINGLE AUTHORITATIVE SOURCE.
+#  ontology/tsomo.rdf, .jsonld, .nt and .owl are generated from it by
+#  scripts/convert_serialisations.py and must not be edited by hand.
+#
+#  Reuse follows a selective (MIREOT-style) flat-file pattern: external
+#  terms keep their original IRIs and are declared here only with their
+#  type, their source label and rdfs:isDefinedBy. Where a domain, range
+#  or disjointness axiom is shown on an external term it is copied
+#  unchanged from the source ontology; none has been added.
+#  See docs/ontology-reuse-matrix.md.
+# =====================================================================
+
+<https://w3id.org/tsomo> a owl:Ontology ;
+    owl:versionIRI <https://w3id.org/tsomo/0.1.0> ;
+    owl:versionInfo "0.1.0-dev" ;
+    dcterms:title "Teaching Space Occupant Management Ontology (TSOMO)"@en ;
+    dcterms:description "TSOMO supports occupant-centric management of higher-education teaching spaces. It connects BIM-derived teaching spaces, timetabled teaching sessions, teaching and learning activities, students and student groups, observed occupancy, environmental observations, personal thermal parameters, calculated thermal-comfort indicators and student thermal feedback, and it keeps the provenance of the source records from which these data were produced. The teaching session is the central contextual entity. The demonstration domain is student thermal comfort in university teaching spaces."@en ;
+    dcterms:created "2026-12-20"^^xsd:date ;
+    dcterms:modified "2026-12-20"^^xsd:date ;
+    dcterms:creator "Safwan Abdel Aal" , "Ibrahim Motawa" ;
+    dcterms:publisher <https://ror.org/01yp9g959> ;
+    dcterms:license <https://creativecommons.org/licenses/by/4.0/> ;
+    vann:preferredNamespacePrefix "tsomo" ;
+    vann:preferredNamespaceUri "https://w3id.org/tsomo#" ;
+    mod:status "Ontology Specification Draft" ;
+    schema:codeRepository <https://github.com/sabdelaal/TSOMO> ;
+    skos:scopeNote "Out of scope for this version: automated HVAC control, energy optimisation, control strategies, academic-performance prediction, causal effects of thermal conditions on learning, a complete digital twin, and AI-agent decision-making. These are possible future applications only."@en .
+
+# ---------------------------------------------------------------------
+#  Annotation properties
+# ---------------------------------------------------------------------
+
+dcterms:title a owl:AnnotationProperty .
+dcterms:description a owl:AnnotationProperty .
+dcterms:created a owl:AnnotationProperty .
+dcterms:modified a owl:AnnotationProperty .
+dcterms:creator a owl:AnnotationProperty .
+dcterms:publisher a owl:AnnotationProperty .
+dcterms:license a owl:AnnotationProperty .
+dcterms:source a owl:AnnotationProperty .
+vann:preferredNamespacePrefix a owl:AnnotationProperty .
+
+<https://ror.org/01yp9g959> rdfs:label "Ulster University"@en .
+vann:preferredNamespaceUri a owl:AnnotationProperty .
+mod:status a owl:AnnotationProperty .
+schema:codeRepository a owl:AnnotationProperty .
+skos:scopeNote a owl:AnnotationProperty .
+skos:example a owl:AnnotationProperty .
+
+tsomo:conceptualModule a owl:AnnotationProperty ;
+    rdfs:label "conceptual module"@en ;
+    rdfs:comment "Names the TSOMO conceptual module to which a term belongs: Teaching Space, Student, Teaching Activity or Feedback. Terms that connect modules are assigned to the module of their subject. The modules are a documentation device and are not separate ontologies."@en ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# QUDT declares qudt:numericValue as an owl:AnnotationProperty in the
+# schema served at http://qudt.org/schema/qudt/ (checked 2026-12-20).
+# It is declared here exactly as in the source.
+qudt:numericValue a owl:AnnotationProperty ;
+    rdfs:label "numeric value" ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+
+# =====================================================================
+#  REUSED EXTERNAL TERMS
+# =====================================================================
+
+# --- BOT --------------------------------------------------------------
+bot:Space a owl:Class ;
+    rdfs:label "Space"@en ;
+    rdfs:isDefinedBy <https://w3id.org/bot#> .
+
+# --- PROV-O -----------------------------------------------------------
+prov:Activity a owl:Class ;
+    rdfs:label "Activity" ;
+    owl:disjointWith prov:Entity ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:Entity a owl:Class ;
+    rdfs:label "Entity" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:Agent a owl:Class ;
+    rdfs:label "Agent" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:Person a owl:Class ;
+    rdfs:label "Person" ;
+    rdfs:subClassOf prov:Agent ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:Plan a owl:Class ;
+    rdfs:label "Plan" ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:wasInfluencedBy a owl:ObjectProperty ;
+    rdfs:label "wasInfluencedBy" ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:used a owl:ObjectProperty ;
+    rdfs:label "used" ;
+    rdfs:subPropertyOf prov:wasInfluencedBy ;
+    rdfs:domain prov:Activity ;
+    rdfs:range prov:Entity ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:generated a owl:ObjectProperty ;
+    rdfs:label "generated" ;
+    rdfs:domain prov:Activity ;
+    rdfs:range prov:Entity ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+prov:wasInformedBy a owl:ObjectProperty ;
+    rdfs:label "wasInformedBy" ;
+    rdfs:subPropertyOf prov:wasInfluencedBy ;
+    rdfs:domain prov:Activity ;
+    rdfs:range prov:Activity ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/prov-o#> .
+
+# --- Occupant Feedback Ontology ---------------------------------------
+ofo:Person a owl:Class ;
+    rdfs:label "Person"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ofo#> .
+
+ofo:Feedback a owl:Class ;
+    rdfs:label "Feedback"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ofo#> .
+
+ofo:Result a owl:Class ;
+    rdfs:label "Result"@en ;
+    rdfs:isDefinedBy <https://w3id.org/ofo#> .
+
+ofo:isFeedbackOf a owl:ObjectProperty ;
+    rdfs:label "is feedback of"@en ;
+    rdfs:domain ofo:Feedback ;
+    rdfs:range ofo:Person ;
+    rdfs:isDefinedBy <https://w3id.org/ofo#> .
+
+ofo:hasFeedbackResult a owl:ObjectProperty ;
+    rdfs:label "has feedback result"@en ;
+    rdfs:domain ofo:Feedback ;
+    rdfs:range ofo:Result ;
+    rdfs:isDefinedBy <https://w3id.org/ofo#> .
+
+# --- SOSA -------------------------------------------------------------
+sosa:Observation a owl:Class ;
+    rdfs:label "Observation"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:ObservableProperty a owl:Class ;
+    rdfs:label "Observable Property"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:Sensor a owl:Class ;
+    rdfs:label "Sensor"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:hasFeatureOfInterest a owl:ObjectProperty ;
+    rdfs:label "has feature of interest"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:observedProperty a owl:ObjectProperty ;
+    rdfs:label "observed property"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:hasResult a owl:ObjectProperty ;
+    rdfs:label "has result"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:madeBySensor a owl:ObjectProperty ;
+    rdfs:label "made by sensor"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:phenomenonTime a owl:ObjectProperty ;
+    rdfs:label "phenomenon time"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+sosa:resultTime a owl:DatatypeProperty ;
+    rdfs:label "result time"@en ;
+    rdfs:range xsd:dateTime ;
+    rdfs:isDefinedBy <http://www.w3.org/ns/sosa/> .
+
+# --- OWL-Time ---------------------------------------------------------
+time:TemporalEntity a owl:Class ;
+    rdfs:label "Temporal entity"@en ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:Interval a owl:Class ;
+    rdfs:label "Time interval"@en ;
+    rdfs:subClassOf time:TemporalEntity ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:Instant a owl:Class ;
+    rdfs:label "Time instant"@en ;
+    rdfs:subClassOf time:TemporalEntity ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:hasTime a owl:ObjectProperty ;
+    rdfs:label "has time"@en ;
+    rdfs:range time:TemporalEntity ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:hasBeginning a owl:ObjectProperty ;
+    rdfs:label "has beginning"@en ;
+    rdfs:subPropertyOf time:hasTime ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:Instant ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:hasEnd a owl:ObjectProperty ;
+    rdfs:label "has end"@en ;
+    rdfs:subPropertyOf time:hasTime ;
+    rdfs:domain time:TemporalEntity ;
+    rdfs:range time:Instant ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+time:inXSDDateTimeStamp a owl:DatatypeProperty ;
+    rdfs:label "in XSD Date-Time-Stamp"@en ;
+    rdfs:domain time:Instant ;
+    rdfs:range xsd:dateTimeStamp ;
+    rdfs:isDefinedBy <http://www.w3.org/2006/time> .
+
+# --- QUDT -------------------------------------------------------------
+qudt:QuantityValue a owl:Class ;
+    rdfs:label "Quantity value" ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+
+qudt:QuantityKind a owl:Class ;
+    rdfs:label "Quantity Kind" ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+
+qudt:Unit a owl:Class ;
+    rdfs:label "Unit" ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+
+qudt:hasUnit a owl:ObjectProperty ;
+    rdfs:label "has unit" ;
+    rdfs:range qudt:Unit ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+
+qudt:hasQuantityKind a owl:ObjectProperty ;
+    rdfs:label "has quantity kind" ;
+    rdfs:range qudt:QuantityKind ;
+    rdfs:isDefinedBy <http://qudt.org/schema/qudt> .
+
+quantitykind:DryBulbTemperature a owl:NamedIndividual , qudt:QuantityKind ;
+    rdfs:label "Dry Bulb Temperature" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind> .
+
+quantitykind:Temperature a owl:NamedIndividual , qudt:QuantityKind ;
+    rdfs:label "Temperature" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind> .
+
+quantitykind:RelativeHumidity a owl:NamedIndividual , qudt:QuantityKind ;
+    rdfs:label "Relative Humidity" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind> .
+
+quantitykind:Speed a owl:NamedIndividual , qudt:QuantityKind ;
+    rdfs:label "Speed" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind> .
+
+quantitykind:Count a owl:NamedIndividual , qudt:QuantityKind ;
+    rdfs:label "Count" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind> .
+
+quantitykind:ThermalInsulance a owl:NamedIndividual , qudt:QuantityKind ;
+    rdfs:label "Thermal Insulance" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/quantitykind> .
+
+unit:DEG_C a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Degree Celsius" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+unit:PERCENT_RH a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Percent Relative Humidity" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+unit:M-PER-SEC a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Metre per Second" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+unit:NUM a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Number" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+unit:CLO a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Clo" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+unit:PERCENT a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Percent" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+unit:UNITLESS a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "Unitless" ;
+    rdfs:isDefinedBy <http://qudt.org/vocab/unit> .
+
+# =====================================================================
+#  MODULE 1 — TEACHING SPACE
+# =====================================================================
+
+tsomo:TeachingSpace a owl:Class ;
+    rdfs:subClassOf bot:Space ;
+    rdfs:label "Teaching Space"@en ;
+    rdfs:comment "A space in a higher-education building in which timetabled teaching sessions take place, such as a lecture theatre, seminar room, classroom or teaching laboratory."@en ;
+    skos:scopeNote "Instances are expected to be derived from a building information model. The BIM identifier of the space is recorded with tsomo:bimIdentifier."@en ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:bimIdentifier a owl:DatatypeProperty ;
+    rdfs:label "BIM identifier"@en ;
+    rdfs:comment "The identifier of a teaching space in the building information model from which it was derived, for example an IFC GlobalId."@en ;
+    rdfs:domain tsomo:TeachingSpace ;
+    rdfs:range xsd:string ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:seatingCapacity a owl:DatatypeProperty ;
+    rdfs:label "seating capacity"@en ;
+    rdfs:comment "The number of students a teaching space is designed to seat."@en ;
+    skos:scopeNote "Used to relate an observed occupancy count to the size of the space. It is a design value, not an observation."@en ;
+    rdfs:domain tsomo:TeachingSpace ;
+    rdfs:range xsd:nonNegativeInteger ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# --- Observable properties of a teaching space -------------------------
+# Modelling decision: each property is one named individual of
+# sosa:ObservableProperty, shared by all teaching spaces, and linked to
+# a QUDT quantity kind where an authoritative one exists.
+
+tsomo:AirTemperature a owl:NamedIndividual , sosa:ObservableProperty ;
+    rdfs:label "air temperature"@en ;
+    rdfs:comment "The temperature of the air in a teaching space."@en ;
+    qudt:hasQuantityKind quantitykind:DryBulbTemperature ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:RelativeHumidity a owl:NamedIndividual , sosa:ObservableProperty ;
+    rdfs:label "relative humidity"@en ;
+    rdfs:comment "The relative humidity of the air in a teaching space."@en ;
+    qudt:hasQuantityKind quantitykind:RelativeHumidity ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:AirSpeed a owl:NamedIndividual , sosa:ObservableProperty ;
+    rdfs:label "air speed"@en ;
+    rdfs:comment "The speed of air movement in a teaching space, irrespective of direction."@en ;
+    qudt:hasQuantityKind quantitykind:Speed ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:MeanRadiantTemperature a owl:NamedIndividual , sosa:ObservableProperty ;
+    rdfs:label "mean radiant temperature"@en ;
+    rdfs:comment "The uniform temperature of an imaginary enclosure in which the radiant heat exchange of an occupant would equal that in the actual teaching space."@en ;
+    skos:scopeNote "QUDT has no quantity kind for mean radiant temperature (checked 2026-12-20). The property is therefore linked to the broader quantity kind Temperature."@en ;
+    qudt:hasQuantityKind quantitykind:Temperature ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:OccupancyCount a owl:NamedIndividual , sosa:ObservableProperty ;
+    rdfs:label "occupancy count"@en ;
+    rdfs:comment "The number of people present in a teaching space."@en ;
+    skos:scopeNote "An occupancy count is an observation of people present. Timetable enrolment is not an occupancy count."@en ;
+    qudt:hasQuantityKind quantitykind:Count ;
+    tsomo:conceptualModule "Teaching Space" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# =====================================================================
+#  MODULE 2 — STUDENT
+# =====================================================================
+
+tsomo:Student a owl:Class ;
+    rdfs:subClassOf prov:Person , ofo:Person ;
+    rdfs:label "Student"@en ;
+    rdfs:comment "A person enrolled at a higher-education institution who attends teaching sessions and may give thermal feedback."@en ;
+    skos:scopeNote "A student may be represented only by a pseudonymous identifier (tsomo:pseudonymousIdentifier). TSOMO does not require, and does not define properties for, names or other directly identifying data."@en ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:StudentGroup a owl:Class ;
+    rdfs:label "Student Group"@en ;
+    rdfs:comment "A set of students who are timetabled to attend teaching sessions together, such as a module cohort or a seminar group."@en ;
+    skos:scopeNote "Not modelled as prov:Collection, because prov:hadMember has range prov:Entity and would classify every student as a PROV entity."@en ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasStudent a owl:ObjectProperty ;
+    rdfs:label "has student"@en ;
+    rdfs:comment "Relates a student group to a student who is a member of it."@en ;
+    rdfs:domain tsomo:StudentGroup ;
+    rdfs:range tsomo:Student ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:pseudonymousIdentifier a owl:DatatypeProperty ;
+    rdfs:label "pseudonymous identifier"@en ;
+    rdfs:comment "An identifier that stands for a student in the data without revealing who the student is."@en ;
+    rdfs:domain tsomo:Student ;
+    rdfs:range xsd:string ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PersonalThermalParameter a owl:Class ;
+    rdfs:subClassOf prov:Entity , qudt:QuantityValue ;
+    rdfs:label "Personal Thermal Parameter"@en ;
+    rdfs:comment "A recorded or assumed value of a personal factor that affects the thermal balance of an occupant and is used as an input to a thermal assessment."@en ;
+    skos:scopeNote "The value is given with qudt:numericValue and qudt:hasUnit. Whether a value was recorded or assumed should be evident from its source record."@en ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ClothingInsulation a owl:Class ;
+    rdfs:subClassOf tsomo:PersonalThermalParameter ;
+    rdfs:label "Clothing Insulation"@en ;
+    rdfs:comment "A personal thermal parameter giving the thermal insulation provided by an occupant's clothing."@en ;
+    skos:scopeNote "The QUDT unit for clo is unit:CLO (http://qudt.org/vocab/unit/CLO)."@en ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:MetabolicRate a owl:Class ;
+    rdfs:subClassOf tsomo:PersonalThermalParameter ;
+    rdfs:label "Metabolic Rate"@en ;
+    rdfs:comment "A personal thermal parameter giving the rate at which an occupant's body produces heat for the activity being carried out."@en ;
+    skos:scopeNote "QUDT defines no met unit (checked 2026-12-20). Values in met use tsomo:MET."@en ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:MET a owl:NamedIndividual , qudt:Unit ;
+    rdfs:label "met"@en ;
+    rdfs:comment "The met, a unit of metabolic rate per unit of body surface area, conventionally the metabolic rate of a seated person at rest."@en ;
+    skos:scopeNote "Defined by TSOMO because QUDT has no met unit. This is not a QUDT term. The conversion factor to watts per square metre is deliberately not asserted here; it must be taken from the thermal-comfort standard named by the project owner."@en ;
+    tsomo:conceptualModule "Student" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# =====================================================================
+#  MODULE 3 — TEACHING ACTIVITY
+# =====================================================================
+
+tsomo:TeachingSession a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Teaching Session"@en ;
+    rdfs:comment "A single timetabled occurrence of teaching, held in one teaching space over one time interval, in which one teaching activity is delivered to one or more student groups."@en ;
+    skos:scopeNote "The teaching session is the central contextual entity of TSOMO. Observations, thermal assessments and thermal feedback are linked to the session in which they arose, not only to the room. A session is an activity that has a time interval (time:hasTime); it is not itself a time interval."@en ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:TeachingActivity a owl:Class ;
+    rdfs:label "Teaching Activity"@en ;
+    rdfs:comment "A kind of teaching and learning activity, such as a lecture, seminar, tutorial, laboratory class or examination, that is delivered in teaching sessions."@en ;
+    skos:scopeNote "An instance stands for a kind of activity and is shared by every session of that kind. TSOMO does not fix the list of kinds; the list is supplied by the institution's timetable data."@en ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:occursIn a owl:ObjectProperty ;
+    rdfs:label "occurs in"@en ;
+    rdfs:comment "Relates a teaching session to the teaching space in which it is held."@en ;
+    rdfs:domain tsomo:TeachingSession ;
+    rdfs:range tsomo:TeachingSpace ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasTeachingActivity a owl:ObjectProperty ;
+    rdfs:label "has teaching activity"@en ;
+    rdfs:comment "Relates a teaching session to the kind of teaching activity delivered in it."@en ;
+    rdfs:domain tsomo:TeachingSession ;
+    rdfs:range tsomo:TeachingActivity ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasStudentGroup a owl:ObjectProperty ;
+    rdfs:label "has student group"@en ;
+    rdfs:comment "Relates a teaching session to a student group timetabled to attend it."@en ;
+    rdfs:domain tsomo:TeachingSession ;
+    rdfs:range tsomo:StudentGroup ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasObservation a owl:ObjectProperty ;
+    rdfs:label "has observation"@en ;
+    rdfs:comment "Relates a teaching session to an environmental or occupancy observation made in its teaching space during the session."@en ;
+    skos:scopeNote "The feature of interest of the observation remains the teaching space (sosa:hasFeatureOfInterest). This property adds the session context. Environmental and occupancy observations are distinguished by sosa:observedProperty."@en ;
+    rdfs:domain tsomo:TeachingSession ;
+    rdfs:range sosa:Observation ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasThermalAssessment a owl:ObjectProperty ;
+    rdfs:label "has thermal assessment"@en ;
+    rdfs:comment "Relates a teaching session to a thermal assessment of the conditions during that session."@en ;
+    owl:inverseOf tsomo:assesses ;
+    rdfs:domain tsomo:TeachingSession ;
+    rdfs:range tsomo:ThermalAssessment ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasThermalFeedback a owl:ObjectProperty ;
+    rdfs:label "has thermal feedback"@en ;
+    rdfs:comment "Relates a teaching session to thermal feedback given about it."@en ;
+    owl:inverseOf tsomo:aboutSession ;
+    rdfs:domain tsomo:TeachingSession ;
+    rdfs:range tsomo:ThermalFeedback ;
+    tsomo:conceptualModule "Teaching Activity" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# =====================================================================
+#  MODULE 4 — FEEDBACK (subjective feedback and calculated assessment)
+# =====================================================================
+
+# --- Thermal feedback --------------------------------------------------
+
+tsomo:ThermalFeedback a owl:Class ;
+    rdfs:subClassOf ofo:Feedback , prov:Activity ;
+    rdfs:label "Thermal Feedback"@en ;
+    rdfs:comment "An act in which one student states how they experience the thermal environment of a teaching session, yielding one or more feedback responses."@en ;
+    skos:scopeNote "Modelled as an act, following the definition of ofo:Feedback. The student is linked with ofo:isFeedbackOf, the session with tsomo:aboutSession, the time with tsomo:responseTime and the responses with ofo:hasFeedbackResult. prov:wasAttributedTo is not used because its domain is prov:Entity, which is disjoint with prov:Activity."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:aboutSession a owl:ObjectProperty ;
+    rdfs:label "about session"@en ;
+    rdfs:comment "Relates thermal feedback to the teaching session it is about."@en ;
+    rdfs:domain tsomo:ThermalFeedback ;
+    rdfs:range tsomo:TeachingSession ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:responseTime a owl:DatatypeProperty ;
+    rdfs:label "response time"@en ;
+    rdfs:comment "The date and time at which thermal feedback was submitted."@en ;
+    rdfs:domain tsomo:ThermalFeedback ;
+    rdfs:range xsd:dateTime ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:FeedbackResponse a owl:Class ;
+    rdfs:subClassOf ofo:Result , prov:Entity ;
+    rdfs:label "Feedback Response"@en ;
+    rdfs:comment "A single answer given within thermal feedback, expressed as one point of one rating scale."@en ;
+    skos:scopeNote "A response reaches its student, session and response time through the thermal feedback that reports it (inverse of ofo:hasFeedbackResult)."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ThermalSensationResponse a owl:Class ;
+    rdfs:subClassOf tsomo:FeedbackResponse ;
+    rdfs:label "Thermal Sensation Response"@en ;
+    rdfs:comment "A feedback response stating how warm or cool the student feels."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ThermalPreferenceResponse a owl:Class ;
+    rdfs:subClassOf tsomo:FeedbackResponse ;
+    rdfs:label "Thermal Preference Response"@en ;
+    rdfs:comment "A feedback response stating whether the student would prefer the thermal environment to be warmer, cooler or unchanged."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ThermalAcceptabilityResponse a owl:Class ;
+    rdfs:subClassOf tsomo:FeedbackResponse ;
+    rdfs:label "Thermal Acceptability Response"@en ;
+    rdfs:comment "A feedback response stating whether the student finds the thermal environment acceptable."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:originalResponse a owl:DatatypeProperty ;
+    rdfs:label "original response"@en ;
+    rdfs:comment "The answer exactly as it was recorded in the source record, before it was mapped to a scale point."@en ;
+    rdfs:domain tsomo:FeedbackResponse ;
+    rdfs:range xsd:string ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# --- Rating scales -----------------------------------------------------
+
+tsomo:RatingScale a owl:Class ;
+    rdfs:label "Rating Scale"@en ;
+    rdfs:comment "An ordered set of scale points from which the answer to a feedback question is chosen."@en ;
+    skos:scopeNote "Scales are configurable. The scales defined as individuals in TSOMO are examples and may be replaced or extended by any feedback system."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ScalePoint a owl:Class ;
+    rdfs:label "Scale Point"@en ;
+    rdfs:comment "One selectable value of a rating scale, identified by a numerical code and a label."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:usesRatingScale a owl:ObjectProperty ;
+    rdfs:label "uses rating scale"@en ;
+    rdfs:comment "Relates a feedback response to the rating scale on which it is expressed."@en ;
+    rdfs:domain tsomo:FeedbackResponse ;
+    rdfs:range tsomo:RatingScale ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasScalePoint a owl:ObjectProperty ;
+    rdfs:label "has scale point"@en ;
+    rdfs:comment "Relates a rating scale to one of its scale points."@en ;
+    rdfs:domain tsomo:RatingScale ;
+    rdfs:range tsomo:ScalePoint ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:selectedScalePoint a owl:ObjectProperty ;
+    rdfs:label "selected scale point"@en ;
+    rdfs:comment "Relates a feedback response to the scale point the student chose."@en ;
+    rdfs:domain tsomo:FeedbackResponse ;
+    rdfs:range tsomo:ScalePoint ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:scalePointCode a owl:DatatypeProperty ;
+    rdfs:label "scale point code"@en ;
+    rdfs:comment "The numerical code of a scale point within its rating scale."@en ;
+    rdfs:domain tsomo:ScalePoint ;
+    rdfs:range xsd:integer ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# --- Thermal assessment -------------------------------------------------
+
+tsomo:ThermalAssessment a owl:Class ;
+    rdfs:subClassOf prov:Activity ;
+    rdfs:label "Thermal Assessment"@en ;
+    rdfs:comment "A calculation that applies an assessment method to environmental observations and personal thermal parameters of a teaching session and produces thermal-comfort indicators."@en ;
+    skos:scopeNote "The time or interval to which the assessment applies is given with time:hasTime."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:AssessmentMethod a owl:Class ;
+    rdfs:subClassOf prov:Plan ;
+    rdfs:label "Assessment Method"@en ;
+    rdfs:comment "A documented calculation method by which a thermal assessment is carried out."@en ;
+    skos:scopeNote "The standard and edition that define a method are cited with dcterms:source on the method instance."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PMVPPDMethod a owl:NamedIndividual , tsomo:AssessmentMethod ;
+    rdfs:label "PMV/PPD method"@en ;
+    rdfs:comment "The assessment method that calculates the predicted mean vote (PMV) and the predicted percentage dissatisfied (PPD) from air temperature, mean radiant temperature, air speed, humidity, clothing insulation and metabolic rate."@en ;
+    skos:scopeNote "TSOMO does not assert which standard or edition is applied. A dataset that uses this method should state the standard with dcterms:source on its own description of the assessment or define a more specific method instance."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ThermalComfortIndicator a owl:Class ;
+    rdfs:subClassOf prov:Entity , qudt:QuantityValue ;
+    rdfs:label "Thermal Comfort Indicator"@en ;
+    rdfs:comment "A calculated value that summarises the expected thermal comfort of occupants and is produced by a thermal assessment."@en ;
+    skos:scopeNote "The value is given with qudt:numericValue and qudt:hasUnit."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PredictedMeanVote a owl:Class ;
+    rdfs:subClassOf tsomo:ThermalComfortIndicator ;
+    rdfs:label "Predicted Mean Vote"@en ;
+    rdfs:comment "A thermal-comfort indicator that predicts the mean thermal-sensation vote of a large group of people exposed to the same environment (PMV)."@en ;
+    skos:scopeNote "Dimensionless; expressed with unit:UNITLESS."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PredictedPercentageDissatisfied a owl:Class ;
+    rdfs:subClassOf tsomo:ThermalComfortIndicator ;
+    rdfs:label "Predicted Percentage Dissatisfied"@en ;
+    rdfs:comment "A thermal-comfort indicator that predicts the percentage of people likely to be thermally dissatisfied in a given environment (PPD)."@en ;
+    skos:scopeNote "Expressed with unit:PERCENT."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ThermalComfortCriterion a owl:Class ;
+    rdfs:label "Thermal Comfort Criterion"@en ;
+    rdfs:comment "A stated limit or range against which an environmental observation or a thermal-comfort indicator is judged."@en ;
+    skos:scopeNote "TSOMO defines no criterion instances and asserts no limit values. Each criterion instance should cite the standard, edition and category it is taken from with dcterms:source."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:assesses a owl:ObjectProperty ;
+    rdfs:label "assesses"@en ;
+    rdfs:comment "Relates a thermal assessment to the teaching session whose conditions it assesses."@en ;
+    rdfs:domain tsomo:ThermalAssessment ;
+    rdfs:range tsomo:TeachingSession ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:usesMethod a owl:ObjectProperty ;
+    rdfs:label "uses method"@en ;
+    rdfs:comment "Relates a thermal assessment to the assessment method it applies."@en ;
+    rdfs:domain tsomo:ThermalAssessment ;
+    rdfs:range tsomo:AssessmentMethod ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:usesObservation a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasInformedBy ;
+    rdfs:label "uses observation"@en ;
+    rdfs:comment "Relates a thermal assessment to an observation whose result was an input to the calculation."@en ;
+    skos:scopeNote "A sub-property of prov:wasInformedBy, not prov:used: an observation is an act, and the SOSA-to-PROV alignment (http://www.w3.org/ns/sosa/prov/) maps sosa:Observation to prov:Activity."@en ;
+    rdfs:domain tsomo:ThermalAssessment ;
+    rdfs:range sosa:Observation ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:usesPersonalParameter a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:used ;
+    rdfs:label "uses personal parameter"@en ;
+    rdfs:comment "Relates a thermal assessment to a personal thermal parameter that was an input to the calculation."@en ;
+    rdfs:domain tsomo:ThermalAssessment ;
+    rdfs:range tsomo:PersonalThermalParameter ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasIndicatorResult a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:generated ;
+    rdfs:label "has indicator result"@en ;
+    rdfs:comment "Relates a thermal assessment to a thermal-comfort indicator it produced."@en ;
+    rdfs:domain tsomo:ThermalAssessment ;
+    rdfs:range tsomo:ThermalComfortIndicator ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasApplicableCriterion a owl:ObjectProperty ;
+    rdfs:label "has applicable criterion"@en ;
+    rdfs:comment "Relates a thermal assessment to a thermal-comfort criterion that applies to the session it assesses."@en ;
+    rdfs:domain tsomo:ThermalAssessment ;
+    rdfs:range tsomo:ThermalComfortCriterion ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:compliesWith a owl:ObjectProperty ;
+    rdfs:label "complies with"@en ;
+    rdfs:comment "States that an environmental observation or a thermal-comfort indicator meets a thermal-comfort criterion."@en ;
+    skos:scopeNote "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator. The statement records an asserted outcome; TSOMO does not derive it."@en ;
+    owl:propertyDisjointWith tsomo:doesNotComplyWith ;
+    rdfs:range tsomo:ThermalComfortCriterion ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:doesNotComplyWith a owl:ObjectProperty ;
+    rdfs:label "does not comply with"@en ;
+    rdfs:comment "States that an environmental observation or a thermal-comfort indicator fails to meet a thermal-comfort criterion."@en ;
+    skos:scopeNote "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator."@en ;
+    rdfs:range tsomo:ThermalComfortCriterion ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:lowerLimit a owl:DatatypeProperty ;
+    rdfs:label "lower limit"@en ;
+    rdfs:comment "The lowest value that meets a thermal-comfort criterion."@en ;
+    rdfs:domain tsomo:ThermalComfortCriterion ;
+    rdfs:range xsd:decimal ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:upperLimit a owl:DatatypeProperty ;
+    rdfs:label "upper limit"@en ;
+    rdfs:comment "The highest value that meets a thermal-comfort criterion."@en ;
+    rdfs:domain tsomo:ThermalComfortCriterion ;
+    rdfs:range xsd:decimal ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# =====================================================================
+#  PROVENANCE OF SOURCE RECORDS (shared by all modules)
+# =====================================================================
+
+tsomo:SourceRecord a owl:Class ;
+    rdfs:subClassOf prov:Entity ;
+    rdfs:label "Source Record"@en ;
+    rdfs:comment "A single record in a source dataset, such as a row of a timetable export, a sensor log or a survey export, from which one or more resources in the knowledge graph were produced."@en ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:hasSourceRecord a owl:ObjectProperty ;
+    rdfs:subPropertyOf prov:wasInfluencedBy ;
+    rdfs:label "has source record"@en ;
+    rdfs:comment "Relates a resource in the knowledge graph to the source record from which it was produced."@en ;
+    skos:scopeNote "Defined so that one property traces sessions, observations, feedback and assessments (PROV activities) as well as responses, indicators and parameters (PROV entities). prov:wasDerivedFrom cannot be used for the former because its domain is prov:Entity."@en ;
+    rdfs:range tsomo:SourceRecord ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:sourceDatasetIdentifier a owl:DatatypeProperty ;
+    rdfs:label "source dataset identifier"@en ;
+    rdfs:comment "The identifier of the dataset or file that contains a source record."@en ;
+    rdfs:domain tsomo:SourceRecord ;
+    rdfs:range xsd:string ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:sourceRecordIdentifier a owl:DatatypeProperty ;
+    rdfs:label "source record identifier"@en ;
+    rdfs:comment "The identifier of a source record within its dataset, such as a row number or a primary key."@en ;
+    rdfs:domain tsomo:SourceRecord ;
+    rdfs:range xsd:string ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+# =====================================================================
+#  EXAMPLE RATING SCALES
+#  These individuals are reusable examples. They are not requirements:
+#  a feedback system may define other scales, points and codes.
+# =====================================================================
+
+tsomo:SevenPointThermalSensationScale a owl:NamedIndividual , tsomo:RatingScale ;
+    rdfs:label "seven-point thermal sensation scale"@en ;
+    rdfs:comment "An example rating scale for thermal sensation with seven points from cold to hot."@en ;
+    skos:scopeNote "Example scale. The codes -3 to +3 are a default and should be checked against the survey instrument actually used."@en ;
+    tsomo:hasScalePoint tsomo:SensationCold , tsomo:SensationCool , tsomo:SensationSlightlyCool , tsomo:SensationNeutral , tsomo:SensationSlightlyWarm , tsomo:SensationWarm , tsomo:SensationHot ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationCold a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "cold"@en ;
+    rdfs:comment "Scale point 'cold' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode -3 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationCool a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "cool"@en ;
+    rdfs:comment "Scale point 'cool' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode -2 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationSlightlyCool a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "slightly cool"@en ;
+    rdfs:comment "Scale point 'slightly cool' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode -1 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationNeutral a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "neutral"@en ;
+    rdfs:comment "Scale point 'neutral' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode 0 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationSlightlyWarm a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "slightly warm"@en ;
+    rdfs:comment "Scale point 'slightly warm' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode 1 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationWarm a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "warm"@en ;
+    rdfs:comment "Scale point 'warm' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode 2 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:SensationHot a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "hot"@en ;
+    rdfs:comment "Scale point 'hot' of the example seven-point thermal sensation scale."@en ;
+    tsomo:scalePointCode 3 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:ThreePointThermalPreferenceScale a owl:NamedIndividual , tsomo:RatingScale ;
+    rdfs:label "three-point thermal preference scale"@en ;
+    rdfs:comment "An example rating scale for thermal preference with three points: prefer cooler, no change, prefer warmer."@en ;
+    skos:scopeNote "Example scale. The codes -1, 0 and +1 are a default and should be checked against the survey instrument actually used."@en ;
+    tsomo:hasScalePoint tsomo:PreferCooler , tsomo:PreferNoChange , tsomo:PreferWarmer ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PreferCooler a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "prefer cooler"@en ;
+    rdfs:comment "Scale point 'prefer cooler' of the example three-point thermal preference scale."@en ;
+    tsomo:scalePointCode -1 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PreferNoChange a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "no change"@en ;
+    rdfs:comment "Scale point 'no change' of the example three-point thermal preference scale."@en ;
+    tsomo:scalePointCode 0 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:PreferWarmer a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "prefer warmer"@en ;
+    rdfs:comment "Scale point 'prefer warmer' of the example three-point thermal preference scale."@en ;
+    tsomo:scalePointCode 1 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:TwoPointThermalAcceptabilityScale a owl:NamedIndividual , tsomo:RatingScale ;
+    rdfs:label "two-point thermal acceptability scale"@en ;
+    rdfs:comment "An example rating scale for thermal acceptability with two points: acceptable and unacceptable."@en ;
+    skos:scopeNote "Example scale. The codes 1 and 0 are a default and should be checked against the survey instrument actually used."@en ;
+    tsomo:hasScalePoint tsomo:Acceptable , tsomo:Unacceptable ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:Acceptable a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "acceptable"@en ;
+    rdfs:comment "Scale point 'acceptable' of the example two-point thermal acceptability scale."@en ;
+    tsomo:scalePointCode 1 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .
+
+tsomo:Unacceptable a owl:NamedIndividual , tsomo:ScalePoint ;
+    rdfs:label "unacceptable"@en ;
+    rdfs:comment "Scale point 'unacceptable' of the example two-point thermal acceptability scale."@en ;
+    tsomo:scalePointCode 0 ;
+    tsomo:conceptualModule "Feedback" ;
+    rdfs:isDefinedBy <https://w3id.org/tsomo> .

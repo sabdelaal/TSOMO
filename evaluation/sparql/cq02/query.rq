@@ -1,0 +1,34 @@
+# CQ-02: What air-temperature and relative-humidity ranges corresponded with acceptable or “no change” student feedback?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?feedbackCategory
+       (COUNT(DISTINCT ?feedback) AS ?feedbackCount)
+       (MIN(?ta) AS ?minAirTemperature) (MAX(?ta) AS ?maxAirTemperature)
+       (MIN(?rh) AS ?minRelativeHumidity) (MAX(?rh) AS ?maxRelativeHumidity)
+WHERE {
+  VALUES (?point ?feedbackCategory) {
+    (tsomo:Acceptable "acceptable")
+    (tsomo:PreferNoChange "no change")
+  }
+  ?feedback a tsomo:ThermalFeedback ;
+            tsomo:aboutSession ?session ;
+            ofo:hasFeedbackResult/tsomo:selectedScalePoint ?point .
+  ?session tsomo:hasObservation ?taObs , ?rhObs .
+  ?taObs sosa:observedProperty tsomo:AirTemperature ;
+         sosa:hasResult/qudt:numericValue ?ta .
+  ?rhObs sosa:observedProperty tsomo:RelativeHumidity ;
+         sosa:hasResult/qudt:numericValue ?rh .
+}
+GROUP BY ?feedbackCategory
+ORDER BY ?feedbackCategory

@@ -1,0 +1,10 @@
+responseType,scalePointCode,scalePoint,responses
+Thermal Acceptability Response,0,unacceptable,2
+Thermal Acceptability Response,1,acceptable,3
+Thermal Preference Response,-1,prefer cooler,2
+Thermal Preference Response,0,no change,2
+Thermal Preference Response,1,prefer warmer,1
+Thermal Sensation Response,-1,slightly cool,1
+Thermal Sensation Response,0,neutral,2
+Thermal Sensation Response,1,slightly warm,1
+Thermal Sensation Response,2,warm,1

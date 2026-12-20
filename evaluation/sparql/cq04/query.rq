@@ -1,0 +1,45 @@
+# CQ-04: What proportion of environmental observations and thermal assessments met the applicable comfort criteria during each teaching session?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?session
+       ?observationsEvaluated ?observationsCompliant
+       (?observationsCompliant / ?observationsEvaluated AS ?observationProportion)
+       ?indicatorsEvaluated ?indicatorsCompliant
+       (?indicatorsCompliant / ?indicatorsEvaluated AS ?assessmentProportion)
+WHERE {
+  {
+    SELECT ?sessionNode (COUNT(?obs) AS ?observationsEvaluated) (SUM(?obsOk) AS ?observationsCompliant)
+    WHERE {
+      ?sessionNode a tsomo:TeachingSession ;
+                   tsomo:hasObservation ?obs .
+      { ?obs tsomo:compliesWith ?c . BIND(1 AS ?obsOk) }
+      UNION
+      { ?obs tsomo:doesNotComplyWith ?c . BIND(0 AS ?obsOk) }
+    }
+    GROUP BY ?sessionNode
+  }
+  {
+    SELECT ?sessionNode (COUNT(?ind) AS ?indicatorsEvaluated) (SUM(?indOk) AS ?indicatorsCompliant)
+    WHERE {
+      ?sessionNode a tsomo:TeachingSession ;
+                   tsomo:hasThermalAssessment/tsomo:hasIndicatorResult ?ind .
+      { ?ind tsomo:compliesWith ?c . BIND(1 AS ?indOk) }
+      UNION
+      { ?ind tsomo:doesNotComplyWith ?c . BIND(0 AS ?indOk) }
+    }
+    GROUP BY ?sessionNode
+  }
+  ?sessionNode rdfs:label ?session .
+}
+ORDER BY ?session

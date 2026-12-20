@@ -1,0 +1,26 @@
+# Citation metadata for TSOMO.
+# ORCID iDs, DOI and the preferred publication have not been supplied yet
+# (see PROJECT_METADATA_TEMPLATE.md).
+cff-version: 1.2.0
+message: "If you use this ontology, please cite it using the metadata in this file."
+type: dataset
+title: "Teaching Space Occupant Management Ontology (TSOMO)"
+abstract: "An OWL ontology for occupant-centric management of higher-education teaching spaces. It connects teaching spaces, timetabled teaching sessions, teaching activities, students and student groups, occupancy and environmental observations, personal thermal parameters, PMV and PPD indicators and student thermal feedback, with the provenance of source records."
+version: "0.1.0-dev"
+date-released: "2026-12-20"
+url: "https://w3id.org/tsomo"
+repository-code: "https://github.com/sabdelaal/TSOMO"
+license: CC-BY-4.0
+authors:
+  - given-names: "Safwan"
+    family-names: "Abdel Aal"
+    affiliation: "Ulster University"
+  - given-names: "Ibrahim"
+    family-names: "Motawa"
+    affiliation: "Ulster University"
+keywords:
+  - ontology
+  - teaching space
+  - thermal comfort
+  - occupant feedback
+  - higher education

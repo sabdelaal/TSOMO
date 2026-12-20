@@ -1,0 +1,153 @@
+"""Run the competency-question queries and compare them with expected results.
+
+Each directory evaluation/sparql/cqNN/ holds query.rq and expected-results.csv.
+The dataset is the ontology merged with the illustrative example, unless the
+directory contains a generated test ABox named test-abox.ttl (to be produced
+later by TSOMO-KGG), in which case that file is used instead of the example.
+
+Usage:
+    python scripts/run_sparql_tests.py [--only cq03] [--update]
+
+--update rewrites expected-results.csv from the current query output. Use it
+only after checking the output by hand.
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import sys
+from decimal import Decimal, InvalidOperation
+from pathlib import Path
+
+from rdflib import Graph, Literal
+
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from _common import EXAMPLE_TTL, ONTOLOGY_TTL, SPARQL_DIR, load, rel  # noqa: E402
+
+
+def normalise(term) -> str:
+    """Render a result term as a stable string; numbers are rounded to 6 places."""
+    if term is None:
+        return ""
+    if isinstance(term, Literal) and isinstance(term.value, (int, float, Decimal)) and not isinstance(term.value, bool):
+        try:
+            number = Decimal(str(term.value)).quantize(Decimal("0.000001"))
+        except InvalidOperation:
+            return str(term)
+        text = format(number, "f").rstrip("0").rstrip(".")
+        return "0" if text in ("", "-0") else text
+    return str(term)
+
+
+def run_query(directory: Path) -> tuple[list[str], list[list[str]]]:
+    abox = directory / "test-abox.ttl"
+    graph = Graph()
+    graph += load(ONTOLOGY_TTL)
+    graph += load(abox if abox.exists() else EXAMPLE_TTL)
+    result = graph.query((directory / "query.rq").read_text(encoding="utf-8"))
+    header = [str(v) for v in result.vars]
+    rows = [[normalise(row[v]) for v in result.vars] for row in result]
+    return header, rows
+
+
+def to_csv(header: list[str], rows: list[list[str]]) -> str:
+    buffer = io.StringIO()
+    writer = csv.writer(buffer, lineterminator="\n")
+    writer.writerow(header)
+    writer.writerows(rows)
+    return buffer.getvalue()
+
+
+def cq_directories(only: str | None = None) -> list[Path]:
+    directories = sorted(p for p in SPARQL_DIR.glob("cq*") if p.is_dir())
+    return [p for p in directories if only is None or p.name == only]
+
+
+def check(directory: Path) -> tuple[bool, str]:
+    """Return (passed, detail). The query is run twice to confirm a stable order."""
+    expected_file = directory / "expected-results.csv"
+    if not expected_file.exists():
+        return False, "expected-results.csv is missing"
+    actual = to_csv(*run_query(directory))
+    if actual != to_csv(*run_query(directory)):
+        return False, "result differs between two runs (non-deterministic)"
+    expected = expected_file.read_text(encoding="utf-8").replace("\r\n", "\n")
+    if actual != expected:
+        return False, f"result differs from expected\n--- expected\n{expected}--- actual\n{actual}"
+    rows = actual.count("\n") - 1
+    if rows < 1:
+        return False, "query returned no rows"
+    return True, f"{rows} rows match"
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("--only", help="run a single package, for example cq03")
+    parser.add_argument("--update", action="store_true", help="rewrite expected-results.csv")
+    parser.add_argument("--report", type=Path, help="write a Markdown report of this run to the given file")
+    args = parser.parse_args()
+
+    failures = 0
+    outcomes = []
+    directories = cq_directories(args.only)
+    print(f"== Competency-question SPARQL tests ({len(directories)} packages)")
+    for directory in directories:
+        if args.update:
+            (directory / "expected-results.csv").write_text(
+                to_csv(*run_query(directory)), encoding="utf-8", newline="\n"
+            )
+            print(f"  WROTE {rel(directory)}/expected-results.csv")
+            continue
+        passed, detail = check(directory)
+        print(f"  {'PASS' if passed else 'FAIL'}  {directory.name}: {detail}")
+        outcomes.append((directory, passed, detail.splitlines()[0]))
+        failures += 0 if passed else 1
+    if not directories:
+        print("  FAIL  no competency-question packages found")
+        return 1
+    if args.report and outcomes:
+        write_report(args.report, outcomes)
+    return 1 if failures else 0
+
+
+def write_report(path: Path, outcomes: list[tuple[Path, bool, str]]) -> None:
+    import datetime
+
+    import rdflib
+
+    passed = sum(1 for _, ok, _ in outcomes if ok)
+    lines = [
+        "# Competency-question evaluation report",
+        "",
+        f"- Run: {datetime.datetime.now(datetime.timezone.utc).strftime('%Y-%m-%d %H:%M UTC')}",
+        f"- Engine: rdflib {rdflib.__version__} (SPARQL 1.1)",
+        "- Dataset: `ontology/tsomo.ttl` merged with `examples/illustrative-teaching-session.ttl`",
+        "- Generated by `python scripts/run_sparql_tests.py --report`; do not edit by hand.",
+        "",
+        "## What this report shows, and what it does not",
+        "",
+        "The dataset is a small hand-authored example whose values are invented. A passing row",
+        "means that the query ran, returned at least one row, returned the same rows in the same",
+        "order on two runs, and matched `expected-results.csv`. The expected results are",
+        "regression baselines: they were recorded from the query output after that output had",
+        "been checked by hand against the example.",
+        "",
+        "This shows that the ontology pattern can express each competency question. It is **not**",
+        "an evaluation on research data, and it does not show that the answers are meaningful for",
+        "real teaching spaces. That evaluation requires the ABox generated by TSOMO-KGG.",
+        "",
+        f"## Result of this run: {passed} of {len(outcomes)} packages matched",
+        "",
+        "| Package | Question | Outcome |",
+        "|---|---|---|",
+    ]
+    for directory, ok, detail in outcomes:
+        question = (directory / "query.rq").read_text(encoding="utf-8").splitlines()[0].split(": ", 1)[-1]
+        lines.append(f"| [{directory.name}]({directory.name}/README.md) | {question} | {'pass' if ok else 'FAIL'}: {detail} |")
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8", newline="\n")
+    print(f"  WROTE {rel(path.resolve())}")
+
+
+if __name__ == "__main__":
+    sys.exit(main())

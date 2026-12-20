@@ -1,0 +1,2462 @@
+{
+  "@context": {
+    "bot": "https://w3id.org/bot#",
+    "brick": "https://brickschema.org/schema/Brick#",
+    "csvw": "http://www.w3.org/ns/csvw#",
+    "dc": "http://purl.org/dc/elements/1.1/",
+    "dcam": "http://purl.org/dc/dcam/",
+    "dcat": "http://www.w3.org/ns/dcat#",
+    "dcmitype": "http://purl.org/dc/dcmitype/",
+    "dcterms": "http://purl.org/dc/terms/",
+    "doap": "http://usefulinc.com/ns/doap#",
+    "foaf": "http://xmlns.com/foaf/0.1/",
+    "geo": "http://www.opengis.net/ont/geosparql#",
+    "mod": "https://w3id.org/mod#",
+    "odrl": "http://www.w3.org/ns/odrl/2/",
+    "ofo": "https://w3id.org/ofo#",
+    "org": "http://www.w3.org/ns/org#",
+    "owl": "http://www.w3.org/2002/07/owl#",
+    "prof": "http://www.w3.org/ns/dx/prof/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "qb": "http://purl.org/linked-data/cube#",
+    "quantitykind": "http://qudt.org/vocab/quantitykind/",
+    "qudt": "http://qudt.org/schema/qudt/",
+    "rdf": "http://www.w3.org/1999/02/22-rdf-syntax-ns#",
+    "rdfs": "http://www.w3.org/2000/01/rdf-schema#",
+    "schema": "https://schema.org/",
+    "sh": "http://www.w3.org/ns/shacl#",
+    "skos": "http://www.w3.org/2004/02/skos/core#",
+    "sosa": "http://www.w3.org/ns/sosa/",
+    "ssn": "http://www.w3.org/ns/ssn/",
+    "time": "http://www.w3.org/2006/time#",
+    "tsomo": "https://w3id.org/tsomo#",
+    "unit": "http://qudt.org/vocab/unit/",
+    "vann": "http://purl.org/vocab/vann/",
+    "void": "http://rdfs.org/ns/void#",
+    "wgs": "https://www.w3.org/2003/01/geo/wgs84_pos#",
+    "xsd": "http://www.w3.org/2001/XMLSchema#"
+  },
+  "@graph": [
+    {
+      "@id": "qudt:hasQuantityKind",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/schema/qudt"
+      },
+      "rdfs:label": "has quantity kind",
+      "rdfs:range": {
+        "@id": "qudt:QuantityKind"
+      }
+    },
+    {
+      "@id": "tsomo:aboutSession",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates thermal feedback to the teaching session it is about."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalFeedback"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "about session"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "unit:CLO",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Clo"
+    },
+    {
+      "@id": "tsomo:selectedScalePoint",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a feedback response to the scale point the student chose."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:FeedbackResponse"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "selected scale point"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ScalePoint"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:AirTemperature",
+      "@type": [
+        "owl:NamedIndividual",
+        "sosa:ObservableProperty"
+      ],
+      "qudt:hasQuantityKind": {
+        "@id": "quantitykind:DryBulbTemperature"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The temperature of the air in a teaching space."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "air temperature"
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "tsomo:hasThermalAssessment",
+      "@type": "owl:ObjectProperty",
+      "owl:inverseOf": {
+        "@id": "tsomo:assesses"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a teaching session to a thermal assessment of the conditions during that session."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has thermal assessment"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "tsomo:SensationSlightlyWarm",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'slightly warm' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "slightly warm"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 1
+    },
+    {
+      "@id": "unit:PERCENT",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Percent"
+    },
+    {
+      "@id": "sosa:resultTime",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "result time"
+      },
+      "rdfs:range": {
+        "@id": "xsd:dateTime"
+      }
+    },
+    {
+      "@id": "prov:Plan",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "Plan",
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      }
+    },
+    {
+      "@id": "quantitykind:RelativeHumidity",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:QuantityKind"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/quantitykind"
+      },
+      "rdfs:label": "Relative Humidity"
+    },
+    {
+      "@id": "tsomo:hasObservation",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a teaching session to an environmental or occupancy observation made in its teaching space during the session."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has observation"
+      },
+      "rdfs:range": {
+        "@id": "sosa:Observation"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The feature of interest of the observation remains the teaching space (sosa:hasFeatureOfInterest). This property adds the session context. Environmental and occupancy observations are distinguished by sosa:observedProperty."
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "time:hasTime",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has time"
+      },
+      "rdfs:range": {
+        "@id": "time:TemporalEntity"
+      }
+    },
+    {
+      "@id": "time:inXSDDateTimeStamp",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:domain": {
+        "@id": "time:Instant"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "in XSD Date-Time-Stamp"
+      },
+      "rdfs:range": {
+        "@id": "xsd:dateTimeStamp"
+      }
+    },
+    {
+      "@id": "tsomo:hasTeachingActivity",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a teaching session to the kind of teaching activity delivered in it."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has teaching activity"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:TeachingActivity"
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "vann:preferredNamespaceUri",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "bot:Space",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "bot:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Space"
+      }
+    },
+    {
+      "@id": "unit:DEG_C",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Degree Celsius"
+    },
+    {
+      "@id": "vann:preferredNamespacePrefix",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:ThermalAssessment",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A calculation that applies an assessment method to environmental observations and personal thermal parameters of a teaching session and produces thermal-comfort indicators."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Assessment"
+      },
+      "rdfs:subClassOf": {
+        "@id": "prov:Activity"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The time or interval to which the assessment applies is given with time:hasTime."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:RelativeHumidity",
+      "@type": [
+        "owl:NamedIndividual",
+        "sosa:ObservableProperty"
+      ],
+      "qudt:hasQuantityKind": {
+        "@id": "quantitykind:RelativeHumidity"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The relative humidity of the air in a teaching space."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "relative humidity"
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "unit:NUM",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Number"
+    },
+    {
+      "@id": "tsomo:doesNotComplyWith",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "States that an environmental observation or a thermal-comfort indicator fails to meet a thermal-comfort criterion."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "does not comply with"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ThermalComfortCriterion"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:hasApplicableCriterion",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a thermal assessment to a thermal-comfort criterion that applies to the session it assesses."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has applicable criterion"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ThermalComfortCriterion"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:Student",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A person enrolled at a higher-education institution who attends teaching sessions and may give thermal feedback."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Student"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Person"
+        },
+        {
+          "@id": "ofo:Person"
+        }
+      ],
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "A student may be represented only by a pseudonymous identifier (tsomo:pseudonymousIdentifier). TSOMO does not require, and does not define properties for, names or other directly identifying data."
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "tsomo:responseTime",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The date and time at which thermal feedback was submitted."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalFeedback"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "response time"
+      },
+      "rdfs:range": {
+        "@id": "xsd:dateTime"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:usesRatingScale",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a feedback response to the rating scale on which it is expressed."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:FeedbackResponse"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "uses rating scale"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:RatingScale"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:MetabolicRate",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A personal thermal parameter giving the rate at which an occupant's body produces heat for the activity being carried out."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Metabolic Rate"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:PersonalThermalParameter"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "QUDT defines no met unit (checked 2026-12-20). Values in met use tsomo:MET."
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "unit:PERCENT_RH",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Percent Relative Humidity"
+    },
+    {
+      "@id": "quantitykind:Temperature",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:QuantityKind"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/quantitykind"
+      },
+      "rdfs:label": "Temperature"
+    },
+    {
+      "@id": "prov:Person",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "Person",
+      "rdfs:subClassOf": {
+        "@id": "prov:Agent"
+      }
+    },
+    {
+      "@id": "tsomo:originalResponse",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The answer exactly as it was recorded in the source record, before it was mapped to a scale point."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:FeedbackResponse"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "original response"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "qudt:QuantityValue",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/schema/qudt"
+      },
+      "rdfs:label": "Quantity value"
+    },
+    {
+      "@id": "prov:Entity",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "Entity"
+    },
+    {
+      "@id": "tsomo:seatingCapacity",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The number of students a teaching space is designed to seat."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSpace"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "seating capacity"
+      },
+      "rdfs:range": {
+        "@id": "xsd:nonNegativeInteger"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Used to relate an observed occupancy count to the size of the space. It is a design value, not an observation."
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "quantitykind:DryBulbTemperature",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:QuantityKind"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/quantitykind"
+      },
+      "rdfs:label": "Dry Bulb Temperature"
+    },
+    {
+      "@id": "https://w3id.org/tsomo",
+      "@type": "owl:Ontology",
+      "dcterms:created": {
+        "@type": "xsd:date",
+        "@value": "2026-12-20"
+      },
+      "dcterms:creator": [
+        "Safwan Abdel Aal",
+        "Ibrahim Motawa"
+      ],
+      "dcterms:description": {
+        "@language": "en",
+        "@value": "TSOMO supports occupant-centric management of higher-education teaching spaces. It connects BIM-derived teaching spaces, timetabled teaching sessions, teaching and learning activities, students and student groups, observed occupancy, environmental observations, personal thermal parameters, calculated thermal-comfort indicators and student thermal feedback, and it keeps the provenance of the source records from which these data were produced. The teaching session is the central contextual entity. The demonstration domain is student thermal comfort in university teaching spaces."
+      },
+      "dcterms:license": {
+        "@id": "https://creativecommons.org/licenses/by/4.0/"
+      },
+      "dcterms:modified": {
+        "@type": "xsd:date",
+        "@value": "2026-12-20"
+      },
+      "dcterms:publisher": {
+        "@id": "https://ror.org/01yp9g959"
+      },
+      "dcterms:title": {
+        "@language": "en",
+        "@value": "Teaching Space Occupant Management Ontology (TSOMO)"
+      },
+      "mod:status": "Ontology Specification Draft",
+      "owl:versionIRI": {
+        "@id": "https://w3id.org/tsomo/0.1.0"
+      },
+      "owl:versionInfo": "0.1.0-dev",
+      "schema:codeRepository": {
+        "@id": "https://github.com/sabdelaal/TSOMO"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Out of scope for this version: automated HVAC control, energy optimisation, control strategies, academic-performance prediction, causal effects of thermal conditions on learning, a complete digital twin, and AI-agent decision-making. These are possible future applications only."
+      },
+      "vann:preferredNamespacePrefix": "tsomo",
+      "vann:preferredNamespaceUri": "https://w3id.org/tsomo#"
+    },
+    {
+      "@id": "prov:generated",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "prov:Activity"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "generated",
+      "rdfs:range": {
+        "@id": "prov:Entity"
+      }
+    },
+    {
+      "@id": "prov:wasInformedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "prov:Activity"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "wasInformedBy",
+      "rdfs:range": {
+        "@id": "prov:Activity"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:wasInfluencedBy"
+      }
+    },
+    {
+      "@id": "time:TemporalEntity",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Temporal entity"
+      }
+    },
+    {
+      "@id": "tsomo:compliesWith",
+      "@type": "owl:ObjectProperty",
+      "owl:propertyDisjointWith": {
+        "@id": "tsomo:doesNotComplyWith"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "States that an environmental observation or a thermal-comfort indicator meets a thermal-comfort criterion."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "complies with"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ThermalComfortCriterion"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "No domain is declared because the subject may be a sosa:Observation or a tsomo:ThermalComfortIndicator. The statement records an asserted outcome; TSOMO does not derive it."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "qudt:numericValue",
+      "@type": "owl:AnnotationProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/schema/qudt"
+      },
+      "rdfs:label": "numeric value"
+    },
+    {
+      "@id": "tsomo:SensationHot",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'hot' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "hot"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 3
+    },
+    {
+      "@id": "tsomo:usesMethod",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a thermal assessment to the assessment method it applies."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "uses method"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:AssessmentMethod"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "ofo:Person",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "ofo:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Person"
+      }
+    },
+    {
+      "@id": "sosa:hasResult",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has result"
+      }
+    },
+    {
+      "@id": "unit:M-PER-SEC",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Metre per Second"
+    },
+    {
+      "@id": "tsomo:SourceRecord",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A single record in a source dataset, such as a row of a timetable export, a sensor log or a survey export, from which one or more resources in the knowledge graph were produced."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Source Record"
+      },
+      "rdfs:subClassOf": {
+        "@id": "prov:Entity"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:StudentGroup",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A set of students who are timetabled to attend teaching sessions together, such as a module cohort or a seminar group."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Student Group"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Not modelled as prov:Collection, because prov:hadMember has range prov:Entity and would classify every student as a PROV entity."
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "dcterms:created",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:PersonalThermalParameter",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A recorded or assumed value of a personal factor that affects the thermal balance of an occupant and is used as an input to a thermal assessment."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Personal Thermal Parameter"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        },
+        {
+          "@id": "qudt:QuantityValue"
+        }
+      ],
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The value is given with qudt:numericValue and qudt:hasUnit. Whether a value was recorded or assumed should be evident from its source record."
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "ofo:Feedback",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "ofo:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Feedback"
+      }
+    },
+    {
+      "@id": "tsomo:SensationCool",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'cool' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "cool"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": -2
+    },
+    {
+      "@id": "tsomo:RatingScale",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An ordered set of scale points from which the answer to a feedback question is chosen."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Rating Scale"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Scales are configurable. The scales defined as individuals in TSOMO are examples and may be replaced or extended by any feedback system."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:conceptualModule",
+      "@type": "owl:AnnotationProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Names the TSOMO conceptual module to which a term belongs: Teaching Space, Student, Teaching Activity or Feedback. Terms that connect modules are assigned to the module of their subject. The modules are a documentation device and are not separate ontologies."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "conceptual module"
+      }
+    },
+    {
+      "@id": "tsomo:FeedbackResponse",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A single answer given within thermal feedback, expressed as one point of one rating scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Feedback Response"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "ofo:Result"
+        },
+        {
+          "@id": "prov:Entity"
+        }
+      ],
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "A response reaches its student, session and response time through the thermal feedback that reports it (inverse of ofo:hasFeedbackResult)."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "time:hasEnd",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "time:TemporalEntity"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has end"
+      },
+      "rdfs:range": {
+        "@id": "time:Instant"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "time:hasTime"
+      }
+    },
+    {
+      "@id": "tsomo:hasSourceRecord",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a resource in the knowledge graph to the source record from which it was produced."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has source record"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:SourceRecord"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:wasInfluencedBy"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Defined so that one property traces sessions, observations, feedback and assessments (PROV activities) as well as responses, indicators and parameters (PROV entities). prov:wasDerivedFrom cannot be used for the former because its domain is prov:Entity."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:hasStudent",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a student group to a student who is a member of it."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:StudentGroup"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has student"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:Student"
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "tsomo:ScalePoint",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "One selectable value of a rating scale, identified by a numerical code and a label."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Scale Point"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "dcterms:publisher",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "ofo:hasFeedbackResult",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ofo:Feedback"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "ofo:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has feedback result"
+      },
+      "rdfs:range": {
+        "@id": "ofo:Result"
+      }
+    },
+    {
+      "@id": "tsomo:bimIdentifier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The identifier of a teaching space in the building information model from which it was derived, for example an IFC GlobalId."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSpace"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "BIM identifier"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "quantitykind:Speed",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:QuantityKind"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/quantitykind"
+      },
+      "rdfs:label": "Speed"
+    },
+    {
+      "@id": "tsomo:SensationSlightlyCool",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'slightly cool' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "slightly cool"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": -1
+    },
+    {
+      "@id": "time:Interval",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Time interval"
+      },
+      "rdfs:subClassOf": {
+        "@id": "time:TemporalEntity"
+      }
+    },
+    {
+      "@id": "sosa:madeBySensor",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "made by sensor"
+      }
+    },
+    {
+      "@id": "dcterms:modified",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:MET",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The met, a unit of metabolic rate per unit of body surface area, conventionally the metabolic rate of a seated person at rest."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "met"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Defined by TSOMO because QUDT has no met unit. This is not a QUDT term. The conversion factor to watts per square metre is deliberately not asserted here; it must be taken from the thermal-comfort standard named by the project owner."
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "dcterms:license",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:OccupancyCount",
+      "@type": [
+        "owl:NamedIndividual",
+        "sosa:ObservableProperty"
+      ],
+      "qudt:hasQuantityKind": {
+        "@id": "quantitykind:Count"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The number of people present in a teaching space."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "occupancy count"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "An occupancy count is an observation of people present. Timetable enrolment is not an occupancy count."
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "tsomo:AirSpeed",
+      "@type": [
+        "owl:NamedIndividual",
+        "sosa:ObservableProperty"
+      ],
+      "qudt:hasQuantityKind": {
+        "@id": "quantitykind:Speed"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The speed of air movement in a teaching space, irrespective of direction."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "air speed"
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "skos:scopeNote",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:ThermalComfortCriterion",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A stated limit or range against which an environmental observation or a thermal-comfort indicator is judged."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Comfort Criterion"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "TSOMO defines no criterion instances and asserts no limit values. Each criterion instance should cite the standard, edition and category it is taken from with dcterms:source."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:ClothingInsulation",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A personal thermal parameter giving the thermal insulation provided by an occupant's clothing."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Clothing Insulation"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:PersonalThermalParameter"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The QUDT unit for clo is unit:CLO (http://qudt.org/vocab/unit/CLO)."
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "tsomo:SensationNeutral",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'neutral' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "neutral"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 0
+    },
+    {
+      "@id": "sosa:hasFeatureOfInterest",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has feature of interest"
+      }
+    },
+    {
+      "@id": "tsomo:TeachingSession",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A single timetabled occurrence of teaching, held in one teaching space over one time interval, in which one teaching activity is delivered to one or more student groups."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Teaching Session"
+      },
+      "rdfs:subClassOf": {
+        "@id": "prov:Activity"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The teaching session is the central contextual entity of TSOMO. Observations, thermal assessments and thermal feedback are linked to the session in which they arose, not only to the room. A session is an activity that has a time interval (time:hasTime); it is not itself a time interval."
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "tsomo:PreferWarmer",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'prefer warmer' of the example three-point thermal preference scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "prefer warmer"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 1
+    },
+    {
+      "@id": "tsomo:pseudonymousIdentifier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An identifier that stands for a student in the data without revealing who the student is."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:Student"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "pseudonymous identifier"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "tsomo:conceptualModule": "Student"
+    },
+    {
+      "@id": "prov:Agent",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "Agent"
+    },
+    {
+      "@id": "qudt:QuantityKind",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/schema/qudt"
+      },
+      "rdfs:label": "Quantity Kind"
+    },
+    {
+      "@id": "unit:UNITLESS",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:Unit"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/unit"
+      },
+      "rdfs:label": "Unitless"
+    },
+    {
+      "@id": "prov:wasInfluencedBy",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "wasInfluencedBy"
+    },
+    {
+      "@id": "tsomo:SevenPointThermalSensationScale",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:RatingScale"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An example rating scale for thermal sensation with seven points from cold to hot."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "seven-point thermal sensation scale"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Example scale. The codes -3 to +3 are a default and should be checked against the survey instrument actually used."
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:hasScalePoint": [
+        {
+          "@id": "tsomo:SensationCold"
+        },
+        {
+          "@id": "tsomo:SensationCool"
+        },
+        {
+          "@id": "tsomo:SensationSlightlyCool"
+        },
+        {
+          "@id": "tsomo:SensationNeutral"
+        },
+        {
+          "@id": "tsomo:SensationSlightlyWarm"
+        },
+        {
+          "@id": "tsomo:SensationWarm"
+        },
+        {
+          "@id": "tsomo:SensationHot"
+        }
+      ]
+    },
+    {
+      "@id": "ofo:Result",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "ofo:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Result"
+      }
+    },
+    {
+      "@id": "tsomo:ThermalAcceptabilityResponse",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A feedback response stating whether the student finds the thermal environment acceptable."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Acceptability Response"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:FeedbackResponse"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:SensationWarm",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'warm' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "warm"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 2
+    },
+    {
+      "@id": "tsomo:PMVPPDMethod",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:AssessmentMethod"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The assessment method that calculates the predicted mean vote (PMV) and the predicted percentage dissatisfied (PPD) from air temperature, mean radiant temperature, air speed, humidity, clothing insulation and metabolic rate."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "PMV/PPD method"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "TSOMO does not assert which standard or edition is applied. A dataset that uses this method should state the standard with dcterms:source on its own description of the assessment or define a more specific method instance."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:PredictedMeanVote",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A thermal-comfort indicator that predicts the mean thermal-sensation vote of a large group of people exposed to the same environment (PMV)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Predicted Mean Vote"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:ThermalComfortIndicator"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Dimensionless; expressed with unit:UNITLESS."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "sosa:ObservableProperty",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Observable Property"
+      }
+    },
+    {
+      "@id": "prov:used",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "prov:Activity"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "used",
+      "rdfs:range": {
+        "@id": "prov:Entity"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:wasInfluencedBy"
+      }
+    },
+    {
+      "@id": "tsomo:hasThermalFeedback",
+      "@type": "owl:ObjectProperty",
+      "owl:inverseOf": {
+        "@id": "tsomo:aboutSession"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a teaching session to thermal feedback given about it."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has thermal feedback"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ThermalFeedback"
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "tsomo:hasStudentGroup",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a teaching session to a student group timetabled to attend it."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has student group"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:StudentGroup"
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "tsomo:PreferNoChange",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'no change' of the example three-point thermal preference scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "no change"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 0
+    },
+    {
+      "@id": "tsomo:ThreePointThermalPreferenceScale",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:RatingScale"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An example rating scale for thermal preference with three points: prefer cooler, no change, prefer warmer."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "three-point thermal preference scale"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Example scale. The codes -1, 0 and +1 are a default and should be checked against the survey instrument actually used."
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:hasScalePoint": [
+        {
+          "@id": "tsomo:PreferCooler"
+        },
+        {
+          "@id": "tsomo:PreferNoChange"
+        },
+        {
+          "@id": "tsomo:PreferWarmer"
+        }
+      ]
+    },
+    {
+      "@id": "tsomo:sourceRecordIdentifier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The identifier of a source record within its dataset, such as a row number or a primary key."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:SourceRecord"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "source record identifier"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:SensationCold",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'cold' of the example seven-point thermal sensation scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "cold"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": -3
+    },
+    {
+      "@id": "tsomo:usesObservation",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a thermal assessment to an observation whose result was an input to the calculation."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "uses observation"
+      },
+      "rdfs:range": {
+        "@id": "sosa:Observation"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:wasInformedBy"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "A sub-property of prov:wasInformedBy, not prov:used: an observation is an act, and the SOSA-to-PROV alignment (http://www.w3.org/ns/sosa/prov/) maps sosa:Observation to prov:Activity."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "skos:example",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:hasScalePoint",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a rating scale to one of its scale points."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:RatingScale"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has scale point"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ScalePoint"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "https://ror.org/01yp9g959",
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Ulster University"
+      }
+    },
+    {
+      "@id": "sosa:Sensor",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Sensor"
+      }
+    },
+    {
+      "@id": "tsomo:TeachingActivity",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A kind of teaching and learning activity, such as a lecture, seminar, tutorial, laboratory class or examination, that is delivered in teaching sessions."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Teaching Activity"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "An instance stands for a kind of activity and is shared by every session of that kind. TSOMO does not fix the list of kinds; the list is supplied by the institution's timetable data."
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "ofo:isFeedbackOf",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "ofo:Feedback"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "ofo:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "is feedback of"
+      },
+      "rdfs:range": {
+        "@id": "ofo:Person"
+      }
+    },
+    {
+      "@id": "tsomo:usesPersonalParameter",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a thermal assessment to a personal thermal parameter that was an input to the calculation."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "uses personal parameter"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:PersonalThermalParameter"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:used"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:ThermalPreferenceResponse",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A feedback response stating whether the student would prefer the thermal environment to be warmer, cooler or unchanged."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Preference Response"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:FeedbackResponse"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:PreferCooler",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'prefer cooler' of the example three-point thermal preference scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "prefer cooler"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": -1
+    },
+    {
+      "@id": "dcterms:description",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "qudt:Unit",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/schema/qudt"
+      },
+      "rdfs:label": "Unit"
+    },
+    {
+      "@id": "mod:status",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:TeachingSpace",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A space in a higher-education building in which timetabled teaching sessions take place, such as a lecture theatre, seminar room, classroom or teaching laboratory."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Teaching Space"
+      },
+      "rdfs:subClassOf": {
+        "@id": "bot:Space"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Instances are expected to be derived from a building information model. The BIM identifier of the space is recorded with tsomo:bimIdentifier."
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "time:Instant",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Time instant"
+      },
+      "rdfs:subClassOf": {
+        "@id": "time:TemporalEntity"
+      }
+    },
+    {
+      "@id": "prov:Activity",
+      "@type": "owl:Class",
+      "owl:disjointWith": {
+        "@id": "prov:Entity"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/ns/prov-o#"
+      },
+      "rdfs:label": "Activity"
+    },
+    {
+      "@id": "tsomo:MeanRadiantTemperature",
+      "@type": [
+        "owl:NamedIndividual",
+        "sosa:ObservableProperty"
+      ],
+      "qudt:hasQuantityKind": {
+        "@id": "quantitykind:Temperature"
+      },
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The uniform temperature of an imaginary enclosure in which the radiant heat exchange of an occupant would equal that in the actual teaching space."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "mean radiant temperature"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "QUDT has no quantity kind for mean radiant temperature (checked 2026-12-20). The property is therefore linked to the broader quantity kind Temperature."
+      },
+      "tsomo:conceptualModule": "Teaching Space"
+    },
+    {
+      "@id": "tsomo:occursIn",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a teaching session to the teaching space in which it is held."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "occurs in"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:TeachingSpace"
+      },
+      "tsomo:conceptualModule": "Teaching Activity"
+    },
+    {
+      "@id": "tsomo:AssessmentMethod",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A documented calculation method by which a thermal assessment is carried out."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Assessment Method"
+      },
+      "rdfs:subClassOf": {
+        "@id": "prov:Plan"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The standard and edition that define a method are cited with dcterms:source on the method instance."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:upperLimit",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The highest value that meets a thermal-comfort criterion."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalComfortCriterion"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "upper limit"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "sosa:phenomenonTime",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "phenomenon time"
+      }
+    },
+    {
+      "@id": "dcterms:creator",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "time:hasBeginning",
+      "@type": "owl:ObjectProperty",
+      "rdfs:domain": {
+        "@id": "time:TemporalEntity"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "http://www.w3.org/2006/time"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has beginning"
+      },
+      "rdfs:range": {
+        "@id": "time:Instant"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "time:hasTime"
+      }
+    },
+    {
+      "@id": "tsomo:lowerLimit",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The lowest value that meets a thermal-comfort criterion."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalComfortCriterion"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "lower limit"
+      },
+      "rdfs:range": {
+        "@id": "xsd:decimal"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "dcterms:source",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "qudt:hasUnit",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/schema/qudt"
+      },
+      "rdfs:label": "has unit",
+      "rdfs:range": {
+        "@id": "qudt:Unit"
+      }
+    },
+    {
+      "@id": "tsomo:TwoPointThermalAcceptabilityScale",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:RatingScale"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An example rating scale for thermal acceptability with two points: acceptable and unacceptable."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "two-point thermal acceptability scale"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Example scale. The codes 1 and 0 are a default and should be checked against the survey instrument actually used."
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:hasScalePoint": [
+        {
+          "@id": "tsomo:Acceptable"
+        },
+        {
+          "@id": "tsomo:Unacceptable"
+        }
+      ]
+    },
+    {
+      "@id": "tsomo:scalePointCode",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The numerical code of a scale point within its rating scale."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ScalePoint"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "scale point code"
+      },
+      "rdfs:range": {
+        "@id": "xsd:integer"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "dcterms:title",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "sosa:observedProperty",
+      "@type": "owl:ObjectProperty",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "observed property"
+      }
+    },
+    {
+      "@id": "schema:codeRepository",
+      "@type": "owl:AnnotationProperty"
+    },
+    {
+      "@id": "tsomo:PredictedPercentageDissatisfied",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A thermal-comfort indicator that predicts the percentage of people likely to be thermally dissatisfied in a given environment (PPD)."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Predicted Percentage Dissatisfied"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:ThermalComfortIndicator"
+      },
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Expressed with unit:PERCENT."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:hasIndicatorResult",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a thermal assessment to a thermal-comfort indicator it produced."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "has indicator result"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:ThermalComfortIndicator"
+      },
+      "rdfs:subPropertyOf": {
+        "@id": "prov:generated"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:Unacceptable",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'unacceptable' of the example two-point thermal acceptability scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "unacceptable"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 0
+    },
+    {
+      "@id": "quantitykind:ThermalInsulance",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:QuantityKind"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/quantitykind"
+      },
+      "rdfs:label": "Thermal Insulance"
+    },
+    {
+      "@id": "tsomo:sourceDatasetIdentifier",
+      "@type": "owl:DatatypeProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "The identifier of the dataset or file that contains a source record."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:SourceRecord"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "source dataset identifier"
+      },
+      "rdfs:range": {
+        "@id": "xsd:string"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "quantitykind:Count",
+      "@type": [
+        "owl:NamedIndividual",
+        "qudt:QuantityKind"
+      ],
+      "rdfs:isDefinedBy": {
+        "@id": "http://qudt.org/vocab/quantitykind"
+      },
+      "rdfs:label": "Count"
+    },
+    {
+      "@id": "tsomo:ThermalSensationResponse",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A feedback response stating how warm or cool the student feels."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Sensation Response"
+      },
+      "rdfs:subClassOf": {
+        "@id": "tsomo:FeedbackResponse"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:Acceptable",
+      "@type": [
+        "owl:NamedIndividual",
+        "tsomo:ScalePoint"
+      ],
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Scale point 'acceptable' of the example two-point thermal acceptability scale."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "acceptable"
+      },
+      "tsomo:conceptualModule": "Feedback",
+      "tsomo:scalePointCode": 1
+    },
+    {
+      "@id": "tsomo:assesses",
+      "@type": "owl:ObjectProperty",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "Relates a thermal assessment to the teaching session whose conditions it assesses."
+      },
+      "rdfs:domain": {
+        "@id": "tsomo:ThermalAssessment"
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "assesses"
+      },
+      "rdfs:range": {
+        "@id": "tsomo:TeachingSession"
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "sosa:Observation",
+      "@type": "owl:Class",
+      "rdfs:isDefinedBy": {
+        "@id": "sosa:"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Observation"
+      }
+    },
+    {
+      "@id": "tsomo:ThermalFeedback",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "An act in which one student states how they experience the thermal environment of a teaching session, yielding one or more feedback responses."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Feedback"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "ofo:Feedback"
+        },
+        {
+          "@id": "prov:Activity"
+        }
+      ],
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "Modelled as an act, following the definition of ofo:Feedback. The student is linked with ofo:isFeedbackOf, the session with tsomo:aboutSession, the time with tsomo:responseTime and the responses with ofo:hasFeedbackResult. prov:wasAttributedTo is not used because its domain is prov:Entity, which is disjoint with prov:Activity."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    },
+    {
+      "@id": "tsomo:ThermalComfortIndicator",
+      "@type": "owl:Class",
+      "rdfs:comment": {
+        "@language": "en",
+        "@value": "A calculated value that summarises the expected thermal comfort of occupants and is produced by a thermal assessment."
+      },
+      "rdfs:isDefinedBy": {
+        "@id": "https://w3id.org/tsomo"
+      },
+      "rdfs:label": {
+        "@language": "en",
+        "@value": "Thermal Comfort Indicator"
+      },
+      "rdfs:subClassOf": [
+        {
+          "@id": "prov:Entity"
+        },
+        {
+          "@id": "qudt:QuantityValue"
+        }
+      ],
+      "skos:scopeNote": {
+        "@language": "en",
+        "@value": "The value is given with qudt:numericValue and qudt:hasUnit."
+      },
+      "tsomo:conceptualModule": "Feedback"
+    }
+  ]
+}

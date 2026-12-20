@@ -1,0 +1,39 @@
+# CQ-09: How was negative thermal feedback distributed across time, teaching space, activity and occupancy level?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?date ?startHour ?space ?activity ?occupancyLevel
+       (COUNT(?feedback) AS ?feedbackCount)
+       (SUM(IF(?point = tsomo:Unacceptable, 1, 0)) AS ?negativeFeedback)
+WHERE {
+  ?session a tsomo:TeachingSession ;
+           tsomo:occursIn ?spaceNode ;
+           tsomo:hasTeachingActivity/rdfs:label ?activity ;
+           time:hasTime/time:hasBeginning/time:inXSDDateTimeStamp ?begin ;
+           tsomo:hasObservation ?occObs .
+  ?spaceNode rdfs:label ?space ;
+             tsomo:seatingCapacity ?capacity .
+  ?occObs sosa:observedProperty tsomo:OccupancyCount ;
+          sosa:hasResult/qudt:numericValue ?count .
+  BIND ( xsd:decimal(?count) / xsd:decimal(?capacity) AS ?ratio )
+  BIND ( IF(?ratio < 0.50, "low", IF(?ratio < 0.85, "medium", "high")) AS ?occupancyLevel )
+  BIND ( SUBSTR(STR(?begin), 1, 10) AS ?date )
+  BIND ( HOURS(xsd:dateTime(STR(?begin))) AS ?startHour )
+  ?feedback a tsomo:ThermalFeedback ;
+            tsomo:aboutSession ?session ;
+            ofo:hasFeedbackResult ?response .
+  ?response a tsomo:ThermalAcceptabilityResponse ;
+            tsomo:selectedScalePoint ?point .
+}
+GROUP BY ?date ?startHour ?space ?activity ?occupancyLevel
+ORDER BY ?date ?startHour ?space

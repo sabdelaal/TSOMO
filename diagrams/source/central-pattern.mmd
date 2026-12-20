@@ -1,0 +1,34 @@
+%% TSOMO central pattern. Embedded in README.md; keep the two in step.
+flowchart LR
+    Session["tsomo:TeachingSession"]
+    Space["tsomo:TeachingSpace<br/>(bot:Space)"]
+    Interval["time:Interval"]
+    Activity["tsomo:TeachingActivity"]
+    Group["tsomo:StudentGroup"]
+    Student["tsomo:Student"]
+    Obs["sosa:Observation"]
+    Assess["tsomo:ThermalAssessment"]
+    Ind["PMV / PPD<br/>tsomo:ThermalComfortIndicator"]
+    Fb["tsomo:ThermalFeedback<br/>(ofo:Feedback)"]
+    Resp["tsomo:FeedbackResponse"]
+    Scale["tsomo:RatingScale"]
+    Src["tsomo:SourceRecord"]
+
+    Session -- occursIn --> Space
+    Session -- "time:hasTime" --> Interval
+    Session -- hasTeachingActivity --> Activity
+    Session -- hasStudentGroup --> Group
+    Group -- hasStudent --> Student
+    Session -- hasObservation --> Obs
+    Obs -- "sosa:hasFeatureOfInterest" --> Space
+    Session -- hasThermalAssessment --> Assess
+    Assess -- usesObservation --> Obs
+    Assess -- hasIndicatorResult --> Ind
+    Session -- hasThermalFeedback --> Fb
+    Fb -- "ofo:isFeedbackOf" --> Student
+    Fb -- "ofo:hasFeedbackResult" --> Resp
+    Resp -- usesRatingScale --> Scale
+    Session -. hasSourceRecord .-> Src
+    Obs -. hasSourceRecord .-> Src
+    Fb -. hasSourceRecord .-> Src
+    Assess -. hasSourceRecord .-> Src

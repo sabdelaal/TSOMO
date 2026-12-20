@@ -1,0 +1,33 @@
+# CQ-08: Which teaching sessions met the applicable PMV/PPD criteria while also receiving negative thermal feedback?
+#
+# Dataset: ontology/tsomo.ttl + examples/illustrative-teaching-session.ttl
+# The example data are illustrative and are not a research result.
+
+PREFIX tsomo: <https://w3id.org/tsomo#>
+PREFIX ex: <https://example.org/tsomo/illustrative/>
+PREFIX rdfs: <http://www.w3.org/2000/01/rdf-schema#>
+PREFIX xsd: <http://www.w3.org/2001/XMLSchema#>
+PREFIX sosa: <http://www.w3.org/ns/sosa/>
+PREFIX time: <http://www.w3.org/2006/time#>
+PREFIX ofo: <https://w3id.org/ofo#>
+PREFIX qudt: <http://qudt.org/schema/qudt/>
+
+SELECT ?session ?space ?pmv ?ppd (COUNT(DISTINCT ?feedback) AS ?negativeFeedback)
+WHERE {
+  ?sessionNode a tsomo:TeachingSession ;
+               rdfs:label ?session ;
+               tsomo:occursIn/rdfs:label ?space ;
+               tsomo:hasThermalAssessment ?assessment .
+  ?assessment tsomo:hasApplicableCriterion ?criterion ;
+              tsomo:hasIndicatorResult ?pmvResult , ?ppdResult .
+  ?pmvResult a tsomo:PredictedMeanVote ; qudt:numericValue ?pmv .
+  ?ppdResult a tsomo:PredictedPercentageDissatisfied ; qudt:numericValue ?ppd .
+  FILTER EXISTS { ?assessment tsomo:hasIndicatorResult/tsomo:compliesWith ?criterion }
+  FILTER NOT EXISTS { ?assessment tsomo:hasIndicatorResult/tsomo:doesNotComplyWith ?anyCriterion }
+  ?feedback tsomo:aboutSession ?sessionNode ;
+            ofo:hasFeedbackResult ?response .
+  ?response a tsomo:ThermalAcceptabilityResponse ;
+            tsomo:selectedScalePoint tsomo:Unacceptable .
+}
+GROUP BY ?session ?space ?pmv ?ppd
+ORDER BY ?session
